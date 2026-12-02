@@ -2,18 +2,17 @@
 
 <img src="res/drawable/icon.png" alt="Companion app icon" width="112">
 
-**Icon refresh:** [details](docs/ICON_REFRESH.md). Original game artwork with a rounded teal frame and bottom-left document badge.
 [![preview](https://img.shields.io/github/v/release/gbppimentel-dev/new-eridu-companion?include_prereleases)](https://github.com/gbppimentel-dev/new-eridu-companion/releases)
 [![checks](https://github.com/gbppimentel-dev/new-eridu-companion/actions/workflows/ci.yml/badge.svg)](https://github.com/gbppimentel-dev/new-eridu-companion/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-**a second-screen companion for Zenless Zone Zero on AYN Thor.** keep the game on top and use the lower screen for daily affairs, agents, builds, challenges, events and account records, with ZZZ artwork and controller feedback.
+**A second-screen companion for Zenless Zone Zero on AYN Thor.** Keep the game on top and use the lower screen for daily affairs, agents, builds, challenges, events and account records, with ZZZ artwork and controller feedback.
 
 [download the preview](https://github.com/gbppimentel-dev/new-eridu-companion/releases/tag/v2.7.0) · [setup](docs/SETUP.md) · [compatibility](docs/COMPATIBILITY.md) · [report a bug](https://github.com/gbppimentel-dev/new-eridu-companion/issues/new/choose)
 
-**status:** v2.7.0 development preview with Do Weeklies, the Koleda / Rina / Claret controller rotation, and daily Store/Temple recovery fixes. The exact signed APK is installed on Thor. Three free Butcher rewards were earned across testing, and final weekly claims completed. Other bosses and one uninterrupted three-clear run with the final candidate remain unverified. See [weekly validation](docs/WEEKLY-ROUTINE.md) and [daily validation](docs/DAILY-ROUTINE.md).
+**Status:** v2.7.0 development preview with opt-in daily routines and weekly boss automation. Hardware validation is partial: other bosses and an uninterrupted three-clear run with the final candidate remain unverified. See [weekly validation](docs/WEEKLY-ROUTINE.md), [daily validation](docs/DAILY-ROUTINE.md) and [compatibility](docs/COMPATIBILITY.md) before use.
 
-## what it does
+## What It Does
 
 - **Today:** Battery Charge, activity, scratch card, video store, weekly tasks, Hollow Zero and Bangboo status. incomplete values stay white, completed/okay values turn green, and full Battery Charge turns red.
 - **Automation:** opt-in daily errands, mandatory reward checks, material/Disc/Expert farming and one exact final-batch Backup Charge top-up. Do Weeklies adds Ridu/Hunt claims and free weekly bosses, with the required Koleda / Rina / Claret squad and no Battery spending.
@@ -30,7 +29,7 @@
 
 **connection:** sign in through the official HoYoLAB web flow inside the app. the separate HoYoLAB app does not share its login automatically. account services require internet; bundled art/catalog and saved records have local fallbacks.
 
-## screenshots
+## Screenshots
 
 These are **synthetic UI previews**, rendered at the Thor lower-screen viewport (538×468). Values and account state are illustrative; they are not live recognition evidence or a real player's account.
 
@@ -42,7 +41,7 @@ These are **synthetic UI previews**, rendered at the Thor lower-screen viewport 
 <tr><td><a href="docs/images/daily-plan.png"><img src="docs/images/daily-plan.png" width="460" alt="Daily errands planner"></a><br><b>daily routine</b> · select errands and farming</td><td><a href="docs/images/disc-sets.png"><img src="docs/images/disc-sets.png" width="460" alt="Drive Disc set selection"></a><br><b>disc farming</b> · paired artwork and set names</td></tr>
 </table>
 
-## install
+## Install
 
 1. **install ZZZ** and use your own HoYoLAB account.
 2. **install the signed preview APK** from [releases](https://github.com/gbppimentel-dev/new-eridu-companion/releases/tag/v2.7.0).
@@ -52,7 +51,7 @@ These are **synthetic UI previews**, rendered at the Thor lower-screen viewport 
 
 **optional two-screen Home:** install Paired Home, then assign Wayfinder's Home tap to open it on the lower screen. retain Cocoon as the default launcher. see [paired sessions](docs/SETUP.md#paired-sessions).
 
-## tested scope & limits
+## Tested Scope & Limits
 
 | component | development evidence |
 | --- | --- |
@@ -71,7 +70,7 @@ These are **synthetic UI previews**, rendered at the Thor lower-screen viewport 
 
 [compatibility matrix](docs/COMPATIBILITY.md) · [validation record](docs/validation-v2.7.0.json) · [open tasks](TASKS.md)
 
-## docs & development
+## Docs & Development
 
 - **[setup](docs/SETUP.md):** account connection, Cocoon pairing, Home/Resume/Quit and recovery.
 - **[architecture](docs/ARCHITECTURE.md):** account requests, local observation and session coordination.
@@ -88,10 +87,24 @@ python3 build.py
 
 Set `JAVA_HOME` to JDK 21 and `ANDROID_HOME` to an Android SDK with platform 36 and build-tools 36.0.0. builds are unsigned unless an external keystore and signing environment are supplied. CI has no signing key or account credentials.
 
-## credits & license
+## Credits & License
 
 **made by:** [gbppimentel-dev](https://github.com/gbppimentel-dev).
 
 Original code is [MIT](LICENSE). HoYoverse artwork, fonts, branding and derived catalogs retain their separate rights. [Third-party notices](THIRD_PARTY_NOTICES.md) cover game assets, OCR libraries and adapted Underworld Companion interaction code.
 
 This is an unofficial fan companion, independent of HoYoverse, AYN, Cocoon, Wayfinder and Enka.Network. Their services and products have their own terms and behavior.
+
+## Artwork Updates
+
+**Icon refresh:** [details](docs/ICON_REFRESH.md). Original game artwork with a rounded teal frame and bottom-left document badge.
+
+## Repository Guide
+
+| Path | Purpose |
+| --- | --- |
+| [src/](src/) | Native Android host |
+| [assets/](assets/) | Bundled companion interface and catalogs |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture and data flow |
+| [docs/PRIVACY.md](docs/PRIVACY.md) | Account handling and permissions |
+| [docs/BUILDING.md](docs/BUILDING.md) | Local builds and packaging |
