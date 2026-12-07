@@ -3,8 +3,8 @@
   "application": {
     "name": "New Eridu Companion",
     "package": "dev.gbppimentel.zzz",
-    "version": "2.7.0",
-    "versionCode": 24,
+    "version": "2.7.12",
+    "versionCode": 36,
     "minAndroidApi": 30
   },
   "toolchain": {
@@ -30,7 +30,7 @@
     "privilegedService": "PServerBinder"
   },
   "publicCandidate": {
-    "status": "local signed v2.7.0 installed on Thor; three free Butcher clears across testing, zero-quota recovery, claim receipts and final claims verified",
+    "status": "Local signed v2.7.12 installed via USB; alternate Store popup recognized; Store verified, daily rewards claimed and production routine advanced to farming; USB disconnected before battle observation",
     "deviceInstallValidated": true
   },
   "unverified": [
@@ -42,7 +42,10 @@
     "Every supported farming target",
     "Final v2.6.4 Handbook chord and complete end-to-end reward return on Thor",
     "Other weekly boss layouts, encounter prompts and automatic correction from a different preset",
-    "One uninterrupted three-clear weekly route with final signed candidate after next reset"
+    "One uninterrupted three-clear weekly route with final signed candidate after next reset",
+    "Fresh coffee receipt and Backup menu recovery with v2.7.3",
+    "Combat target/camera recovery during live farming with v2.7.3",
+    "Live deliberate L3 + R3 stop gesture with v2.7.4"
   ],
   "unavailable": [
     "Exact engine telemetry",

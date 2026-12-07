@@ -1,0 +1,52 @@
+{
+  "version": "2.7.9",
+  "versionCode": 33,
+  "date": "2026-12-03",
+  "status": "signed-installed-usb-awaiting-alternate-stage-deployment",
+  "inherits": [
+    "validation-v2.7.8-local.json"
+  ],
+  "diagnosis": {
+    "previousTopUpWorked": true,
+    "backupChargeExtracted": 17,
+    "batteryAfterTopUp": 61,
+    "observedSquad": [
+      "Ellen",
+      "Lycaon",
+      "Soukaku"
+    ],
+    "requiredSquad": [
+      "Koleda",
+      "Rina",
+      "Claret"
+    ],
+    "pauseReason": "Requested rotation squad was not confirmed; no attacks sent by routine"
+  },
+  "change": "Verify or select the saved required squad for all farming targets before deployment, then re-read cost; daily/weekly preset histories saved independently.",
+  "hostChecks": {
+    "native": 782,
+    "ui": 96,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "signatureVerified": true
+  },
+  "installation": {
+    "installed": true,
+    "transport": "USB",
+    "version": "2.7.9",
+    "versionCode": 33
+  },
+  "diagnosticGameInputs": [
+    "B to inspect current encounter",
+    "START to pause again"
+  ],
+  "newDeployments": 0,
+  "additionalBatteryOrReserveSpent": 0,
+  "currentEncounter": "Left paused with its original squad",
+  "pending": [
+    "Alternate-stage preset correction before deployment",
+    "Full final farming run and closing claims"
+  ],
+  "githubUpdated": false,
+  "apkSha256": "7e7e4ec814460f719f4c7973f1a70ce14d826fdc02d6722efb456407ae1d7c5f"
+}

@@ -11,12 +11,20 @@ final class DailyPolicy {
  // Fixed Temple label crops must agree; a generic Revenue word never authorizes X.
  static boolean templeClaimReady(String status,String claim,String revenue){return clean(status).replace(" ","").matches("automanagementi?completed")&&clean(claim).matches("claim(?: [0-9]+)?")&&clean(revenue).equals("revenue");}
  static boolean templeRewardReceipt(String title,String confirm,String currency){String item=clean(currency);return clean(title).equals("obtain rewards")&&clean(confirm).equals("confirm")&&(item.equals("omnicoin")||item.equals("cloud crest"));}
+ static boolean handbookHeader(int selected,String[] captions){if(selected<0||selected>4||captions==null||captions.length!=5)return false;String[] names={"primer","errands","training","combat","tactics"};int matches=0;for(int i=0;i<5;i++)if(clean(captions[i]).equals(names[i]))matches++;return matches>=3;}
+ static String handbookDirection(int from,int to){if(from<0||from>4||to<0||to>4)return null;int right=(to-from+5)%5;if(right==0)return "";return right<=2?"R1":"L1";}
+ static boolean menuCaption(String value,String label){return clean(value).matches("(?:[a-z0-9]{1,2} )?"+label+"(?: [a-z0-9]{1,2})?");}
+ static boolean gameMenu(String options,String storage,String agents){return menuCaption(options,"options")&&menuCaption(storage,"storage")&&menuCaption(agents,"agents");}
+ static boolean confirmCaption(String value){String s=clean(value).replaceFirst("^a ","").replace(" ","");return s.equals("confirm")||s.equals("confirrn")||s.equals("confinn");}
+ static boolean coffeeReceipt(String title,String item,int amount,String confirm){return clean(title).equals("obtained")&&clean(item).replace(" ","").equals("batterycharge")&&amount==80&&confirmCaption(confirm);}
  static boolean canResumeErrand(String selected,String visible,boolean confirmed,long age,boolean requested,boolean knownScreen){return requested&&knownScreen&&canContinue(selected,visible,confirmed,age);}
  static boolean storeOpeningConfirmation(String message,String ending,String button){return clean(message).equals("wishing you a prosperous store opening may the dennies")&&clean(ending).equals("flow")&&clean(button).equals("confirm");}
  // Sparse whole-screen OCR is only supporting evidence, never a service handoff gate.
  static boolean storeOpeningPopup(String body,String button){
   String text=clean(body).replace(" ",""),confirm=clean(button).replace(" ","");
-  return text.contains("prosperousstoreopening")&&text.contains("dennies")&&text.contains("flow")&&(confirm.equals("confirm")||confirm.equals("confirrn")||confirm.equals("confinn"));
+  boolean opening=text.contains("prosperousstoreopening")&&text.contains("dennies")&&text.contains("flow");
+  boolean prosperity=text.contains("whenthedenniespourinprosperitywillfollow");
+  return (opening||prosperity)&&(confirm.equals("confirm")||confirm.equals("confirrn")||confirm.equals("confinn"));
  }
  static boolean templeArrived(int tab,boolean receipt,boolean claim){return tab>=0||receipt||claim;}
  enum TempleAction { WAIT,OPEN_AUTO,CLAIM,RECEIPT,START,RUNNING }
@@ -27,6 +35,7 @@ final class DailyPolicy {
  static int batteryBudget(int available){return Math.max(0,Math.min(MAX_BATTERY_SPEND,available)/20*20);}
  static int nextBattleCost(int available,int alreadySpent){return Math.max(0,Math.min(100,Math.min(batteryBudget(available),MAX_BATTERY_SPEND-alreadySpent)/20*20));}
  static boolean safeDeploy(int available,int cost,int planned,int alreadySpent){return cost>=20&&cost<=100&&cost%20==0&&cost==planned&&available>=cost&&alreadySpent+cost<=MAX_BATTERY_SPEND;}
+ static boolean safeFarmDeploy(boolean squadVerified,int available,int cost,int planned,int alreadySpent){return squadVerified&&safeDeploy(available,cost,planned,alreadySpent);}
  static boolean canStart(String selected,String visible,boolean confirmed,String phase,boolean touch,long observationAge){return selected!=null&&selected.matches("[1-9][0-9]{7,11}")&&selected.equals(visible)&&confirmed&&touch&&observationAge>=0&&observationAge<6000&&(phase.equals("exploring")||phase.equals("shortcuts"));}
  static boolean canContinue(String selected,String visible,boolean confirmed,long observationAge){return selected!=null&&!selected.isEmpty()&&selected.equals(visible)&&confirmed&&observationAge>=0&&observationAge<8000;}
  static int reserveTopOff(int available,int batch,int reserves){if(available<=0||available>=batch||batch<=0)return 0;int need=batch-available;return reserves>=need?need:0;}

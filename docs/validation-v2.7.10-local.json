@@ -1,0 +1,67 @@
+{
+  "version": "2.7.10",
+  "versionCode": 34,
+  "date": "2026-12-03",
+  "status": "signed-installed-usb-live-existing-encounter-passed",
+  "inherits": [
+    "validation-v2.7.9-local.json"
+  ],
+  "cause": "Daily combat omitted the visible-controller fast path and verified-squad dispatch already used by weeklies; unknown arena backgrounds delayed observation/processing around swaps.",
+  "hostChecks": {
+    "native": 784,
+    "ui": 96,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "sameSigningCertificate": true
+  },
+  "liveTest": {
+    "existingEncounterOnly": true,
+    "result": "S",
+    "areaPatrolComplete": "1/1",
+    "gameTotalTimeSeconds": 72,
+    "recoveryElapsedMs": 56693,
+    "completedBattles": 1,
+    "batteryAccounted": 60,
+    "newDeployments": 0,
+    "repeats": 0,
+    "reserveUsed": 0,
+    "polychromesSpent": 0,
+    "sampledCombatFrameAgeMs": [
+      59,
+      67,
+      83,
+      62
+    ],
+    "leftAt": "Challenge Results"
+  },
+  "installation": {
+    "installed": true,
+    "transport": "USB",
+    "version": "2.7.10",
+    "versionCode": 34
+  },
+  "pending": [
+    "Fresh uninterrupted daily/farming route through closing claims"
+  ],
+  "githubUpdated": false,
+  "apkSha256": "57b9201482ce5cd375e156f3f9e01857aa53c29b0a1dae98db08df11edb41900",
+  "fullFarmingFlow": {
+    "stage": "Tower And Cannon",
+    "mode": "Farm Only With Opening And Closing Daily Claims",
+    "status": "awaiting-final-city-verification-after-USB-disconnect",
+    "startedBattery": 7,
+    "backupChargeUsed": 53,
+    "batteryAfterTopUp": 60,
+    "completedBattles": 1,
+    "batterySpent": 60,
+    "lastVerifiedBattery": 1,
+    "remainderReason": "Natural regeneration",
+    "squad": "Koleda \u2192 Rina \u2192 Claret verified before deployment",
+    "closingDailyRewardsChecked": true,
+    "lastObservedStep": "Daily Rewards \u00b7 Waiting For The City",
+    "elapsedAtLastObservationMs": 351533,
+    "extraRepeats": 0,
+    "polychromesSpent": 0,
+    "etherBatteriesSpent": 0
+  }
+}

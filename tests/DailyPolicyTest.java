@@ -10,8 +10,16 @@ public final class DailyPolicyTest {
   check(!DailyPolicy.canContinue("1000000001","1000000001",false,100));
   check(!DailyPolicy.canContinue("1000000001","1000000001",true,8000));
   check(DailyPolicy.safeDeploy(320,100,100,0));check(DailyPolicy.safeDeploy(60,60,60,300));
+  for(int batch:new int[]{40,60,100}){
+   check(DailyPolicy.safeFarmDeploy(true,batch,batch,batch,0));
+   check(!DailyPolicy.safeFarmDeploy(false,batch,batch,batch,0));
+   check(!DailyPolicy.safeFarmDeploy(true,batch-1,batch,batch,0));
+   check(!DailyPolicy.safeFarmDeploy(true,100,batch,batch==60?100:60,0));
+  }
   check(!DailyPolicy.safeDeploy(20,100,100,0));check(!DailyPolicy.safeDeploy(100,60,100,0));check(!DailyPolicy.safeDeploy(100,0,0,0));
   check(DailyPolicy.reserveTopOff(20,100,80)==80);check(DailyPolicy.reserveTopOff(20,60,40)==40);check(DailyPolicy.reserveTopOff(40,60,20)==20);
+  check(DailyPolicy.reserveTopOff(42,60,1000)==18);check(DailyPolicy.reserveTopOff(41,60,1000)==19);
+  check(DailyPolicy.forecastBattles(42,60,true,1000)==1);check(DailyPolicy.afterBattle(60,60)==0);
   check(DailyPolicy.reserveTopOff(0,100,1000)==0);check(DailyPolicy.reserveTopOff(100,100,1000)==0);check(DailyPolicy.reserveTopOff(20,100,79)==0);
   check(DailyPolicy.forbidden("Use Ether Battery"));check(DailyPolicy.forbidden("Use Polychromes"));check(DailyPolicy.forbidden("Insufficient Battery Charge"));
   check(!DailyPolicy.forbidden("Restore Battery Charge Extract Backup Battery Charge Ether Battery Polychrome"));
@@ -71,6 +79,12 @@ public final class DailyPolicyTest {
   check(DailyPolicy.storeOpeningPopup("Wishing you a prosperous store opening May the Dennies flow","Confirrn"));
   check(!DailyPolicy.storeOpeningPopup("Prosperous store opening. May the Dennies flow!","Cancel"));
   check(!DailyPolicy.storeOpeningPopup("Confirm a purchase with Dennies","Confirm"));
+  String prosperity="When the Dennies pour in, prosperity will follow!";
+  check(DailyPolicy.storeOpeningPopup(prosperity,"Confirm"));
+  check(DailyPolicy.storeOpeningPopup(prosperity.toUpperCase(),"Confirrn"));
+  check(!DailyPolicy.storeOpeningPopup(prosperity,"Cancel"));
+  check(!DailyPolicy.storeOpeningPopup("Use Dennies. Confirm purchase.","Confirm"));
+  check(!DailyPolicy.storeOpeningPopup("","Confirm"));
   check(DailyPolicy.templeTab(.65,.03)==0);check(DailyPolicy.templeTab(.02,.62)==1);check(DailyPolicy.templeTab(.1,.1)==-1);check(DailyPolicy.templeTab(.6,.6)==-1);check(DailyPolicy.templeTab(.34,0)==-1);
   check(DailyPolicy.templeAction(0,false,false,false,false)==DailyPolicy.TempleAction.OPEN_AUTO);
   check(DailyPolicy.templeAction(1,false,false,true,false)==DailyPolicy.TempleAction.START);

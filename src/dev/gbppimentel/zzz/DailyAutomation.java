@@ -9,7 +9,7 @@ import org.json.*;
 
 /** Opt-in, game-only daily runner. Screen/identity guards precede every input. */
 final class DailyAutomation implements Runnable {
- static volatile boolean active,manualStop,weeklyReading;
+ static volatile boolean active,manualStop,weeklyReading,squadReading,controllerSetupReading;
  final GameContextReader context;
  final File dir=GameObserver.DIR;
  CombatHudReader combatHud;
@@ -17,16 +17,20 @@ final class DailyAutomation implements Runnable {
  String action="",uid="",runId="",step="",message="",lastConsumed="",input="",errandEvidence="";boolean running,battery,reserve;long started,inputAt;
  int weeklyRemaining=-1,weeklyClaims;
  boolean enteringWeekly;
- JSONObject weeklyEvidence=new JSONObject();
- JSONObject plan,history;boolean errandsRun;long taskStarted,batteryAt;int availableBattery=-1;int stageIndex,stageTotal,estimatedBattles;long estimatedDuration;JSONArray completed=new JSONArray();int spent,battles,reserveUsed,reconnects;
+ JSONObject weeklyEvidence=new JSONObject(),screenEvidence=new JSONObject();long diagnosticAt;int diagnosticBattles=-1;String diagnosticStep="";
+ JSONObject plan,history;boolean errandsRun;long taskStarted,batteryAt;int availableBattery=-1;int stageIndex,stageTotal,estimatedBattles;long estimatedDuration;JSONArray completed=new JSONArray();int spent,battles,reserveUsed,reconnects,setupTouches;
  DailyAutomation(GameContextReader context){this.context=context;}
- static void manualOverride(){if(active)manualStop=true;}
+ static final ControllerOverride override=new ControllerOverride();
+ static void controllerEvent(int type,int code,int value,boolean own){if(override.event(type,code,value,own,android.os.SystemClock.elapsedRealtime(),active))manualStop=true;}
+ static boolean controllerStop(){if(active&&override.requested(android.os.SystemClock.elapsedRealtime()))manualStop=true;return manualStop;}
  JSONObject read(File file)throws Exception{if(!file.exists()||file.length()>16384)return new JSONObject();return new JSONObject(new String(Files.readAllBytes(file.toPath()),"UTF-8"));}
  void write(String file,JSONObject json)throws Exception{File next=new File(dir,file+".next"),out=new File(dir,file);try(FileOutputStream f=new FileOutputStream(next)){f.write(json.toString().getBytes("UTF-8"));}next.setReadable(true,false);if(!next.renameTo(out))throw new IOException("Could Not Publish Routine Status");}
- void publish(String state,String text)throws Exception{message=text;write("daily-status.json",new JSONObject().put("id",runId).put("action",action).put("state",state).put("running",running).put("step",step).put("message",text).put("startedAt",started).put("at",System.currentTimeMillis()).put("completed",completed).put("batterySpent",spent).put("reserveUsed",reserveUsed).put("battles",battles).put("input",input).put("inputAt",inputAt).put("inputMode","Controller").put("stageIndex",stageIndex).put("stageTotal",stageTotal).put("estimatedBattles",estimatedBattles).put("estimatedDurationMs",estimatedDuration).put("elapsedMs",System.currentTimeMillis()-started).put("taskStartedAt",taskStarted).put("batteryAvailable",availableBattery).put("batteryReadAt",batteryAt).put("weeklyRemaining",weeklyRemaining).put("weeklyClaims",weeklyClaims).put("weeklyScreen",weeklyEvidence));}
+ void diagnostic(String event,String state,String detail){try{RoutineDiagnostics.record(dir,new JSONObject().put("at",System.currentTimeMillis()).put("run",runId).put("event",event).put("action",action).put("state",state).put("step",safeDiagnostic(step)).put("message",safeDiagnostic(detail)).put("battles",battles).put("batterySpent",spent).put("reserveUsed",reserveUsed).put("screen",screenEvidence));}catch(Exception ignored){} }
+ static String safeDiagnostic(String s){return RoutineDiagnostics.safe(s);}
+ void publish(String state,String text)throws Exception{message=text;long diagnosticNow=System.currentTimeMillis();if(diagnosticNow-diagnosticAt>=10000||!step.equals(diagnosticStep)||battles!=diagnosticBattles||state.equals("attention")||state.equals("complete")||state.equals("stopped")){diagnosticAt=diagnosticNow;diagnosticStep=step;diagnosticBattles=battles;diagnostic("status",state,text);}write("daily-status.json",new JSONObject().put("id",runId).put("action",action).put("state",state).put("running",running).put("step",step).put("message",text).put("startedAt",started).put("at",System.currentTimeMillis()).put("completed",completed).put("batterySpent",spent).put("reserveUsed",reserveUsed).put("battles",battles).put("input",input).put("inputAt",inputAt).put("inputMode",controllerSetupReading&&input.equals("Setup Tap")?"Touch · Setup":"Controller").put("controllerSetupTouches",setupTouches).put("stageIndex",stageIndex).put("stageTotal",stageTotal).put("estimatedBattles",estimatedBattles).put("estimatedDurationMs",estimatedDuration).put("elapsedMs",System.currentTimeMillis()-started).put("taskStartedAt",taskStarted).put("batteryAvailable",availableBattery).put("batteryReadAt",batteryAt).put("weeklyRemaining",weeklyRemaining).put("weeklyClaims",weeklyClaims).put("weeklyScreen",weeklyEvidence));}
  void task(String title)throws Exception{if(!title.equals(step)){taskStarted=System.currentTimeMillis();}step=title;publish("running",title);}
  void check()throws Exception{
-  if(manualStop)throw new InterruptedException("Stopped By Controller Input");
+  if(controllerStop())throw new InterruptedException("Stopped By Controller Input");
   if(!GameObserver.watching())throw new InterruptedException("Companion Left The Foreground");
   JSONObject command=read(new File(dir,"daily-command.json"));if(command.optString("action").equals("stop")&&!command.optString("id").equals(runId))throw new InterruptedException("Stopped By You");
   if(System.currentTimeMillis()-started>DailyPolicy.RUN_LIMIT_MS)throw new IOException("Routine Time Limit Reached");
@@ -36,7 +40,7 @@ final class DailyAutomation implements Runnable {
  void awaitIdentity()throws Exception{
   long until=System.currentTimeMillis()+20000;
   while(System.currentTimeMillis()<until){
-   if(manualStop||!GameObserver.watching()||!foreground.gameVisible())throw new InterruptedException("Routine Stopped Before Session Confirmation");
+   if(controllerStop()||!GameObserver.watching()||!foreground.gameVisible())throw new InterruptedException("Routine Stopped Before Session Confirmation");
    JSONObject command=read(new File(dir,"daily-command.json"));if(command.optString("action").equals("stop")&&!command.optString("id").equals(runId))throw new InterruptedException("Stopped By You");
    JSONObject identity=context.latest;if(DailyPolicy.canContinue(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),System.currentTimeMillis()-identity.optLong("at")))return;
    publish("waiting","Confirming Your Linked Account");Thread.sleep(300);
@@ -44,6 +48,7 @@ final class DailyAutomation implements Runnable {
  }
  DailyScreen screen(boolean combat)throws Exception{
   check();foreground.focusGame();Bitmap b=capture.frame();DailyScreen frame;try{frame=new DailyScreen(b,ocr,classifier,combat&&!enteringWeekly);if(combat&&combatHud!=null&&!frame.results()&&!frame.loading())frame.combat=combatHud.read(b,ocr,frame);}finally{b.recycle();}
+  screenEvidence=frame.evidence();
   if(weeklyReading){WeeklyScreen w=frame.weekly;weeklyEvidence=new JSONObject().put("tab",frame.handbookTab).put("journal",frame.journal()).put("phase",frame.phase).put("hasReader",w!=null);if(w!=null)weeklyEvidence.put("list",w.huntList).put("remaining",w.remaining).put("board",w.board).put("tile",w.tile).put("claim",w.claim).put("setup",w.huntSetup).put("challenge",w.huntChallenge).put("squad",w.squad).put("requiredSquad",w.squadReady).put("presets",w.presets).put("waypointVisible",w.waypointX>=0).put("bossBar",frame.bossBar);}
   if(DailyPolicy.loginOrError(frame.text)){
    DailyScreen.Line reconnect=frame.find("reconnect",950,570,1320,690);
@@ -91,7 +96,7 @@ final class DailyAutomation implements Runnable {
   DailyScreen f=waitFor("The City Or Handbook",s->s.world()||s.journal());
   if(!f.journal()&&f.phase.equals("shortcuts")){controller.up("L2");Thread.sleep(400);f=screen(false);if(f.phase.equals("shortcuts")){press("B");Thread.sleep(1000);}f=waitFor("The City Or Handbook",s->s.journal()||s.phase.equals("exploring"));}
   if(!f.journal()){tap(f,1468,94,"START");f=waitFor("The Handbook",DailyScreen::journal);}
-  for(int i=0;i<6;i++){if(f.errands())return f;press("L1");f=waitFor("The Handbook",DailyScreen::journal);}throw new IOException("Daily Errands Tab Was Not Confirmed");
+  for(int i=0;i<6;i++){if(f.errands())return f;String direction=DailyPolicy.handbookDirection(f.handbookTab,1);if(direction==null||direction.isEmpty()){f=waitFor("Daily Errands Header",x->x.journal()&&(x.errands()||x.handbookTab>=0&&x.handbookTab!=1));continue;}press(direction);f=waitFor("The Handbook",DailyScreen::journal);}throw new IOException("Daily Errands Tab Was Not Confirmed");
  }
  void closeJournal(DailyScreen f)throws Exception{if(!f.journal())throw new IOException("Handbook Not Visible");for(int i=0;i<3;i++){press("B");Thread.sleep(1800);f=waitFor("The City Or Handbook",s->s.world()||s.journal());if(f.world()){world();return;}}throw new IOException("Handbook Did Not Close");}
  DailyScreen focusedErrand()throws Exception{return waitFor("Focused Errand Card",s->s.errands()&&(s.weeklySelected||s.focusedCard!=null&&!s.focusedTitle.isEmpty()));}
@@ -110,7 +115,7 @@ final class DailyAutomation implements Runnable {
  }
  boolean checkpoint(String key,String label)throws Exception{JSONObject tasks=history.optJSONObject("tasks");JSONObject record=tasks==null?null:tasks.optJSONObject(key);if(record==null||!DailyPolicy.taskCurrent(System.currentTimeMillis(),record.optLong("at")))return false;completed.put(label+" · Already Complete");publish("running",label);return true;}
  void checkpointDone(String key,String label,String evidence)throws Exception{JSONObject tasks=history.optJSONObject("tasks");if(tasks==null){tasks=new JSONObject();history.put("tasks",tasks);}tasks.put(key,new JSONObject().put("at",System.currentTimeMillis()).put("evidence",evidence));DailyHistory.save(dir,uid,history);completed.put(label);publish("running",label);}
- boolean allErrandsCurrent(long at){JSONObject tasks=history.optJSONObject("tasks");if(tasks==null)return false;for(String key:new String[]{"coffee","draw","store","temple"}){JSONObject record=tasks.optJSONObject(key);if(record==null||!DailyPolicy.taskCurrent(at,record.optLong("at")))return false;}return true;}
+ boolean allErrandsCurrent(long at){JSONObject tasks=history.optJSONObject("tasks");if(tasks==null)return false;for(String key:new String[]{"coffee","draw","store"}){JSONObject record=tasks.optJSONObject(key);if(record==null||!DailyPolicy.taskCurrent(at,record.optLong("at")))return false;}return true;}
  void coffee()throws Exception{
   task("80-Battery Coffee");if(checkpoint("coffee",step))return;if(!warpErrand("coffee")){checkpointDone("coffee",step,errandEvidence);return;}
   DailyScreen f=world();press("A");
@@ -121,14 +126,20 @@ final class DailyAutomation implements Runnable {
    DailyScreen.Line option=f.find("coffee",1250,300,1910,750);if(option!=null){tap(f,option,"A");break;}
    if(!f.has("tin master"))throw new IOException("Unexpected Coffee Dialogue");press("A");f=screen(false);
   }
-  long until=System.currentTimeMillis()+DailyPolicy.SCREEN_LIMIT_MS;boolean ordered=false,coffeeReward=false;
-  while(System.currentTimeMillis()<until){f=screen(false);if(f.world()&&coffeeReward){checkpointDone("coffee",step,"80 Battery Reward In Game");return;}
-   if(f.obtainedBattery==80||f.has("obtained")&&f.has("battery charge")&&f.has("80")){coffeeReward=true;tap(f,960,730,"A");ordered=true;}else if(f.has("tin master special")&&f.has("order")){
+  long until=System.currentTimeMillis()+DailyPolicy.SCREEN_LIMIT_MS;boolean ordered=false;
+  while(System.currentTimeMillis()<until){f=screen(false);
+   if(f.coffeeRewardReceipt){settleCoffeeReceipt();return;}else if(!ordered&&f.has("tin master special")&&f.has("order")){
     DailyScreen.Line drink=f.find("tin master special");if(!ordered&&drink!=null){tap(f,drink,"A");f=screen(false);}
     String lower=f.region(1000,700,1900,1075);if(!lower.contains("2000")&&!lower.contains("2 000")&&!lower.contains("2500")&&!lower.contains("free"))throw new IOException("Coffee Price Could Not Be Verified");
     DailyScreen.Line order=f.find("order",900,700,1910,1080);if(order==null)order=f.find("purchase",900,700,1910,1080);tap(f,order,"A");ordered=true;
-   }else if(f.has("tin master")&&f.find("no thanks")==null){press("A");}else Thread.sleep(400);
+   }else if(!ordered&&f.has("tin master")&&f.find("no thanks")==null){press("A");}else Thread.sleep(400);
   }throw new IOException("Coffee Completion Was Not Verified");
+ }
+ void settleCoffeeReceipt()throws Exception{settleCoffeeReceipt(true);}
+ void settleCoffeeReceipt(boolean required)throws Exception{
+  task("80-Battery Coffee");boolean seen=false;int confirmations=0;long until=System.currentTimeMillis()+60000;
+  while(System.currentTimeMillis()<until){DailyScreen f=screen(false);if(f.coffeeRewardReceipt){seen=true;if(++confirmations>4)throw new IOException("Coffee Confirmation Did Not Close");publish("running","Confirming 80-Battery Coffee");press("A");Thread.sleep(1800);continue;}if(seen&&f.world()){world();DailyScreen book=journal(),coffee=card(book,"coffee");boolean done=coffee!=null&&coffee.focusedDone();closeJournal(coffee==null?screen(false):coffee);if(done)checkpointDone("coffee",step,"Receipt Dismissed And Coffee Errand 1/1 In Game");else if(required)throw new IOException("Coffee Receipt Closed But Its Errand Was Not Complete");return;}if(seen&&f.has("tin master")){press("B");Thread.sleep(1000);continue;}publish("waiting","Waiting For Coffee Confirmation");Thread.sleep(500);}
+  throw new IOException("Coffee Reward Confirmation Was Not Verified");
  }
  void dailyDraw()throws Exception{
   task("Daily Draw");if(checkpoint("draw",step))return;if(!warpErrand("scratch")){checkpointDone("draw",step,errandEvidence);return;}DailyScreen f=screen(false);
@@ -181,32 +192,6 @@ final class DailyAutomation implements Runnable {
   }throw new IOException("Video Store Completion Was Not Verified");
  }
 
- void temple()throws Exception{
-  task("Suibian Temple");if(checkpoint("temple",step))return;warpQuick("failume heights","suibian temple");
-  waitFor("Temple Management",x->x.templeTab>=0||x.templeRewardReceipt);settleTemple();
- }
- void settleTemple()throws Exception{
-  long until=System.currentTimeMillis()+DailyPolicy.SCREEN_LIMIT_MS;int claims=0;boolean claimReceipt=false;
-  while(System.currentTimeMillis()<until){
-   DailyScreen f=screen(false);DailyPolicy.TempleAction action=DailyPolicy.templeAction(f.templeTab,f.templeRewardReceipt,f.templeClaimReady,f.templeStartReady,f.templeRunning);
-   switch(action){
-    case OPEN_AUTO:
-     publish("running","Opening Auto-Manage");press("R1");Thread.sleep(1500);waitFor("Selected Auto-Manage Tab",x->x.templeTab==1,30000);break;
-    case CLAIM:
-     if(++claims>2)throw new IOException("Temple Revenue Claim Did Not Settle");publish("running","Claiming Temple Revenue");press("X");Thread.sleep(2200);
-     waitFor("Temple Revenue Receipt",x->x.templeRewardReceipt||x.templeTab==1&&(x.templeStartReady||x.templeRunning),45000);break;
-    case RECEIPT:
-     // Only the verified Temple receipt can acknowledge rewards. Business Log's
-     // Total Obtained metric is not a reward dialog.
-     claimReceipt=true;publish("running","Temple Revenue Received");press("A");Thread.sleep(2000);break;
-    case START:
-     publish("running","Starting Auto-Manage");press("X");Thread.sleep(2000);waitFor("Auto-Manage Running",x->x.templeTab==1&&x.templeRunning,45000);break;
-    case RUNNING:
-     waitFor("Verified Auto-Manage Running",x->x.templeTab==1&&x.templeRunning,15000);checkpointDone("temple",step,claimReceipt?"Revenue Claimed And Auto-Manage Running In Game":"Auto-Manage Running In Game");closeToCity();return;
-    default:publish("waiting","Waiting For A Verified Temple Screen");Thread.sleep(750);
-   }
-  }throw new IOException("Temple Management Did Not Settle");
- }
  void rewards()throws Exception{
   task("Daily Rewards");DailyScreen f=journal();
   for(int attempt=0;attempt<5;attempt++){
@@ -238,7 +223,7 @@ final class DailyAutomation implements Runnable {
   while(System.currentTimeMillis()<until){DailyScreen f=screen(false);if(f.world()){world();return;}
    if(f.storeOpeningConfirm){if(++storeConfirms>4)throw new IOException("Video Store Confirmation Did Not Close");press("A");Thread.sleep(1800);continue;}
    if(f.journal()){closeJournal(f);return;}
-   boolean menu=farmingSetup(f)||f.has("restore battery charge")||f.has("options","storage","agents")||f.has("waves of enemies")||f.has("combat options")||f.has("more features")||f.farmingCategories||f.has("basic material","agent promotion","custom")||f.has("business")||f.has("temple")||f.has("assigned bangboo")||f.has("auto managed")||f.has("quick nav")||f.has("change areas")||f.weekly!=null&&(f.weekly.huntSetup||f.weekly.huntMenu||f.weekly.board||f.weekly.huntChallenge);
+   boolean menu=f.gameMenu||farmingSetup(f)||f.has("restore battery charge")||f.has("options","storage","agents")||f.has("waves of enemies")||f.has("combat options")||f.has("more features")||f.farmingCategories||f.has("basic material","agent promotion","custom")||f.has("business")||f.has("temple")||f.has("assigned bangboo")||f.has("auto managed")||f.has("quick nav")||f.has("change areas")||f.weekly!=null&&(f.weekly.huntSetup||f.weekly.huntMenu||f.weekly.board||f.weekly.huntChallenge);
    if(menu&&backs<6){press("B");backs++;Thread.sleep(2500);}
    else{publish("waiting","Waiting For The City To Settle");Thread.sleep(750);}
   }throw new IOException("Return To The City To Continue");
@@ -270,8 +255,21 @@ final class DailyAutomation implements Runnable {
   }
   return f;
  }
+ DailyScreen openGameMenu()throws Exception{
+  long until=System.currentTimeMillis()+25000,next=0;int attempts=0;
+  while(System.currentTimeMillis()<until){DailyScreen f=screen(false);if(f.gameMenu)return waitFor("Verified Game Menu",x->x.gameMenu,10000);
+   if(f.world()&&f.phase.equals("exploring")&&System.currentTimeMillis()>=next&&attempts<3&&(attempts==0||f.cityControls)){diagnostic("open_game_menu","running","Controller START Attempt "+(attempts+1));press("START");attempts++;next=System.currentTimeMillis()+5000;}
+   else Thread.sleep(400);
+  }throw new IOException("Game Menu Was Not Confirmed. No Battery Converted.");
+ }
+ void settleAwardReceipt()throws Exception{
+  long until=System.currentTimeMillis()+35000;int attempts=0;
+  while(System.currentTimeMillis()<until){DailyScreen f=screen(false);if((f.rewardPopup||f.has("obtained"))&&DailyPolicy.confirmCaption(f.receiptConfirm)){if(++attempts>4)throw new IOException("Battery Reward Confirmation Did Not Close");diagnostic("battery_receipt_confirm","running","Confirming Received Battery");press("A");Thread.sleep(1800);continue;}
+   if(!f.rewardPopup&&!f.has("obtained")&&(f.world()||f.gameMenu||f.has("restore battery charge")))return;Thread.sleep(500);
+  }throw new IOException("Battery Reward Receipt Needs Attention");
+ }
  void reserveTopOff(int needed)throws Exception{
-  if(needed<=0||needed>=100||reserveUsed!=0||availableBattery<=0)throw new IOException("Invalid Reserve Top-Off Request");int before=availableBattery;long beforeAt=System.currentTimeMillis();task("Final Batch · Backup Battery Charge");DailyScreen f=world();tap(f,159,89,"START");f=waitFor("Game Menu",s->s.has("options","storage","agents"));press("SELECT");f=waitFor("Battery Resource Bar",s->{for(int[] box:s.focusBoxes)if(box[0]>1100&&box[2]<1450&&box[1]<40&&box[3]<110)return true;return false;});press("A");
+  if(needed<=0||needed>=100||reserveUsed!=0||availableBattery<=0)throw new IOException("Invalid Reserve Top-Off Request");int before=availableBattery;long beforeAt=System.currentTimeMillis();task("Final Batch · Backup Battery Charge");DailyScreen f=world();f=openGameMenu();press("SELECT");f=waitFor("Battery Resource Bar",s->{for(int[] box:s.focusBoxes)if(box[0]>1100&&box[2]<1450&&box[1]<40&&box[3]<110)return true;return false;});press("A");
   f=waitFor("Backup Battery Charge",s->s.has("restore battery charge","extract backup battery charge"));
   // Select the Backup source, then verify its editable amount BEFORE any confirmation.
   tap(f,785,505,"A");f=waitFor("Selected Backup Battery Charge",s->s.backupAmount>0);
@@ -280,16 +278,19 @@ final class DailyAutomation implements Runnable {
    if(amount==needed){Thread.sleep(600);DailyScreen proof=screen(false);if(proof.backupAmount==needed&&proof.has("confirm")){f=proof;exact=true;break;}continue;}publish("running","Setting Backup Charge · "+amount+" → "+needed);press(amount>needed?"LEFT":"RIGHT");
   }
   if(!exact)throw new IOException("Could Not Set The Exact Backup Amount");if(!f.has("confirm"))throw new IOException("Backup Confirmation Could Not Be Read. Nothing Converted.");String budgetHold=DailyTestBudget.hold(dir,needed,"Final Batch · "+runId);press("A");Thread.sleep(2000);
-  f=waitFor("Backup Extraction Result",s->s.has("obtained")||s.has("restore battery charge")||s.has("options","storage","agents")||s.world());if(f.has("obtained")){press("A");}closeToCity();f=journal();int after=journalBattery(f);closeJournal(f);if(!DailyPolicy.backupConversion(before,needed,after,System.currentTimeMillis()-beforeAt))throw new IOException("Backup Conversion Needs Review. No More Reserves Will Be Used.");DailyTestBudget.confirm(dir,budgetHold);reserveUsed=needed;completed.put("Backup Battery Charge · "+needed);publish("running",step);
+  f=waitFor("Backup Extraction Result",s->s.has("obtained")||s.has("restore battery charge")||s.gameMenu||s.world());if(f.rewardPopup||f.has("obtained"))settleAwardReceipt();closeToCity();f=journal();int after=journalBattery(f);closeJournal(f);if(!DailyPolicy.backupConversion(before,needed,after,System.currentTimeMillis()-beforeAt))throw new IOException("Backup Conversion Needs Review. No More Reserves Will Be Used.");DailyTestBudget.confirm(dir,budgetHold);reserveUsed=needed;completed.put("Backup Battery Charge · "+needed);publish("running",step);
  }
 
  void battle(int expectedCost)throws Exception{battle(expectedCost,false);}
  void battle(int expectedCost,boolean weeklyBoss)throws Exception{
-  long battleStarted=System.currentTimeMillis();task((weeklyBoss?"Weekly Boss · Battle ":"Farming · Battle ")+(battles+1)+(estimatedBattles>0?" / ~"+estimatedBattles:""));long until=System.currentTimeMillis()+(weeklyBoss?10*60*1000L:DailyPolicy.BATTLE_LIMIT_MS);boolean fought=false;CombatRotation rotation=new CombatRotation();CombatActivity activity=new CombatActivity();combatHud=new CombatHudReader(dir);
+  long battleStarted=System.currentTimeMillis();task((weeklyBoss?"Weekly Boss · Battle ":"Farming · Battle ")+(battles+1)+(estimatedBattles>0?" / ~"+estimatedBattles:""));long until=System.currentTimeMillis()+(weeklyBoss?10*60*1000L:DailyPolicy.BATTLE_LIMIT_MS);boolean fought=false;CombatRotation rotation=new CombatRotation();CombatRecovery recovery=new CombatRecovery();CombatActivity activity=new CombatActivity();combatHud=new CombatHudReader(dir);
   try{
   while(System.currentTimeMillis()<until){DailyScreen f=screen(true);
-   if(f.phase.equals("combat")||f.combat!=null&&(f.combat.chain||weeklyBoss&&f.combat.controls&&f.combat.team.equals(CombatRotation.TEAM))){fought=true;
-    long now=System.currentTimeMillis();if(f.combat!=null&&f.combat.squadLost){pauseFailedCombat();throw new IOException("Squad Incomplete Or Agent Down. Battle Paused.");}CombatRotation.Action next=rotation.next(f.combat,now);
+   if(f.phase.equals("combat")||f.combat!=null&&(f.combat.chain||f.combat.controls&&f.combat.team.equals(CombatRotation.TEAM))){fought=true;
+    long now=System.currentTimeMillis();if(f.combat!=null&&f.combat.squadLost){pauseFailedCombat();throw new IOException("Squad Incomplete Or Agent Down. Battle Paused.");}CombatRecovery.Decision response=recovery.next(f.combat,now);
+    if(response.stop){diagnostic("combat_stall","attention",response.label);if(f.combat!=null&&f.combat.controls)pauseFailedCombat();throw new IOException(response.label);}
+    if(!response.run){if(!response.key.isEmpty()){diagnostic("combat_recovery","running",response.label+" · "+response.key);combatInput(new CombatRotation.Action(response.key,response.hold,1800,response.label,f.combat.at));activity.stalled(System.currentTimeMillis(),true);}else{publish("waiting",response.label);if(activity.stalled(now,false)){pauseFailedCombat();throw new IOException("Combat Target Or HUD Could Not Be Confirmed");}Thread.sleep(150);}continue;}
+    CombatRotation.Action next=rotation.next(f.combat,now);
     if(rotation.swapUnconfirmed(now)){pauseFailedCombat();throw new IOException("Agent Swap Could Not Be Confirmed. Battle Paused.");}
     if(next!=null){combatInput(next);activity.stalled(System.currentTimeMillis(),true);}
     else if(activity.stalled(now,false)){pauseFailedCombat();throw new IOException("Could Not Confirm The Combat HUD. Battle Paused.");}
@@ -310,12 +311,22 @@ final class DailyAutomation implements Runnable {
   // Animation waits are observed in the next frames; do not sleep through chain prompts.
  }
  void checkCombatHold()throws Exception{
-  if(manualStop)throw new InterruptedException("Stopped By Controller Input");
+  if(controllerStop())throw new InterruptedException("Stopped By Controller Input");
   if(!GameObserver.watching()||!foreground.gameVisible())throw new InterruptedException("Game Left The Foreground");
   JSONObject command=read(new File(dir,"daily-command.json"));
   if(command.optString("action").equals("stop")&&!command.optString("id").equals(runId))throw new InterruptedException("Stopped By You");
   JSONObject identity=context.latest;
   if(!DailyPolicy.canContinue(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),System.currentTimeMillis()-identity.optLong("at")))throw new InterruptedException("Session Confirmation Lost During Input");
+ }
+ void repeatFarmBattle(int batch)throws Exception{
+  long until=System.currentTimeMillis()+60000,nextPress=0;int attempts=0;
+  while(System.currentTimeMillis()<until){DailyScreen f=screen(false);if(f.loading()||f.phase.equals("combat"))return;
+   if(f.results()&&f.battleCleared&&System.currentTimeMillis()>=nextPress){
+    int[] cost=f.battery();if(cost==null||!DailyPolicy.safeDeploy(cost[0],cost[1],batch,spent)||!DailyPolicy.safeDeploy(availableBattery,batch,batch,spent))throw new IOException("Repeat Battery Cost Could Not Be Verified");
+    if(f.find("do it again",900,850,1550,1080)==null)throw new IOException("Repeat Control Could Not Be Verified");
+    if(attempts>=3)throw new IOException("Repeat Did Not Start After Confirmed Inputs");publish("running",attempts==0?"Starting The Next Battle":"Retrying The Confirmed Repeat Control");press("X");attempts++;nextPress=System.currentTimeMillis()+5000;
+   }else publish("waiting","Waiting For The Next Battle To Load");Thread.sleep(500);
+  }throw new IOException("Repeat Battle Transition Was Not Verified");
  }
  void farm()throws Exception{
   String target=plan.optString("target","dennies");if(!Arrays.asList("dennies","agent-xp","engine-xp","plating","promotion","engine-promotion","skills","discs","expert").contains(target))throw new IOException("Unknown Farm Target");
@@ -324,10 +335,19 @@ final class DailyAutomation implements Runnable {
    if(available<batch){if(reserveUsed>0){completed.put("Battery Farming · "+available+" Newly Regenerated");return;}if(!reserve){completed.put("Battery Farming · "+available+" Remaining");return;}reserveTopOff(batch-available);}
    f=prepareFarm();if(f.battery()==null)f=waitFor("Farming Battery Cost",s->s.battery()!=null&&(s.has("waves of enemies")||s.has("combat options")));int[] cost=f.battery();if(cost==null||!DailyPolicy.safeDeploy(cost[0],cost[1],batch,spent))throw new IOException("Battle Cost Does Not Match Your Selected Batch");
    DailyScreen.Line next=f.find("next",1450,950,1850,1075);if(next!=null||f.has("waves of enemies")){press("START");f=waitFor("Your Squad",s->s.has("combat options")&&s.find("deploy")!=null);}
-   if(f.battery()==null)f=waitFor("Deployment Battery Cost",s->s.battery()!=null&&s.has("combat options"));cost=f.battery();if(cost==null||!DailyPolicy.safeDeploy(cost[0],cost[1],batch,spent))throw new IOException("Deployment Cost Could Not Be Verified");press("START");battle(batch);
+   // Each stage remembers its own squad. Verify/correct it before any paid
+   // deployment, then reread its Battery cost from the verified squad screen.
+   squadReading=true;
+   try{
+    f=WeeklySquad.ensure(this,false);
+    f=waitFor("Verified Farming Squad And Cost",s->s.weekly!=null&&s.weekly.squad&&s.weekly.squadReady&&s.battery()!=null);
+    cost=f.battery();if(cost==null||!DailyPolicy.safeFarmDeploy(f.weekly.squadReady,cost[0],cost[1],batch,spent))throw new IOException("Farming Squad Or Deployment Cost Could Not Be Verified. No Deployment Sent.");
+    press("START");
+   }finally{squadReading=false;}
+   battle(batch);
    while(battles<DailyPolicy.MAX_BATTLES&&DailyPolicy.safeDeploy(availableBattery,batch,batch,spent)){
     f=waitFor("Battle Results",DailyScreen::results);int[] shown=f.battery();if(shown!=null&&shown[1]!=batch)throw new IOException("Repeat Cost Changed");
-    Thread.sleep(2500);f=screen(false);DailyScreen.Line repeat=f.find("do it again",900,850,1500,1080);if(repeat==null)throw new IOException("Repeat Control Could Not Be Verified");press("X");battle(batch);
+    Thread.sleep(2500);f=screen(false);DailyScreen.Line repeat=f.find("do it again",900,850,1500,1080);if(repeat==null)throw new IOException("Repeat Control Could Not Be Verified");repeatFarmBattle(batch);battle(batch);
    }
    f=screen(false);tap(f,f.find("complete",1400,950,1850,1075),"B");waitFor("Post-Battle",s->s.world()||farmingSetup(s)||s.farmingCategories||s.journal());closeToCity();
   }throw new IOException("Maximum Battle Count Reached");
@@ -349,18 +369,18 @@ final class DailyAutomation implements Runnable {
    while(GameObserver.watching()){
     JSONObject command=read(new File(dir,"daily-command.json"));String id=command.optString("id");
     if(!id.isEmpty()&&!id.equals(lastConsumed)&&(command.optString("action").equals("start")||command.optString("action").equals("scan")||command.optString("action").equals("weekly")||command.optString("action").equals("weekly-scan"))&&System.currentTimeMillis()-command.optLong("issuedAt")<10000){
-     lastConsumed=id;write("daily-consumed.json",new JSONObject().put("id",id));runId=id;action=command.optString("action");weeklyReading=action.startsWith("weekly");uid=command.optString("uid");plan=command.optJSONObject("plan");if(plan==null)plan=new JSONObject();battery=action.equals("start")&&command.optBoolean("battery");reserve=plan.optBoolean("reserve",true);started=System.currentTimeMillis();history=null;availableBattery=-1;batteryAt=0;stageIndex=stageTotal=estimatedBattles=0;estimatedDuration=0;step="";completed=new JSONArray();spent=battles=reserveUsed=reconnects=weeklyClaims=0;weeklyRemaining=-1;manualStop=false;running=active=true;
-     try{if(command.optString("action").equals("start")&&uid.matches("[1-9][0-9]{7,11}")){history=DailyHistory.read(dir,uid);history.put("lastTriggeredAt",started).put("lastState","running");DailyHistory.save(dir,uid,history);}capture=new GameCapture(1920,1080);foreground=new GameCapture.Foreground();controller=new RoutineController(foreground);ocr=new OcrEngine();classifier=new HudClassifier(new String(Files.readAllBytes(new File(dir,"hud-templates.json").toPath()),"UTF-8"));task("Checking Your Session");awaitIdentity();final boolean incompleteErrands=action.equals("start")&&!plan.optBoolean("farmOnly")&&history!=null&&!DailyHistory.cycleComplete(history,started),recoverTemple=incompleteErrands&&plan.optBoolean("temple",true),recoverStore=incompleteErrands&&plan.optBoolean("store",true);DailyScreen f=waitFor("Your Linked City Session Or Pending Errand",s->{JSONObject identity=context.latest;long age=System.currentTimeMillis()-identity.optLong("at");return DailyPolicy.canStart(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),s.phase,!s.touch,age)||DailyPolicy.canResumeErrand(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),age,recoverTemple,s.templeTab>=0||s.templeRewardReceipt)||DailyPolicy.canResumeErrand(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),age,recoverStore,s.storeOpeningConfirm)||WeeklyPolicy.exhaustedReturn(action.equals("weekly"),!s.touch,s.weekly!=null&&s.weekly.huntSetup,s.weekly==null?-1:s.weekly.remaining)&&DailyPolicy.canContinue(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),age);},30000);
+     lastConsumed=id;write("daily-consumed.json",new JSONObject().put("id",id));runId=id;action=command.optString("action");weeklyReading=action.startsWith("weekly");uid=command.optString("uid");plan=command.optJSONObject("plan");if(plan==null)plan=new JSONObject();battery=action.equals("start")&&command.optBoolean("battery");reserve=plan.optBoolean("reserve",true);started=System.currentTimeMillis();history=null;availableBattery=-1;batteryAt=0;stageIndex=stageTotal=estimatedBattles=0;estimatedDuration=0;step="";completed=new JSONArray();spent=battles=reserveUsed=reconnects=weeklyClaims=setupTouches=0;weeklyRemaining=-1;override.reset();manualStop=false;running=active=true;
+     try{if(command.optString("action").equals("start")&&uid.matches("[1-9][0-9]{7,11}")){history=DailyHistory.read(dir,uid);history.put("lastTriggeredAt",started).put("lastState","running");DailyHistory.save(dir,uid,history);}capture=new GameCapture(1920,1080);foreground=new GameCapture.Foreground();controller=new RoutineController(foreground);ocr=new OcrEngine();classifier=new HudClassifier(new String(Files.readAllBytes(new File(dir,"hud-templates.json").toPath()),"UTF-8"));task("Checking Your Session");awaitIdentity();ControllerSetup.ensure(this);final boolean incompleteErrands=action.equals("start")&&!plan.optBoolean("farmOnly")&&history!=null&&!DailyHistory.cycleComplete(history,started),recoverStore=incompleteErrands&&plan.optBoolean("store",true),recoverCoffee=action.equals("start");DailyScreen f=waitFor("Your Linked City Session Or Pending Errand",s->{JSONObject identity=context.latest;long age=System.currentTimeMillis()-identity.optLong("at");return DailyPolicy.canStart(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),s.phase,!s.touch,age)||DailyPolicy.canResumeErrand(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),age,recoverStore,s.storeOpeningConfirm)||DailyPolicy.canResumeErrand(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),age,recoverCoffee,s.coffeeRewardReceipt)||WeeklyPolicy.exhaustedReturn(action.equals("weekly"),!s.touch,s.weekly!=null&&s.weekly.huntSetup,s.weekly==null?-1:s.weekly.remaining)&&DailyPolicy.canContinue(uid,identity.optString("uid"),identity.optBoolean("uidConfirmed"),age);},30000);
+      if(recoverCoffee&&f.coffeeRewardReceipt){settleCoffeeReceipt(false);f=screen(false);}
       if(WeeklyPolicy.exhaustedReturn(action.equals("weekly"),!f.touch,f.weekly!=null&&f.weekly.huntSetup,f.weekly==null?-1:f.weekly.remaining)){task("Returning From Completed Weekly Hunts");closeToCity();}
       if(action.startsWith("weekly")){new WeeklyAutomation(this).run(action.equals("weekly-scan"));}else if(action.equals("scan")){scanStages();}else {
        history=DailyHistory.read(dir,uid);errandsRun=!plan.optBoolean("farmOnly")&&!DailyHistory.cycleComplete(history,started);
        history.put("lastTriggeredAt",started).put("lastState","running");DailyHistory.save(dir,uid,history);
-       stageIndex=0;stageTotal=2;for(String k:new String[]{"coffee","draw","store","temple"})if(errandsRun&&plan.optBoolean(k,true))stageTotal++;if(battery)stageTotal++;if(errandsRun)stageTotal++;
+       stageIndex=0;stageTotal=2;for(String k:new String[]{"coffee","draw","store"})if(errandsRun&&plan.optBoolean(k,true))stageTotal++;if(battery)stageTotal++;if(errandsRun)stageTotal++;
        estimatedBattles=0;estimatedDuration=DailyPolicy.estimateMs(stageTotal,0,history.optLong("battleEstimateMs",144000));
        if(recoverStore&&!f.world()&&f.storeOpeningConfirm){task("Video Store");publish("running","Resuming Video Store Opening");settleStore();}
-       if(recoverTemple&&!f.world()&&(f.templeTab>=0||f.templeRewardReceipt)){task("Suibian Temple");publish("running","Resuming Temple Claim");settleTemple();}
        rewards();stageIndex++;
-       if(errandsRun){if(plan.optBoolean("coffee",true)){coffee();stageIndex++;}if(plan.optBoolean("draw",true)){dailyDraw();stageIndex++;}if(plan.optBoolean("store",true)){store();stageIndex++;}if(plan.optBoolean("temple",true)){temple();stageIndex++;}rewards();stageIndex++;saveErrandCompletion();}
+       if(errandsRun){if(plan.optBoolean("coffee",true)){coffee();stageIndex++;}if(plan.optBoolean("draw",true)){dailyDraw();stageIndex++;}if(plan.optBoolean("store",true)){store();stageIndex++;}rewards();stageIndex++;saveErrandCompletion();}
        if(battery){farm();stageIndex++;}
        rewards();stageIndex++;saveErrandCompletion();
       }running=active=false;publish("complete",action.equals("weekly-scan")?"Weekly Boss List Updated":action.equals("weekly")?"Weekly Routine Complete":action.equals("scan")?"Stage List Updated":"Routine Complete");

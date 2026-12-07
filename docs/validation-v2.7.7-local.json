@@ -1,0 +1,66 @@
+{
+  "version": "2.7.7",
+  "versionCode": 31,
+  "date": "2026-12-03",
+  "status": "signed-installed-wirelessly-awaiting-live-route",
+  "inherits": [
+    "validation-v2.7.6-local.json"
+  ],
+  "removedAutomation": [
+    "Temple route and travel",
+    "Temple revenue claim and management inputs",
+    "Temple receipt/management retry entry points",
+    "Temple plan switch and legacy saved-plan restoration",
+    "Temple requirement in daily completion, ETA and progress counts"
+  ],
+  "preserved": [
+    "Coffee",
+    "Daily Draw",
+    "Video Store",
+    "Daily reward checks before and after farming",
+    "Passive Temple account details"
+  ],
+  "homepage": {
+    "replacement": "Expiring Events",
+    "positions": [
+      "Today grid",
+      "Combat mini grid"
+    ],
+    "selection": "Earliest ending active event with pending or unknown rewards",
+    "rewardDisplay": "Remaining Polychromes when supplied; Check when unknown",
+    "deadline": "Time remaining and exact end time in title",
+    "tap": "Calendar",
+    "missingDatesOrSnapshot": "Unknown, never complete",
+    "syncFailure": "Unavailable, never complete",
+    "emptyVerifiedList": "Clear",
+    "claimedPolychromes": "Done; does not claim other reward types complete"
+  },
+  "hostChecks": {
+    "native": 763,
+    "ui": 96,
+    "layoutViews": 19,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "signedBuildVerified": true,
+    "focusedLayoutViewport": [
+      538,
+      468
+    ]
+  },
+  "installation": {
+    "installed": true,
+    "result": "Success",
+    "version": "2.7.7",
+    "versionCode": 31,
+    "transport": "Wireless ADB Over Mac Hotspot"
+  },
+  "thorAccessed": true,
+  "gameInputs": 0,
+  "resourcesSpent": 0,
+  "githubUpdated": false,
+  "pending": [
+    "Next full daily route without Temple",
+    "Live event snapshot display on Thor"
+  ],
+  "apkSha256": "6cdffc1c5accefe98683059bb44144b4f92354d819f02e5f5d9aecff5aafb9bd"
+}

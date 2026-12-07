@@ -1,0 +1,44 @@
+{
+  "version": "2.7.4",
+  "versionCode": 28,
+  "date": "2026-11-30",
+  "status": "signed-installed-awaiting-user-test",
+  "inherits": [
+    "validation-v2.7.3-local.json"
+  ],
+  "controllerOverride": {
+    "gesture": "L3 + R3",
+    "holdMs": 1000,
+    "ordinaryInputsCancel": false,
+    "physicalInputsStillReachGame": true,
+    "injectedInputsArmGesture": false,
+    "newRunDisarms": true,
+    "droppedEventsDisarm": true,
+    "monotonicClock": true,
+    "onScreenStopUnchanged": true,
+    "foregroundSessionGuardsUnchanged": true,
+    "heldInputReleaseHostChecked": true
+  },
+  "hostChecks": {
+    "native": 707,
+    "ui": 83,
+    "signedBuildVerified": true,
+    "publicationAudit": true,
+    "diffCheck": true
+  },
+  "installation": {
+    "installed": true,
+    "launchedAfterInstall": false,
+    "result": "Success",
+    "versionName": "2.7.4",
+    "versionCode": 28
+  },
+  "todayGameplayTests": false,
+  "todayGameInputs": 0,
+  "pending": [
+    "Live controller stop gesture",
+    "Inherited fresh Battery and combat recovery verification"
+  ],
+  "githubUpdated": false,
+  "apkSha256": "70f94f1deb4ecb9498a922e78eec848b2ed58807a89277b8d203d9844bea658e"
+}

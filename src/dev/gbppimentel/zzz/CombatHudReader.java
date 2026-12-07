@@ -31,7 +31,7 @@ final class CombatHudReader {
   if(current.equals(CombatRotation.TEAM)){if(++completeFrames>=2){members.clear();members.addAll(current);teamConfirmed=true;}}
   else {completeFrames=0;for(String id:current)if(!CombatRotation.TEAM.contains(id)){members.clear();teamConfirmed=false;}}
   if(teamConfirmed)out.team.addAll(members);
-  boolean controls=CombatHudSignals.controllerVisible(pixels,960,540);out.controls=controls;
+  boolean controls=CombatHudSignals.controllerVisible(pixels,960,540);out.controls=controls;out.target=controls?CombatTarget.read(pixels,960,540):null;
   if(controls&&teamConfirmed&&current.size()<3){if(missingSince==0)missingSince=out.at;out.squadLost=out.at-missingSince>=4000;}else missingSince=0;
   out.health=controls?CombatHudSignals.healthRatio(pixels,960,540):-1;out.lowHealth=out.health>=0&&out.health<.3;
   if(controls){out.skillReady=CombatHudSignals.skillReady(pixels,960,540,out.active);out.ultimateReady=CombatHudSignals.ultimateReady(pixels,960,540);}

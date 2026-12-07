@@ -1,0 +1,48 @@
+{
+  "version": "2.7.8",
+  "versionCode": 32,
+  "date": "2026-12-03",
+  "status": "signed-installed-usb-awaiting-final-top-up-run",
+  "inherits": [
+    "validation-v2.7.7-local.json"
+  ],
+  "cause": "Footer OCR regions clipped Options, Storage and Agents; runner stopped before reserve conversion after six verified disc battles.",
+  "evidence": {
+    "completedBattles": 6,
+    "batterySpent": 360,
+    "remainingAtFailure": 41,
+    "reserveUsed": 0,
+    "oldCaptionsFailedInSamples": 3,
+    "correctedCaptionsPassedSamples": 3,
+    "productionMenuReaderPassedSamples": 6
+  },
+  "hostChecks": {
+    "native": 770,
+    "ui": 96,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "signedCertificateMatchesPriorVersion": true
+  },
+  "installation": {
+    "installed": true,
+    "transport": "USB",
+    "version": "2.7.8",
+    "versionCode": 32,
+    "companionDisplay": 4
+  },
+  "gameInputs": 0,
+  "resourcesSpent": 0,
+  "githubUpdated": false,
+  "apkSha256": "a5e0452175797995211dbc0fed060fd866bf1353361431656f564d2ca7d4feb5",
+  "pending": [
+    "Exact reserve extraction and final farming battle with this build",
+    "Closing daily reward claims after final farming battle"
+  ],
+  "preserved": [
+    "One final reserve filler",
+    "Exact extraction quantity verification",
+    "No Polychrome or Ether Battery spending",
+    "Controller input routing",
+    "Retired Temple automation"
+  ]
+}

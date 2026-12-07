@@ -1,0 +1,73 @@
+{
+  "version": "2.7.1",
+  "versionCode": 25,
+  "date": "2026-11-29",
+  "status": "local-signed-installed-targeted-retry-passed",
+  "hostChecks": {
+    "native": 519,
+    "ui": 83,
+    "unsignedBuildPassed": true,
+    "signedBuildVerified": true
+  },
+  "handbook": {
+    "oldTacticsReader": {
+      "journal": false,
+      "world": true,
+      "tab": 4
+    },
+    "newTacticsReader": {
+      "journal": true,
+      "world": false,
+      "tab": 4
+    },
+    "fixedHeaderCaptionProbePassed": true,
+    "coffeeSkippedOpeningRewardsPassed": true,
+    "dailyDrawPassed": true,
+    "coffeeSkippedRetry": {
+      "state": "complete",
+      "durationMs": 354057,
+      "completed": [
+        "Opening Rewards",
+        "Daily Draw",
+        "Video Store",
+        "Suibian Temple",
+        "Final Rewards"
+      ],
+      "battles": 0,
+      "batterySpent": 0,
+      "reserveUsed": 0,
+      "returnedToCity": true
+    }
+  },
+  "coffee": {
+    "reportedIssue": "80 Battery obtained, stopped on Confirm",
+    "originalFailedScreenAvailable": false,
+    "verifiedReceiptUsesBoundedControllerConfirm": true,
+    "skippedCoffeeReceiptRecoveryAdded": true,
+    "freshCoffeeReceiptLiveRetest": false,
+    "limitation": "Coffee was already claimed before the diagnostic session"
+  },
+  "resources": {
+    "batteryFarmingEnabled": false,
+    "backupUseEnabled": false,
+    "polychromesSpent": 0,
+    "batterySpent": 0,
+    "backupBatterySpent": 0
+  },
+  "installation": {
+    "finalSignedBuildInstalled": true,
+    "result": "Success",
+    "version": "2.7.1",
+    "versionCode": 25,
+    "method": "ADB same-signature update after routine completion"
+  },
+  "githubUpdated": false,
+  "store": {
+    "freshDayOpeningAndConfirmationPassed": true,
+    "focusedErrandCompletionVerified": true
+  },
+  "temple": {
+    "claimManagementAndReturnPassed": true
+  },
+  "apkSha256": "a91da762a264293f0a367fb8b1b0590627d39465c32c140cccd04e074e773279"
+}

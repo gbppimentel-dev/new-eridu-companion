@@ -24,6 +24,14 @@ final class GameCapture {
   Foreground()throws Exception{service=Class.forName("android.app.ActivityTaskManager").getDeclaredMethod("getService").invoke(null);tasks=service.getClass().getMethod("getTasks",int.class,boolean.class,boolean.class,int.class);}
   String topPackage(){try{List<?> list=(List<?>)tasks.invoke(service,8,false,false,0);for(Object info:list){Object component=info.getClass().getField("topActivity").get(info);if(component==null)continue;boolean visible=true;try{visible=info.getClass().getField("isVisible").getBoolean(info);}catch(Exception ignored){}if(!visible)continue;String pkg=(String)component.getClass().getMethod("getPackageName").invoke(component);return pkg;}return "";}catch(Exception e){return null;}}
   void focusGame()throws Exception{List<?> list=(List<?>)tasks.invoke(service,8,false,false,0);for(Object info:list){Object component=info.getClass().getField("topActivity").get(info);if(component==null)continue;String pkg=(String)component.getClass().getMethod("getPackageName").invoke(component);boolean visible=info.getClass().getField("isVisible").getBoolean(info);if(!visible)continue;if(!"com.HoYoverse.Nap".equals(pkg))throw new IllegalStateException("Game Left The Foreground");int task=info.getClass().getField("taskId").getInt(info);service.getClass().getMethod("setFocusedTask",int.class).invoke(service,task);return;}throw new IllegalStateException("Game Task Unavailable");}
+  void activateGameInput()throws Exception{
+   if(!gameVisible())throw new IllegalStateException("Game Left The Foreground");
+   // setFocusedTask alone may leave global key delivery on the other display.
+   // Deliver an intent to the already-visible game instance once at routine start.
+   Process p=new ProcessBuilder("/system/bin/am","start","--display","0","-n","com.HoYoverse.Nap/com.mihoyo.combosdk.ComboSDKActivity").redirectErrorStream(true).start();
+   try{if(!p.waitFor(4000,java.util.concurrent.TimeUnit.MILLISECONDS)||p.exitValue()!=0)throw new IllegalStateException("Game Controller Focus Could Not Be Restored");}finally{p.destroy();}
+   Thread.sleep(350);if(!gameVisible())throw new IllegalStateException("Game Left The Foreground");focusGame();
+  }
   boolean gameVisible(){return "com.HoYoverse.Nap".equals(topPackage());}
  }
 }

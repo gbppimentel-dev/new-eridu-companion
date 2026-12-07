@@ -1,0 +1,46 @@
+{
+  "version": "2.7.12",
+  "versionCode": 36,
+  "date": "2026-12-07",
+  "cause": "Alternate one-line Video Store opening confirmation did not match the original two-line text and crop gates.",
+  "hostChecks": {
+    "native": 822,
+    "ui": 96,
+    "publicationAudit": true,
+    "diffCheck": true
+  },
+  "savedScreenReplay": {
+    "storeConfirm": true,
+    "world": false,
+    "message": "When the Dennies pour in, prosperity will follow!",
+    "button": "Confirm"
+  },
+  "installation": {
+    "installed": true,
+    "transport": "USB",
+    "companionDisplay": 4
+  },
+  "apkSha256": "8231a9402f923e2c4562cbac76ea1f74deb4185b68f4a1b8af8464613b975f18",
+  "liveResume": {
+    "verified": [
+      "Daily reward claims",
+      "Coffee and Draw skipped using completed checkpoints",
+      "Video Store verified complete",
+      "Advanced to Battery Farming",
+      "In-game Battery read as 320"
+    ],
+    "latestElapsedMs": 119675,
+    "completionVerified": false,
+    "limitation": "Thor disconnected from wired ADB after farming began; no further inputs sent. Routine runs locally."
+  },
+  "githubUpdated": true,
+  "controllerRecovery": {
+    "observed": "Repeated gamepad confirmations did not dismiss popup after companion install; delivering intent to already-visible game restored input and cleared it.",
+    "fix": "Activate visible main-display game instance once at controller initialization.",
+    "touchFallbackAdded": false,
+    "discoveryHardening": "Require BTN_SOUTH, BTN_EAST, ABS_X and ABS_Y; initial probe selected real event9, so virtual mouse selection was not confirmed as this failure cause."
+  },
+  "publicBuildDeviceValidated": true,
+  "endToEndFarmingValidated": false,
+  "sourceScope": "Includes local v2.7.1 through v2.7.12 changes"
+}

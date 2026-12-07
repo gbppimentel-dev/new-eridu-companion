@@ -1,0 +1,61 @@
+{
+  "version": "2.7.11",
+  "versionCode": 35,
+  "date": "2026-12-07",
+  "status": "signed-installed-usb-controller-setup-live-passed",
+  "inherits": [
+    "validation-v2.7.10-local.json"
+  ],
+  "cause": "Touch layout prevented the existing controller-only daily start gate.",
+  "setup": {
+    "trigger": "Only user-requested routine after linked-account verification",
+    "touchTargets": [
+      "City Menu",
+      "Options",
+      "Input",
+      "UI Layout",
+      "Controller"
+    ],
+    "gameplayInputs": "Controller",
+    "alreadyController": "No setup inputs",
+    "unknownScreens": "No speculative touches"
+  },
+  "liveTests": {
+    "touchToControllerAndCity": {
+      "passed": true,
+      "elapsedMs": 43518,
+      "errandsStarted": false,
+      "batterySpent": 0,
+      "reserveUsed": 0
+    },
+    "alreadyController": {
+      "passed": true,
+      "elapsedMs": 11524,
+      "input": "",
+      "inputAt": 0,
+      "batterySpent": 0,
+      "reserveUsed": 0
+    }
+  },
+  "hostChecks": {
+    "native": 807,
+    "ui": 96,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "sameSigningCertificate": true
+  },
+  "githubUpdated": false,
+  "pending": [
+    "Next full daily run from Touch mode",
+    "Physical Back hold capture for separate app-exchange issue"
+  ],
+  "separateShortcutIssue": "Physical Back hold capture pending; no shortcut mappings or assistant preferences changed",
+  "installation": {
+    "installed": true,
+    "version": "2.7.11",
+    "versionCode": 35,
+    "transport": "USB",
+    "companionDisplay": 4
+  },
+  "apkSha256": "095e81bf7fea789f561c8be5cdf0c91d3b533d5fea098501d175bfda64d70e30"
+}

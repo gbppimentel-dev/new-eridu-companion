@@ -16,7 +16,7 @@ A persistently missing squad portrait while normal combat controls remain visibl
 
 R1 swaps are acknowledged by a newly observed active portrait. If an input is swallowed by an EX/impact animation, the routine retries at most twice, spaced apart and only while fresh portraits repeatedly confirm the same original agent. A bounded failure pauses the battle instead of advancing an assumed order. Chain choices require the chain prompt plus a recognized agent name and its corresponding LB/RB legend. Claret is preferred on either side. A recognized support is accepted when Claret is not offered; unrecognized choices receive no input and may expire in game.
 
-Holds are bounded to two seconds. The routine checks Stop, unexpected physical input, game visibility, observer heartbeat and linked-session freshness throughout the hold, and attempts release even if a press, wait or guard fails. Menu navigation and resource rules remain the existing controller-only routine. A different/unrecognized squad does not receive the former generic attack loop.
+Holds are bounded to two seconds. The routine checks Stop, the deliberate one-second L3 + R3 hold, game visibility, observer heartbeat and linked-session freshness throughout the hold, and attempts release even if a press, wait or guard fails. Menu navigation and resource rules remain the existing controller-only routine. A different/unrecognized squad does not receive the former generic attack loop.
 
 ## Validation scope
 

@@ -1,0 +1,58 @@
+{
+  "version": "2.7.5",
+  "versionCode": 29,
+  "date": "2026-12-01",
+  "status": "signed-installed-live-encounter-recovered",
+  "inherits": [
+    "validation-v2.7.4-local.json"
+  ],
+  "rootCause": {
+    "stop": "No Target Progress. Battle Paused.",
+    "dailyErrandsCompleted": true,
+    "clearsBeforeStop": 1,
+    "enemyStillActive": true,
+    "greenHealthFillRecognized": false,
+    "depletedTranslucentBar": "Thin gold stagger rail visible"
+  },
+  "changes": [
+    "Thin contrast-bounded gold stagger-rail fallback",
+    "Retained independent target-progress watchdog and all session/squad/Stop guards",
+    "Target cue type in allowlisted diagnostics",
+    "Prefer a readable boss health bar before the weaker stagger fallback"
+  ],
+  "hostChecks": {
+    "native": 752,
+    "ui": 83,
+    "signedBuildVerified": true,
+    "publicationAudit": true,
+    "diffCheck": true
+  },
+  "liveVerification": {
+    "existingPausedEncounterOnly": true,
+    "productionReaderRotationUsed": true,
+    "cleared": true,
+    "rank": "S",
+    "areaPatrolResult": "1/1",
+    "twoMinuteObjective": "1/1",
+    "totalInGameBattleSeconds": 104,
+    "clearsAfterRecovery": 2,
+    "batterySpentAcrossOriginalRunAndRecovery": 120,
+    "backupUsed": 0,
+    "repeatStarted": false,
+    "leftOnEarnedResults": true,
+    "recoveryTestElapsedMs": 22497
+  },
+  "installation": {
+    "installed": true,
+    "result": "Success",
+    "version": "2.7.5",
+    "versionCode": 29,
+    "companionRestartedOnLowerScreen": true
+  },
+  "pending": [
+    "Next uninterrupted daily/farming route",
+    "Other depleted/occluded enemy bars and no-target recovery layouts"
+  ],
+  "githubUpdated": false,
+  "apkSha256": "5e8c175fa28cfcc5913a8b10f20e9932ad0cfe55bc2f75fffcc292f949f22bd8"
+}

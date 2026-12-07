@@ -1,0 +1,57 @@
+{
+  "version": "2.7.3",
+  "versionCode": 27,
+  "date": "2026-11-30",
+  "status": "signed-installed-awaiting-user-reset-test",
+  "inherits": [
+    "validation-v2.7.2-local.json"
+  ],
+  "scope": "Local fixes and install only. No gameplay or live capture authorized today.",
+  "retainedFailure": {
+    "step": "Final Batch \u00b7 Backup Battery Charge",
+    "error": "Could Not Verify Game Menu",
+    "running": false,
+    "battles": 4,
+    "batterySpent": 240,
+    "backupUsed": 0,
+    "combatFailureFramesAvailable": false
+  },
+  "changes": [
+    "Fixed-caption menu recognition and bounded verified-city START retries",
+    "Battery receipt recognition and bounded controller confirmation; coffee checkpoint requires completed in-game errand",
+    "Independent visual target/progress watchdog, short controller-axis recovery and bounded pause",
+    "Two rotating allowlisted diagnostic files, at most 128 KiB each; no raw OCR, images or credentials"
+  ],
+  "hostChecks": {
+    "native": 670,
+    "ui": 83,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "unsignedBuild": true,
+    "signedBuildVerified": true
+  },
+  "archivedImages": {
+    "activeCombatTargetCues": 4,
+    "stagingNoTarget": 1,
+    "resultsRejectedByControllerHudGate": 2,
+    "limitations": "Pixel cues are heuristic; archives do not validate live recovery or receipt OCR."
+  },
+  "installation": {
+    "installed": true,
+    "launchedAfterInstall": false,
+    "result": "Success",
+    "versionName": "2.7.3",
+    "versionCode": 27,
+    "packageVersionReadBack": true
+  },
+  "todayGameplayTests": false,
+  "todayGameInputs": 0,
+  "todayResourcesSpent": 0,
+  "pending": [
+    "Fresh coffee receipt dismissal and verified completion",
+    "Backup menu entry and extraction receipt handoff",
+    "Live wall/no-target recovery and resumed combat"
+  ],
+  "githubUpdated": false,
+  "apkSha256": "59178935ee0f701fb0fbff47526f4058d1be7d27ddee4219cafe07ccb726a63c"
+}

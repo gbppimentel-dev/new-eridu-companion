@@ -8,14 +8,14 @@
 
 **A second-screen companion for Zenless Zone Zero on AYN Thor.** Keep the game on top and use the lower screen for daily affairs, agents, builds, challenges, events and account records, with ZZZ artwork and controller feedback.
 
-[download the preview](https://github.com/gbppimentel-dev/new-eridu-companion/releases/tag/v2.7.0) · [setup](docs/SETUP.md) · [compatibility](docs/COMPATIBILITY.md) · [report a bug](https://github.com/gbppimentel-dev/new-eridu-companion/issues/new/choose)
+[download the preview](https://github.com/gbppimentel-dev/new-eridu-companion/releases/tag/v2.7.12) · [setup](docs/SETUP.md) · [compatibility](docs/COMPATIBILITY.md) · [report a bug](https://github.com/gbppimentel-dev/new-eridu-companion/issues/new/choose)
 
-**Status:** v2.7.0 development preview with opt-in daily routines and weekly boss automation. Hardware validation is partial: other bosses and an uninterrupted three-clear run with the final candidate remain unverified. See [weekly validation](docs/WEEKLY-ROUTINE.md), [daily validation](docs/DAILY-ROUTINE.md) and [compatibility](docs/COMPATIBILITY.md) before use.
+**Status:** v2.7.12 development preview with Video Store confirmation recovery, automatic Controller layout setup, deliberate Stop controls, combat recovery and verified farming squads. The signed APK is installed on Thor. The latest retry verified Store completion, claimed daily rewards and advanced to disc farming; USB disconnected before farming completion could be observed. See [release notes](docs/releases/v2.7.12.md), [daily validation](docs/DAILY-ROUTINE.md) and [compatibility](docs/COMPATIBILITY.md).
 
 ## What It Does
 
-- **Today:** Battery Charge, activity, scratch card, video store, weekly tasks, Hollow Zero and Bangboo status. incomplete values stay white, completed/okay values turn green, and full Battery Charge turns red.
-- **Automation:** opt-in daily errands, mandatory reward checks, material/Disc/Expert farming and one exact final-batch Backup Charge top-up. Do Weeklies adds Ridu/Hunt claims and free weekly bosses, with the required Koleda / Rina / Claret squad and no Battery spending.
+- **Today:** Battery Charge, activity, scratch card, video store, weekly tasks, Hollow Zero and expiring events. incomplete values stay white, completed/okay values turn green, and full Battery Charge turns red.
+- **Automation:** opt-in daily errands, mandatory reward checks, material/Disc/Expert farming and one exact final-batch Backup Charge top-up. Suibian Temple is excluded from daily automation. Do Weeklies adds Ridu/Hunt claims and free weekly bosses, with the required Koleda / Rina / Claret squad and no Battery spending.
 - **Agents & Bangboo:** a compact roster, original cutouts, rarity art, equipment and skill details.
 - **Guide:** completion progress, automatic next steps and available official build recommendations.
 - **Challenges:** recorded clears, teams, scores and cycle summaries when supplied by the service.
@@ -44,7 +44,7 @@ These are **synthetic UI previews**, rendered at the Thor lower-screen viewport 
 ## Install
 
 1. **install ZZZ** and use your own HoYoLAB account.
-2. **install the signed preview APK** from [releases](https://github.com/gbppimentel-dev/new-eridu-companion/releases/tag/v2.7.0).
+2. **install the signed preview APK** from [releases](https://github.com/gbppimentel-dev/new-eridu-companion/releases/tag/v2.7.12).
 3. **connect the account** from the companion's Account screen and select the correct game role/region. enable the needed Battle Records visibility in HoYoLAB.
 4. **pair in Cocoon:** open the ZZZ entry's options → companion app → New Eridu Companion → lower display.
 5. **launch through Cocoon.** the dashboard waits for a matching visible game UID instead of treating old saved data as a live session.
@@ -68,7 +68,7 @@ These are **synthetic UI previews**, rendered at the Thor lower-screen viewport 
 
 **account records:** availability, history coverage, publishing delays, verification and service changes can affect individual sections. cached data is timestamped. no game-memory access, game-file patches, save editing are used. Daily gameplay automation is opt-in; [validation is still in progress](docs/DAILY-ROUTINE.md).
 
-[compatibility matrix](docs/COMPATIBILITY.md) · [validation record](docs/validation-v2.7.0.json) · [open tasks](TASKS.md)
+[compatibility matrix](docs/COMPATIBILITY.md) · [validation record](docs/validation-v2.7.12.json) · [open tasks](TASKS.md)
 
 ## Docs & Development
 
@@ -76,7 +76,7 @@ These are **synthetic UI previews**, rendered at the Thor lower-screen viewport 
 - **[architecture](docs/ARCHITECTURE.md):** account requests, local observation and session coordination.
 - **[privacy](docs/PRIVACY.md):** credentials, screen processing and local storage.
 - **[building](docs/BUILDING.md):** portable builds, signing, checks and release packaging.
-- **[release notes](docs/releases/v2.7.0.md)** · **[changelog](CHANGELOG.md)** · **[contributing](CONTRIBUTING.md)**
+- **[release notes](docs/releases/v2.7.12.md)** · **[changelog](CHANGELOG.md)** · **[contributing](CONTRIBUTING.md)**
 
 ```sh
 node tests/ui-state.cjs

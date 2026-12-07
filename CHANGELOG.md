@@ -1,5 +1,91 @@
 # changelog
 
+## 2.7.12 — 2026-12-07
+
+- Restore input focus to the already-visible ZZZ instance once when starting controller automation, without changing screen placement.
+
+- Require gamepad buttons and stick axes when selecting the controller, excluding Odin Station Virtual Mouse despite its matching name prefix.
+
+- Recognize both Video Store opening messages and their different popup text/button positions.
+- Keep Confirm gated by a recognized Store opening message; verify the in-game errand before recording completion.
+- Resume an interrupted opening confirmation using the existing account and daily checkpoints.
+
+## 2.7.11 - Automatic Controller Layout Setup
+
+- Check ZZZ's layout after the linked-account check and before a user-requested routine. Leave an already-enabled Controller city session unchanged.
+- When Touch is selected, follow the verified city menu → Options → Input → UI Layout → Controller route, then return to the city before errands start.
+- Limit setup touches to five fixed, screen-verified settings controls. Errands, battles and the return route continue using the physical controller; no settings change occurs just from opening the companion.
+- Preserve pending receipt recovery, Stop/session guards and all currency restrictions. Unknown setup screens receive no speculative input.
+
+## 2.7.10 - Combat HUD Across Farming Arenas
+
+- Apply the existing controller-HUD fast path to daily farming as well as weekly bosses. A different arena background must not force slow menu OCR while the combat HUD is visible.
+- Drive the rotation from a visible controller HUD and confirmed required squad even when the background classifier says Unknown. Portrait freshness, repeated observations, swap confirmation and target/progress guards remain required.
+- Add bounded active-agent and frame-age evidence to private routine diagnostics to distinguish slow recognition from controller or squad failures.
+
+## 2.7.9 - Verify Farming Squad Before Deployment
+
+- Verify Koleda → Rina → Claret for every farming target and stage, using the existing saved-preset selector when a stage remembers another team.
+- Re-read the actual deployment squad and Battery cost after selecting a preset. Missing, unreadable or incorrect squads stop before deployment; battle rotation guards remain intact.
+- Share preset selection with weekly bosses while saving daily and weekly history separately. Enable the squad reader only during farming preparation.
+- Add deployment safety coverage for 40/60/100 Battery stages with wrong squads, insufficient Battery and changed costs.
+
+## 2.7.8 - Final Battery Top-Up Menu Recognition
+
+- Fix footer OCR regions for Options, Storage and Agents. The old regions clipped the labels and read neighboring captions, so the final Backup Battery Charge top-up stopped at the game menu after otherwise successful farming.
+- Preserve complete-label verification, controller inputs, one final reserve filler, exact extraction quantity checks and the blocks on Polychrome/Ether Battery spending.
+- Add regression checks for the observed clipped captions and the 41/42-to-60 disc-farming remainder.
+
+## 2.7.7 - Remove Temple Automation
+
+- Remove Suibian Temple travel, management, revenue claims and retry recovery from daily automation.
+- Remove its plan switch, strip it from old saved plans and exclude it from daily completion requirements, ETA and progress totals. Coffee, Daily Draw, Video Store and closing daily reward claims remain in the route.
+- Replace the homepage and combat mini Bangboo card with Expiring Events: nearest active pending event, remaining time and supplied Polychrome rewards. Open Calendar from the card; distinguish unavailable data, unknown reward totals and fully claimed Polychromes.
+- Retain passive Temple account information in Daily Affairs details.
+
+## 2.7.6 - Backup Menu Caption Fix
+
+- Correct the controller-menu Options crop, which was reading Mail in the live layout. Read the lower caption row to avoid the large navigation icons.
+- Accept at most two stray OCR characters beside each exact Options, Storage and Agents caption. All three remain required; unrelated phrases and missing labels are rejected.
+- This fixes recognition before the one-time Backup top-up. Exact quantity checks, reserve policy and purchase guards remain unchanged.
+
+## 2.7.5 - Depleted Enemy Bar Recognition
+
+- Recognize thin gold stagger rails when an active enemy’s health fill is depleted or translucent. Require contrast on both sides of the narrow rail, and reject broad orange surfaces and lower-floor lines.
+- Retain the existing squad/HUD, progress watchdog, bounded recovery and deliberate Stop guards. No-target detection no longer depends solely on green health fill.
+- Include the health/stagger cue type in allowlisted diagnostics to distinguish missed cues from genuine missing targets.
+- Recovered the actual paused December 1 Disc encounter with the revised production reader/rotation and verified S-rank 1/1 results. No repeat or Backup extraction was started.
+
+## 2.7.4 - Deliberate Controller Stop
+
+- Ignore ordinary physical button presses, trigger bumps and stick motion for routine cancellation. Hold L3 + R3 together for one second to stop daily, weekly and stage-scan runs.
+- Keep the companion Stop button and game/session guards unchanged. The hold is checked throughout injected inputs and releases held automation buttons on cancellation.
+- Ignore injected events, disarm at each new run and clear pending stick clicks after dropped input events. Physical inputs still reach the game.
+- Update routine hints to describe the deliberate stop gesture. Host checks cover accidental sustained inputs, short overlap, genuine holds, resets and release of held EX inputs. Live Thor testing remains pending.
+
+## 2.7.3 - Local Battery And Combat Recovery
+
+- Read the game menu from fixed Options, Storage and Agents captions; retry START only from verified city controls, with bounded waits before Backup extraction.
+- Recognize split Battery Charge receipt labels and controller Confirm captions; verify the coffee errand is actually complete after dismissal. Settle a confirmed Backup award before returning to farming.
+- Add a separate visual target/progress watchdog so sending attacks cannot keep a wall-facing rotation alive indefinitely. Use short controller camera/reposition pulses, then pause if recovery fails. Fresh HUD and the expected three-agent squad remain required.
+- Retain bounded, allowlisted local routine diagnostics across retries without saving screenshots, raw OCR or account credentials.
+- Prepared locally for the next daily reset. No gameplay tests were performed for this candidate; fresh receipt and target-recovery verification remain pending.
+
+## 2.7.2 - Local farming repeat fix
+
+- Verify result-screen Battery cost and the available local budget before repeating a cleared farm battle.
+- Retry an unaccepted repeat input at most three times, five seconds apart, only while the completed result and repeat control remain visible. Require loading or combat before beginning the next rotation.
+- Read the Disc result balance from a numeral-only crop, excluding the Battery icon; bright-label preprocessing avoids the captured 199-to-499 misread.
+- The requested Disc run earned five clears across recovery (300 Battery), including two automatic repeats with the fix. One exact 39-Backup refill funded the last batch; the final reward check passed, leaving 2 newly regenerated Battery. No Polychromes, Ether Batteries or Auto Combat tickets were used.
+
+## 2.7.1 - Local Handbook and coffee recovery fix
+
+- Recognize the Handbook from its selected tab and fixed header labels, including Tactics when sparse OCR misses Primer. A Handbook page can no longer be treated as the city in that case.
+- Select Errands by the shortest verified tab route; opening on Primer now uses R1 instead of wrapping left through Tactics.
+- Confirm a verified 80-Battery coffee receipt with bounded controller A retries, wait for dismissal, and avoid reordering while the previous order is pending.
+- Recover an already-earned coffee receipt even when coffee is skipped on retry; require the matching linked account, exact reward and Confirm caption. Known reward receipts are excluded from city detection.
+- 519 native checks and 83 UI checks pass. The coffee-skipped retry completed Daily Draw, fresh Video Store opening, Temple and final rewards on Thor in 5m54s with no Battery or reserve use. A fresh coffee receipt still needs the next daily reset because today's reward was already claimed.
+
 ## 2.7.0 — 2026-11-28 development preview
 
 - Add Do Weeklies beside Do Dailies and on the Weekly Tasks card. Choose Claims Only or Claims + Bosses, with a paged list read from the game.

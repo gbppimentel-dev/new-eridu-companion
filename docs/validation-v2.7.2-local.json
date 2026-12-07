@@ -1,0 +1,70 @@
+{
+  "version": "2.7.2",
+  "versionCode": 26,
+  "date": "2026-11-29",
+  "status": "user-requested-battery-run-complete-signature-verified",
+  "inherits": [
+    "validation-v2.7.1-local.json",
+    "validation-v2.7.0.json"
+  ],
+  "repeat": {
+    "unacceptedInitialRepeatReproduced": true,
+    "boundedRetries": 3,
+    "retryDelayMs": 5000,
+    "clearedResultAndCostRequired": true,
+    "localBudgetRequired": true,
+    "loadingOrCombatRequired": true,
+    "firstLiveAutomaticRepeatPassed": true,
+    "automaticRepeatsPassed": 2
+  },
+  "capturedResult": {
+    "oldBalanceCrop": "499/60",
+    "narrowBalanceCrop": "199/60",
+    "brightNarrowCrop": "199/60",
+    "cleared": true,
+    "repeatControl": true
+  },
+  "priorRun": {
+    "id": "05077a67-7d41-4bc8-8a7d-8fe8126e1357",
+    "verifiedBattles": 1,
+    "batterySpent": 60,
+    "backupUsed": 0,
+    "stoppedOnEarnedResultBeforeRecovery": true
+  },
+  "currentRun": {
+    "id": "c251c6c2-59c6-467e-87c5-45fb212cb46d",
+    "state": "complete",
+    "target": "Swiftspine And Splitclaw",
+    "batch": 60,
+    "backupPolicy": "One Exact Final-Batch Fill",
+    "durationMs": 908765,
+    "battles": 4,
+    "batterySpent": 240,
+    "backupUsed": 39,
+    "newlyRegeneratedBattery": 2,
+    "finalRewardCheck": true,
+    "returnedToCity": true
+  },
+  "installation": {
+    "finalSignedBuildInstalled": true,
+    "result": "Success",
+    "version": "2.7.2",
+    "versionCode": 26
+  },
+  "githubUpdated": false,
+  "apkSha256": "ed4be13ae31e47b4a0a6324097378f544c80b5249259a73400fc13212a4bb0d7",
+  "totalAcrossRecovery": {
+    "battles": 5,
+    "batterySpent": 300,
+    "backupUsed": 39,
+    "backupConversions": 1,
+    "polychromesSpent": 0,
+    "etherBatteriesSpent": 0,
+    "autoCombatTicketsSpent": 0
+  },
+  "hostChecks": {
+    "native": 519,
+    "ui": 83,
+    "signedBuildVerified": true
+  }
+}

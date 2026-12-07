@@ -93,6 +93,13 @@ check(`$('#modal-body').innerHTML.includes('Farm Only Until Reset')&&$('#modal-b
 run(`gameObservation.dailyHistory={errandsAvailable:true};dailyPlan.farmOnly=false;local.options={...local.options,dailyPlan:{...dailyPlan,farmOnly:false}};showDailyPlan();`);
 check(`$('#modal-body').innerHTML.includes('daily-checks')&&$('#modal-body').innerHTML.includes('Full Routine')`,'New reset restores full daily-route controls');
 console.log('2 daily plan eligibility regressions passed');
+run(`local.options.dailyPlan={...dailyPlan,temple:true};showDailyPlan(0);`);
+check(`!$('#modal-body').innerHTML.includes('Suibian Temple')&&!Object.prototype.hasOwnProperty.call(dailyPlan,'temple')`,'Retired Temple errand cannot return from a saved plan');
+run(`dailyPlan.temple=true;saveDailyPlan();`);
+check(`!Object.prototype.hasOwnProperty.call(local.options.dailyPlan,'temple')`,'Saved daily plans discard the retired Temple switch');
+check(`$('#modal-body').innerHTML.includes('Video Store')&&$('#modal-body').innerHTML.includes('Daily Rewards · Always Included')`,'Removing Temple preserves Video Store and daily claims');
+console.log('3 retired Temple plan regressions passed');
+
 
 run(`gameObservation.dailyHistory={errandsAvailable:true,verifiedTasks:{coffee:true,draw:true}};showDailyPlan(0);`);
 check(`$('#modal-body').innerHTML.includes('Done')&&!dailyForecast().includes('+80 From Coffee')`,'Verified tasks show Done and do not count coffee Battery twice');
@@ -105,7 +112,7 @@ check(`templeDailyState().complete&&templeDailyState().label==='Done'`,'Verified
 run(`gameObservation.dailyHistory={};`);
 check(`storeDailyState().label==='Running'&&storeDailyState().complete`,'Video Store status describes active business');
 check(`templeDailyState().label==='Collect'&&templeDailyState().attention`,'Returned Bangboo clearly needs collection');
-check(`eriduDailyGrid().indexOf('Bangboo')<eriduDailyGrid().indexOf('Hollow Zero')&&eriduDailyGrid().indexOf('Weekly Tasks')>eriduDailyGrid().indexOf('Hollow Zero')`,'Bangboo occupies the former Weekly Tasks position');
+check(`eriduDailyGrid().indexOf('Expiring Events')<eriduDailyGrid().indexOf('Hollow Zero')&&!eriduDailyGrid().includes('Bangboo')&&eriduDailyGrid().indexOf('Weekly Tasks')>eriduDailyGrid().indexOf('Hollow Zero')`,'Expiring Events replaces Bangboo without moving Hollow Zero or Weekly Tasks');
 run(`dailyPlan.target='discs';dailyPlan.stage='';dailyPlan.battery=true;saveDailyPlan();showDailyPlan(1);`);
 check(`$('#modal-body').innerHTML.includes('Choose Stage')&&$('#modal-body').innerHTML.includes('60 / Run')`,'Disc plan exposes its stage and exact final-run top-up rule');
 console.log('5 Thor daily enhancement checks passed');
@@ -118,6 +125,29 @@ run(`gameObservation.dailyHistory={};const savedSale=notes.vhs_sale.sale_state,s
 check(`storeDailyState().label==='Closed'&&templeDailyState().label==='Idle'`,'Inactive services use short Closed and Idle labels');
 run(`notes.vhs_sale.sale_state=savedSale;notes.temple_running=savedTemple;`);
 check(`dailyDiscSets('swiftspine and splitclaw').length===2&&dailyDiscArt('swiftspine and splitclaw').includes('SuitFeatheredFate')&&dailyDiscSets('sharp fang and biunt axe').length===2&&dailyDiscSets('Unknown Stage').length===0`,'Disc artwork uses known set pairs, tolerates the scanned Blunt spelling and does not invent unknown rewards');
+
+run(`const savedEventsSection=state.sections.events,eventNow=Date.now()/1000;state.sections.events={state:'ready',at:Date.now(),data:{activity_list:[{name:'Later',start_ts:eventNow-100,end_ts:eventNow+400000,monochrome_cnt:1000,monochrome_got_cnt:100},{name:'Nearest',start_ts:eventNow-100,end_ts:eventNow+3600,monochrome_cnt:300,monochrome_got_cnt:180},{name:'Future',start_ts:eventNow+100,end_ts:eventNow+200,monochrome_cnt:100,monochrome_got_cnt:0},{name:'Finished',start_ts:eventNow-100,end_ts:eventNow+200,state:'STATE_COMPLETED',monochrome_cnt:100,monochrome_got_cnt:0}]}};`);
+check(`expiringEventState().value==='120 Poly'&&expiringEventState().detail.includes('Nearest')&&expiringEventState().attention&&!expiringEventState().complete`,'Earliest pending active event shows actual remaining Polychromes and urgency');
+check(`dailyTiles().includes('120 Poly')&&eriduDailyGrid().includes('120 Poly')&&eriduDailyGrid().includes("setTab('Calendar')")`,'Homepage and combat mini card share event data and open Calendar');
+run(`state.sections.events.data.activity_list[1].monochrome_got_cnt=300;`);
+check(`expiringEventState().value==='900 Poly'&&expiringEventState().detail.includes('Later')`,'Fully claimed event is skipped for the next pending event');
+run(`state.sections.events.data.activity_list=[{name:'Unknown Rewards',start_ts:eventNow-100,end_ts:eventNow+3600}];`);
+check(`expiringEventState().value==='Check'&&!expiringEventState().complete`,'Missing reward totals never become zero or completed');
+run(`state.sections.events.state='error';`);
+check(`expiringEventState().value==='—'&&!expiringEventState().complete`,'Failed event sync does not claim that all rewards are collected');
+run(`state.sections.events={state:'ready',data:{activity_list:[]}};`);
+check(`expiringEventState().value==='Clear'&&expiringEventState().complete`,'An empty verified event list has an explicit clear state');
+run(`state.sections.events={state:'ready',data:{activity_list:[{name:'Claimed',start_ts:eventNow-100,end_ts:eventNow+3600,monochrome_cnt:300,monochrome_got_cnt:300}]}};`);
+check(`expiringEventState().value==='Done'&&expiringEventState().detail==='No Pending Polychromes'`,'Collected Polychromes are described without claiming all other reward types');
+run(`state.sections.events={state:'ready',data:{activity_list:[{name:'Missing Date'}]}};`);
+check(`expiringEventState().value==='—'&&!expiringEventState().complete`,'Missing event deadlines cannot look like an empty completed list');
+run(`delete state.sections.events;`);
+check(`expiringEventState().value==='—'&&!expiringEventState().complete`,'No event snapshot shows an explicit unknown state');
+run(`state.sections.events={state:'ready',data:{activity_list:[{name:'Large Reward',start_ts:eventNow-100,end_ts:eventNow+3600,monochrome_cnt:15000,monochrome_got_cnt:0}]}};`);
+check(`expiringEventState().value==='15K Poly'`,'Large reward values remain compact');
+run(`state.sections.events=savedEventsSection;`);
+console.log('10 expiring event card checks passed');
+
 console.log(`${checks} total UI checks passed`);
 
 run(`gameObservation={phase:'exploring',context:{uid:state.uid,uidConfirmed:true},weeklyHistory:{remaining:3},weeklyBosses:[{name:'dead end butcher'}]};sessionReady=true;state.session='connected';weeklyPlan={bosses:false,boss:''};local.options={};showWeeklyPlan()`);

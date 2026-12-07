@@ -7,7 +7,7 @@ final class CombatRotation {
  static final String CLARET="1611",KOLEDA="1101",RINA="1211";
  static final Set<String> TEAM=new HashSet<>(Arrays.asList(CLARET,KOLEDA,RINA));
  static final class Frame {
-  long at;String active="";Set<String> team=new HashSet<>();
+  long at;String active="";Set<String> team=new HashSet<>();CombatTarget.Signal target;
   boolean skillReady,ultimateReady,chain,squadLost,controls,lowHealth;
   String leftChain="",rightChain="";double health=-1;
  }

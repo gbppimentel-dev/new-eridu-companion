@@ -1,0 +1,62 @@
+{
+  "version": "2.7.6",
+  "versionCode": 30,
+  "date": "2026-12-01",
+  "status": "signed-installed-read-only-menu-verified",
+  "inherits": [
+    "validation-v2.7.5-local.json"
+  ],
+  "retainedFailure": {
+    "state": "attention",
+    "step": "Final Batch \u00b7 Backup Battery Charge",
+    "message": "Game Menu Was Not Confirmed. No Battery Converted.",
+    "battles": 3,
+    "batterySpent": 180,
+    "availableAtStop": 25,
+    "observedLater": 26,
+    "backupUsed": 0,
+    "reserveEnabled": true
+  },
+  "readOnlyCaptionProbe": {
+    "oldOptions": "Mail",
+    "correctedOptions": "Options",
+    "storage": "pt Storage",
+    "agents": "Agents ig",
+    "storageVariants": [
+      "pt Storage 7",
+      "st Storage fl"
+    ],
+    "initialCandidateIntermittent": true,
+    "finalAdjustment": "Allow bounded alphanumeric OCR fragments; tighten Agents crop"
+  },
+  "hostChecks": {
+    "native": 761,
+    "ui": 83,
+    "signedBuildVerified": true,
+    "publicationAudit": true,
+    "diffCheck": true
+  },
+  "installation": {
+    "installed": true,
+    "result": "Success",
+    "version": "2.7.6",
+    "versionCode": 30
+  },
+  "resourcesUsedByThisInvestigation": {
+    "battery": 0,
+    "backup": 0,
+    "polychromes": 0
+  },
+  "pending": [
+    "Full Backup extraction and funded battle after this menu fix"
+  ],
+  "githubUpdated": false,
+  "apkSha256": "ce6cca5fbf84924c603583e6e3724578dc165d2873812108b85ff5c97b1890f0",
+  "readOnlyProductionReader": {
+    "consecutiveFramesRecognized": 6,
+    "gameMenu": true,
+    "world": false,
+    "journal": false,
+    "inputsSent": 0
+  }
+}
