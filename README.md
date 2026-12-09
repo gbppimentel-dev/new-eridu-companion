@@ -108,3 +108,7 @@ This is an unofficial fan companion, independent of HoYoverse, AYN, Cocoon, Wayf
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture and data flow |
 | [docs/PRIVACY.md](docs/PRIVACY.md) | Account handling and permissions |
 | [docs/BUILDING.md](docs/BUILDING.md) | Local builds and packaging |
+
+## AI-Assisted Development
+
+I use AI agents and coding assistants to help build, debug, and document parts of this project. My workflow includes setting requirements, providing context and prompts, reviewing changes, and iterating on the results. Existing upstream and third-party credits still apply.
