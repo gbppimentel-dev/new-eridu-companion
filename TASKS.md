@@ -250,3 +250,8 @@ These unchecked items are not implied complete by a passing build or a synthetic
 - [x] v2.7.12: Recognize both Video Store confirmation layouts; saved-screen replay, 822 native and 96 UI checks passed; installed on Thor.
 - [x] v2.7.12: Verify resumed Store completion, reward claims and handoff to Battery Farming (320 Battery read).
 - [ ] v2.7.12: Observe battle and final city return; USB disconnected after farming handoff.
+
+- [x] v2.7.13: Replace coffee errand travel with the Failume Heights coffee shortcut; prevent city re-entry loops and bound dialogue advances.
+- [x] v2.7.13: Add Special-name, payment and dialogue regression checks.
+- [ ] v2.7.13: Verify production route, coffee completion recovery and signed build on Thor; wireless ADB disconnected during testing.
+- [ ] v2.7.13: Verify a fresh coffee purchase after the daily limit resets.

@@ -18,6 +18,7 @@ final class DailyScreen {
  ControllerSetupScreen setup;
  CombatRotation.Frame combat;
  final long at=System.currentTimeMillis();final List<Line> lines=new ArrayList<>();
+ boolean coffeeDialogue;String coffeeBody="";
  boolean gameMenu,cityControls,coffeeRewardReceipt,rewardPopup,discSetup,templeClaimReady,templeRewardReceipt,storeOpeningConfirm,templeStartReady,templeRunning;int templeTab=-1;String receiptItem="",receiptConfirm="";String text="",resourceFooter="",rewardText="",focusedTitle="",focusedProgress="";int headerBattery=-1,handbookTab=-1,backupAmount=-1,obtainedBattery=-1;int[] focusedCard,travelAreaFocus,travelShortcutFocus;boolean weeklySelected,dailyActivityComplete,pendingDailyRewards,battleResults,battleCleared,farmingCategories;final String phase;final Map<Integer,String> cardProgress=new HashMap<>();final Map<Integer,String> stageTitles=new LinkedHashMap<>();final boolean touch,bookHud;final double cityScore;
  DailyScreen(Bitmap full,OcrEngine ocr,HudClassifier classifier,boolean combatFast){
   Bitmap small=Bitmap.createScaledBitmap(full,960,540,true),reduced=Bitmap.createScaledBitmap(full,480,270,true);
@@ -32,6 +33,10 @@ final class DailyScreen {
   }finally{if(iterator!=null)iterator.delete();ocr.api.clear();small.recycle();}
   text=DailyPolicy.clean(raw==null?"":raw);
   if(combatFast&&CombatHudSignals.chainPrompt(text))return;
+  if(!journal()&&!phase.equals("combat")){
+   coffeeDialogue=DailyPolicy.clean(ocr.readLine(full,820,790,280,50)).equals("tin master");
+   if(coffeeDialogue)coffeeBody=DailyPolicy.clean(ocr.read(full,450,850,1030,160,false));
+  }
   if(!journal()&&!phase.equals("combat")){
    String message=ocr.readLine(full,435,482,1060,48),singleLine=ocr.readLine(full,460,502,1000,48);
    if(DailyPolicy.clean(message).contains("store opening")||DailyPolicy.clean(message).contains("dennies")||DailyPolicy.clean(singleLine).contains("dennies")||has("prosperous")||has("prosperity")){
@@ -95,6 +100,12 @@ final class DailyScreen {
     coffeeRewardReceipt=coffeeRewardReceipt||DailyPolicy.coffeeReceipt("obtained",item,amount,receiptConfirm);
     if(coffeeRewardReceipt)obtainedBattery=80;
    }
+   if(!journal()&&travelAreaFocus!=null){
+    // Quick Nav area names such as Failume Heights wrap onto two lines.
+    for(int i=0;i<9;i++){int l=12+i%3*636,t=102+i/3*278;String caption=ocr.read(full,l+270,t+150,345,110,false);
+     if(!caption.trim().isEmpty()){lines.add(new Line(caption,new int[]{(l+270)/2,(t+150)/2,(l+615)/2,(t+260)/2}));text+=" "+DailyPolicy.clean(caption);}
+    }
+   }
    if(results()){String resultCost=ocr.brightLine(full,1095,1008,115,45);if(DailyPolicy.batteryPair(resultCost)==null)resultCost=ocr.readLine(full,1095,1008,115,45);if(DailyPolicy.batteryPair(resultCost)!=null)resourceFooter=resultCost;}
    if(DailyAutomation.weeklyReading||DailyAutomation.squadReading)weekly=new WeeklyScreen(full,ocr,this,pixels);
    if(DailyAutomation.controllerSetupReading)setup=new ControllerSetupScreen(full,ocr,this);
@@ -123,7 +134,7 @@ final class DailyScreen {
  Line find(String phrase,int left,int top,int right,int bottom){String needle=DailyPolicy.clean(phrase);for(Line line:lines)if((line.text.contains(needle)||needle.equals("scratch")&&(line.text.contains("surprise")||line.text.contains("divination"))||needle.equals("store for")&&line.text.contains("business"))&&line.x()>=left&&line.x()<=right&&line.y()>=top&&line.y()<=bottom)return line;if(needle.contains(" "))for(Line first:lines)for(Line second:lines)if(second.top>=first.bottom-4&&second.top-first.bottom<65&&Math.abs(first.x()-second.x())<150&&first.x()>=left&&first.x()<=right&&first.y()>=top&&second.y()<=bottom&&(first.text+" "+second.text).contains(needle))return new Line(first.text+" "+second.text,new int[]{Math.min(first.left,second.left)/2,first.top/2,Math.max(first.right,second.right)/2,second.bottom/2});return null;}
  String region(int left,int top,int right,int bottom){StringBuilder s=new StringBuilder();for(Line line:lines)if(line.x()>=left&&line.x()<=right&&line.y()>=top&&line.y()<=bottom)s.append(line.text).append(' ');return s.toString();}
  boolean journal(){return bookHud||has("primer","tactics")||has("engagement today","tactics")||has("training","combat","tactics");}
- boolean world(){return !journal()&&!gameMenu&&!coffeeRewardReceipt&&!rewardPopup&&!storeOpeningConfirm&&!templeRewardReceipt&&(phase.equals("exploring")||phase.equals("shortcuts"));}
+ boolean world(){return !journal()&&!gameMenu&&!coffeeDialogue&&!coffeeRewardReceipt&&!rewardPopup&&!storeOpeningConfirm&&!templeRewardReceipt&&(phase.equals("exploring")||phase.equals("shortcuts"));}
  boolean results(){return battleResults||has("challenge results")||phase.equals("results");}
  boolean loading(){return has("now loading")||phase.equals("transition");}
  int quantity(){if(backupAmount>0)return backupAmount;Line label=find("quantity");if(label==null)label=find("extraction amount");if(label==null)return -1;int found=-1;for(Line line:lines){if(!line.text.matches("[0-9]{1,3}")||line.y()<label.y()||line.y()>label.y()+130||Math.abs(line.x()-label.x())>180)continue;int value=Integer.parseInt(line.text);if(value>240)continue;if(found>=0&&found!=value)return -1;found=value;}return found;}

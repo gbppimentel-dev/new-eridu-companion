@@ -116,29 +116,45 @@ final class DailyAutomation implements Runnable {
  boolean checkpoint(String key,String label)throws Exception{JSONObject tasks=history.optJSONObject("tasks");JSONObject record=tasks==null?null:tasks.optJSONObject(key);if(record==null||!DailyPolicy.taskCurrent(System.currentTimeMillis(),record.optLong("at")))return false;completed.put(label+" · Already Complete");publish("running",label);return true;}
  void checkpointDone(String key,String label,String evidence)throws Exception{JSONObject tasks=history.optJSONObject("tasks");if(tasks==null){tasks=new JSONObject();history.put("tasks",tasks);}tasks.put(key,new JSONObject().put("at",System.currentTimeMillis()).put("evidence",evidence));DailyHistory.save(dir,uid,history);completed.put(label);publish("running",label);}
  boolean allErrandsCurrent(long at){JSONObject tasks=history.optJSONObject("tasks");if(tasks==null)return false;for(String key:new String[]{"coffee","draw","store"}){JSONObject record=tasks.optJSONObject(key);if(record==null||!DailyPolicy.taskCurrent(at,record.optLong("at")))return false;}return true;}
+ DailyScreen.Line coffeeSpecial(DailyScreen f,int left,int top,int right,int bottom){for(DailyScreen.Line line:f.lines)if(line.x()>=left&&line.x()<=right&&line.y()>=top&&line.y()<=bottom&&CoffeePolicy.special(line.text))return line;return null;}
+ void verifyCoffeeCompletion(boolean receiptSeen)throws Exception{
+  publish("running","Verifying Coffee Completion");DailyScreen book=journal(),coffee=card(book,"coffee");boolean done=coffee!=null&&coffee.focusedDone();closeJournal(coffee==null?screen(false):coffee);
+  if(!done)throw new IOException("Coffee Errand Was Not Complete. No Second Order Sent.");
+  checkpointDone("coffee","80-Battery Coffee",receiptSeen?"80-Battery Receipt And Coffee Errand 1/1 In Game":"Coffee Errand 1/1 In Game; Reward Amount Not Observed");
+ }
  void coffee()throws Exception{
-  task("80-Battery Coffee");if(checkpoint("coffee",step))return;if(!warpErrand("coffee")){checkpointDone("coffee",step,errandEvidence);return;}
-  DailyScreen f=world();press("A");
-  f=waitFor("Coffee Dialogue",s->!s.world()&&(s.has("tin master")||s.has("coffee")));
-  for(int i=0;i<8;i++){
-   DailyScreen.Line special=f.find("tin master special",1250,300,1910,750);
-   if(special!=null){tap(f,special,"A");break;}
-   DailyScreen.Line option=f.find("coffee",1250,300,1910,750);if(option!=null){tap(f,option,"A");break;}
-   if(!f.has("tin master"))throw new IOException("Unexpected Coffee Dialogue");press("A");f=screen(false);
-  }
-  long until=System.currentTimeMillis()+DailyPolicy.SCREEN_LIMIT_MS;boolean ordered=false;
-  while(System.currentTimeMillis()<until){f=screen(false);
-   if(f.coffeeRewardReceipt){settleCoffeeReceipt();return;}else if(!ordered&&f.has("tin master special")&&f.has("order")){
-    DailyScreen.Line drink=f.find("tin master special");if(!ordered&&drink!=null){tap(f,drink,"A");f=screen(false);}
-    String lower=f.region(1000,700,1900,1075);if(!lower.contains("2000")&&!lower.contains("2 000")&&!lower.contains("2500")&&!lower.contains("free"))throw new IOException("Coffee Price Could Not Be Verified");
-    DailyScreen.Line order=f.find("order",900,700,1910,1080);if(order==null)order=f.find("purchase",900,700,1910,1080);tap(f,order,"A");ordered=true;
-   }else if(!ordered&&f.has("tin master")&&f.find("no thanks")==null){press("A");}else Thread.sleep(400);
+  task("80-Battery Coffee");if(checkpoint("coffee",step))return;
+  DailyScreen f=card(journal(),"coffee");if(f==null)throw new IOException("Coffee Errand Was Not Found");
+  boolean done=f.focusedDone();String progress=f.focusedProgress.replace(" ","");closeJournal(f);
+  if(done){checkpointDone("coffee",step,"Progress 1/1 In Game");return;}
+  if(!progress.contains("0/1"))throw new IOException("Coffee Errand Progress Was Not Readable");
+  publish("running","Travelling To Failume Heights Coffee");warpQuick("failume heights","tin master s coffee");
+  world();press("A");f=waitFor("Coffee Booth",x->!x.world()&&(x.has("tin master")||x.has("coffee")||x.coffeeRewardReceipt));
+  long until=System.currentTimeMillis()+DailyPolicy.SCREEN_LIMIT_MS;boolean ordered=false;int advances=0,repeats=0,choices=0;String previous="";
+  while(System.currentTimeMillis()<until){
+   f=screen(false);
+   if(f.coffeeRewardReceipt){settleCoffeeReceipt();return;}
+   // Returning to the city ends this interaction; never press A to re-enter it.
+   if(f.world()){verifyCoffeeCompletion(false);return;}
+   if(!ordered&&CoffeePolicy.special(f.text)&&f.has("order")){
+    DailyScreen.Line drink=coffeeSpecial(f,0,0,1920,1080);tap(f,drink,"A");f=screen(false);
+    if(!CoffeePolicy.price(f.region(1000,700,1900,1075)))throw new IOException("Coffee Price Could Not Be Verified");
+    DailyScreen.Line order=f.find("order",900,700,1910,1080);if(order==null)order=f.find("purchase",900,700,1910,1080);tap(f,order,"A");ordered=true;continue;
+   }
+   DailyScreen.Line choice=coffeeSpecial(f,1250,300,1910,750);if(choice==null)choice=f.find("coffee",1250,300,1910,750);
+   if(!ordered&&choice!=null&&!CoffeePolicy.served(f.coffeeBody)){if(++choices>2)throw new IOException("Coffee Choice Did Not Advance");tap(f,choice,"A");continue;}
+   if(f.coffeeDialogue){
+    repeats=f.coffeeBody.equals(previous)?repeats+1:0;previous=f.coffeeBody;
+    if(!CoffeePolicy.advance(false,true,advances,repeats))throw new IOException("Coffee Dialogue Did Not Advance. No Further Inputs Sent.");
+    advances++;press("A");Thread.sleep(1500);continue;
+   }
+   publish("waiting",ordered?"Waiting For Coffee Reward":"Waiting For Coffee Booth");Thread.sleep(750);
   }throw new IOException("Coffee Completion Was Not Verified");
  }
  void settleCoffeeReceipt()throws Exception{settleCoffeeReceipt(true);}
  void settleCoffeeReceipt(boolean required)throws Exception{
-  task("80-Battery Coffee");boolean seen=false;int confirmations=0;long until=System.currentTimeMillis()+60000;
-  while(System.currentTimeMillis()<until){DailyScreen f=screen(false);if(f.coffeeRewardReceipt){seen=true;if(++confirmations>4)throw new IOException("Coffee Confirmation Did Not Close");publish("running","Confirming 80-Battery Coffee");press("A");Thread.sleep(1800);continue;}if(seen&&f.world()){world();DailyScreen book=journal(),coffee=card(book,"coffee");boolean done=coffee!=null&&coffee.focusedDone();closeJournal(coffee==null?screen(false):coffee);if(done)checkpointDone("coffee",step,"Receipt Dismissed And Coffee Errand 1/1 In Game");else if(required)throw new IOException("Coffee Receipt Closed But Its Errand Was Not Complete");return;}if(seen&&f.has("tin master")){press("B");Thread.sleep(1000);continue;}publish("waiting","Waiting For Coffee Confirmation");Thread.sleep(500);}
+  task("80-Battery Coffee");boolean seen=false;int confirmations=0,dialogueAdvances=0;long until=System.currentTimeMillis()+60000;
+  while(System.currentTimeMillis()<until){DailyScreen f=screen(false);if(f.coffeeRewardReceipt){seen=true;if(++confirmations>4)throw new IOException("Coffee Confirmation Did Not Close");publish("running","Confirming 80-Battery Coffee");press("A");Thread.sleep(1800);continue;}if(seen&&f.world()){world();if(required)verifyCoffeeCompletion(true);else {DailyScreen book=journal(),coffee=card(book,"coffee");boolean done=coffee!=null&&coffee.focusedDone();closeJournal(coffee==null?screen(false):coffee);if(done)checkpointDone("coffee",step,"80-Battery Receipt And Coffee Errand 1/1 In Game");}return;}if(seen&&f.coffeeDialogue){if(++dialogueAdvances>4)throw new IOException("Coffee Exit Dialogue Did Not Close");press("A");Thread.sleep(1000);continue;}publish("waiting","Waiting For Coffee Confirmation");Thread.sleep(500);}
   throw new IOException("Coffee Reward Confirmation Was Not Verified");
  }
  void dailyDraw()throws Exception{

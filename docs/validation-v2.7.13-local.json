@@ -1,0 +1,35 @@
+{
+  "version": "2.7.13",
+  "versionCode": 37,
+  "date": "2026-12-18",
+  "status": "local-signed-awaiting-wireless-reconnect",
+  "cause": "Coffee loop could press A again after returning to the city without recording completion; changing Tin Master dialogues were advanced without a verified coffee choice.",
+  "changes": [
+    "Failume Heights coffee shortcut",
+    "Wrapped Quick Nav tile captions",
+    "Verify coffee errand before travel and after city return",
+    "Bound repeated dialogue and require visible speaker",
+    "Special caption variants and strict price guard"
+  ],
+  "hostChecks": {
+    "native": 847,
+    "ui": 96,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "signedAndroidBuild": true
+  },
+  "liveObservations": {
+    "originalRoutine": "Timed out at coffee with repeated A inputs; no Battery or Backup spent by farming",
+    "manualTravel": "Reached Failume Heights coffee booth through Quick Nav using controller inputs",
+    "boothResponse": "Come back tomorrow; suggests coffee already served, but focused errand completion not yet verified",
+    "handbook": "Opened successfully; initial focus on Ridu Weekly. Device disconnected before focused coffee-card verification."
+  },
+  "installation": {
+    "installed": false,
+    "reason": "Wireless ADB disconnected during testing"
+  },
+  "freshOrderValidated": false,
+  "productionTravelValidated": false,
+  "apkSha256": "082240b8af8a1d94b279d229d37c48b1f426a4a72883b84045d4b4d379303293",
+  "releasePublished": false
+}

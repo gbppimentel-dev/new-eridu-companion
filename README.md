@@ -12,6 +12,8 @@
 
 **Status:** v2.7.12 development preview with Video Store confirmation recovery, automatic Controller layout setup, deliberate Stop controls, combat recovery and verified farming squads. The signed APK is installed on Thor. The latest retry verified Store completion, claimed daily rewards and advanced to disc farming; USB disconnected before farming completion could be observed. See [release notes](docs/releases/v2.7.12.md), [daily validation](docs/DAILY-ROUTINE.md) and [compatibility](docs/COMPATIBILITY.md).
 
+**Development:** v2.7.13 routes coffee through Failume Heights and prevents repeated conversation entry after returning to the city. Host checks and the signed build pass; installation and production-route verification await Thor’s wireless reconnection. The published APK remains v2.7.12. See the [candidate validation](docs/validation-v2.7.13-local.json).
+
 ## What It Does
 
 - **Today:** Battery Charge, activity, scratch card, video store, weekly tasks, Hollow Zero and expiring events. incomplete values stay white, completed/okay values turn green, and full Battery Charge turns red.

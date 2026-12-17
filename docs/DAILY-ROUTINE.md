@@ -101,3 +101,11 @@ The opening popup may show either “Wishing you a prosperous store opening. May
 Controller discovery requires BTN_SOUTH, BTN_EAST and both stick axes, rather than accepting a matching Odin name alone. This excludes the Odin Station Virtual Mouse from both automated inputs and passive controller feedback.
 
 At controller-run initialization, the helper brings the already-visible main-display ZZZ activity into input focus once. This addresses a case where task focus alone left gamepad delivery on the companion display. It does not swap tasks or launch the game from the background. No touch fallback was added for Store confirmations.
+
+### Failume Heights Coffee (2.7.13)
+
+Coffee checks its handbook errand first. A completed card is recorded without travelling or ordering again. An incomplete card routes through Quick Nav → Failume Heights → Tin Master's Coffee, avoiding the changing Boastrum/Tin Master conversation route. Wrapped area names are read within the corresponding Quick Nav tile.
+
+Conversation advances require the visible Tin Master speaker caption and are bounded by repeated text and a total input limit. Returning to the city triggers handbook verification instead of another interaction press. An observed 80-Battery receipt is still confirmed and verified; when only the completed errand is observed, history records that the reward amount was not observed. The routine never infers coffee completion just from a HoYoLAB Battery update.
+
+Local tests cover already-served dialogue, unchanged conversations, city input rejection, Special name variants, supported Denny/free prices and unsafe prices/resource prompts. Fresh-order and full route validation for this candidate remain pending until Thor reconnects.

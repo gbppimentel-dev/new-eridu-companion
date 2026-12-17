@@ -1,5 +1,15 @@
 # changelog
 
+## 2.7.13 — Failume Heights Coffee Recovery
+
+- Use Quick Nav → Failume Heights → Tin Master's Coffee instead of the daily errand warp into changing Tin Master conversations.
+- Read wrapped Quick Nav area captions, including Failume Heights, within each tile.
+- Verify the coffee errand before travel and again when the interaction returns to the city. An already completed coffee no longer causes another conversation or order.
+- Advance only verified Tin Master dialogue, with limits on unchanged dialogue and total inputs. Never press A from the city to restart a finished interaction.
+- Recognize both possessive and plain Tin Master Special captions and verify the bounded Denny/free price before ordering.
+- Preserve controller inputs, exact 80-Battery receipt checks and currency/session/Stop guards.
+
+
 ## 2.7.12 — 2026-12-07
 
 - Restore input focus to the already-visible ZZZ instance once when starting controller automation, without changing screen placement.

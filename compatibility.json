@@ -3,8 +3,8 @@
   "application": {
     "name": "New Eridu Companion",
     "package": "dev.gbppimentel.zzz",
-    "version": "2.7.12",
-    "versionCode": 36,
+    "version": "2.7.13",
+    "versionCode": 37,
     "minAndroidApi": 30
   },
   "toolchain": {
@@ -30,8 +30,8 @@
     "privilegedService": "PServerBinder"
   },
   "publicCandidate": {
-    "status": "Local signed v2.7.12 installed via USB; alternate Store popup recognized; Store verified, daily rewards claimed and production routine advanced to farming; USB disconnected before battle observation",
-    "deviceInstallValidated": true
+    "status": "Local signed v2.7.13 coffee candidate: 847 native and 96 UI checks pass; Thor disconnected before installation and production-route verification",
+    "deviceInstallValidated": false
   },
   "unverified": [
     "Fresh-account onboarding on another Thor",
