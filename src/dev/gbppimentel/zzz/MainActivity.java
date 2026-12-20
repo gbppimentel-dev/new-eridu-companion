@@ -59,7 +59,18 @@ public class MainActivity extends Activity {
  @Override protected void onDestroy(){if(homeReceiverRegistered){unregisterReceiver(homeReceiver);homeReceiverRegistered=false;}handler.removeCallbacksAndMessages(null);observer.stop();observerWorker.shutdownNow();assetWorker.shutdownNow();worker.shutdownNow();web.destroy();super.onDestroy();}
  final BroadcastReceiver homeReceiver=new BroadcastReceiver(){@Override public void onReceive(Context context,Intent intent){if(Intent.ACTION_CLOSE_SYSTEM_DIALOGS.equals(intent.getAction())&&CompanionLifecycle.isHomeReason(intent.getStringExtra("reason")))suspendForHome();}};
  void suspendForHome(){if(suspendingForHome||isFinishing()||isDestroyed())return;suspendingForHome=true;active=false;joyY=0;reconnectPending=false;handler.removeCallbacksAndMessages(null);observer.stop();moveTaskToBack(true);}
+ void stopForScreenSwitch(){try{if(DailyRunLink.status(getFilesDir()).optBoolean("running"))DailyRunLink.request(this,"stop",uid,"{}");}catch(Exception ignored){}observer.stop();}
+ void leaveSecondScreen(){stopForScreenSwitch();suspendForHome();}
+ void openSecondScreen(String pkg){
+  if(!SecondScreenApps.allowed(this,pkg)){android.widget.Toast.makeText(this,"App Is Not Available",android.widget.Toast.LENGTH_SHORT).show();return;}
+  try{stopForScreenSwitch();SecondScreenApps.launch(this,pkg);}catch(Exception e){android.widget.Toast.makeText(this,"Could Not Open App On This Screen",android.widget.Toast.LENGTH_SHORT).show();}
+ }
+ @Override public void onBackPressed(){if(ready)web.evaluateJavascript("goBack()",null);else leaveSecondScreen();}
  public class Bridge {
+  @JavascriptInterface public void leaveSecondScreen(){runOnUiThread(()->MainActivity.this.leaveSecondScreen());}
+  @JavascriptInterface public void secondScreen(String pkg){runOnUiThread(()->openSecondScreen(pkg));}
+  @JavascriptInterface public void secondScreenApps(){if(assetWorker.isShutdown())return;assetWorker.execute(()->{JSONObject result=new JSONObject();try{result.put("apps",SecondScreenApps.list(MainActivity.this));}catch(Exception e){put(result,"error","Could Not Read Apps");}String value=result.toString();runOnUiThread(()->{if(ready&&!isFinishing())web.evaluateJavascript("receiveSecondScreenApps("+value+")",null);});});}
+
   @JavascriptInterface public void daily(String action,String options){runOnUiThread(()->{try{if((action.equals("start")||action.equals("scan")||action.equals("weekly")||action.equals("weekly-scan"))&&(!active||!prefs.getBoolean("observer",true)||!"connected".equals(state.optString("session")))){web.evaluateJavascript("toast('Connect Your Account And Enable Game Detection First')",null);return;}DailyRunLink.request(MainActivity.this,action,uid,options);}catch(Exception e){web.evaluateJavascript("toast('Could Not Start The Routine')",null);}});}
   @JavascriptInterface public void feedback(boolean shown){runOnUiThread(()->{prefs.edit().putBoolean("controllerFeedback",shown).apply();put(state,"controllerFeedback",shown);deliver();});}
   @JavascriptInterface public void creator(){runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://github.com/gbppimentel-dev")));}catch(ActivityNotFoundException ignored){android.widget.Toast.makeText(MainActivity.this,"No Browser Available",android.widget.Toast.LENGTH_SHORT).show();}});}

@@ -3,8 +3,8 @@
   "application": {
     "name": "New Eridu Companion",
     "package": "dev.gbppimentel.zzz",
-    "version": "2.7.13",
-    "versionCode": 37,
+    "version": "2.7.14",
+    "versionCode": 38,
     "minAndroidApi": 30
   },
   "toolchain": {
@@ -30,8 +30,8 @@
     "privilegedService": "PServerBinder"
   },
   "publicCandidate": {
-    "status": "Local signed v2.7.13 coffee candidate: 847 native and 96 UI checks pass; Thor disconnected before installation and production-route verification",
-    "deviceInstallValidated": false
+    "status": "Local signed v2.7.14 installed over wireless ADB; YouTube, installed-app search/Settings handoff, explicit Leave, root swipe-back and companion resume verified while preserving the same main-screen ZZZ task",
+    "deviceInstallValidated": true
   },
   "unverified": [
     "Fresh-account onboarding on another Thor",

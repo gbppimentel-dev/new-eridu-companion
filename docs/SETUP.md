@@ -44,3 +44,9 @@ Before uninstalling Paired Home, remove its Home binding in Wayfinder so the phy
 - **Home affects one screen:** check the Wayfinder binding and the optional helper's Thor compatibility.
 
 Never attach cookies, passwords, raw preferences, private captures or signing files to a public bug report.
+
+## Second Screen Apps (2.7.14)
+
+Use the monitor button in the header, or Companion Options → Second Screen → Switch App. Choose YouTube or use Choose App to search installed apps. The selected app opens on the display currently occupied by the companion. This is a session-only handoff; Cocoon's saved pairing is unchanged. Reopen New Eridu Companion from Recents or the launcher to return.
+
+Leave Companion returns to the app behind it without sending the paired Home action. Android Back/swipe-back closes an open panel first, returns other tabs to Today, and leaves from Today. Back inside Choose App returns to Second Screen. The companion task remains resumable. Automation receives Stop and local observation pauses when leaving. App handoff attempts to return initial controller focus to an already-visible main-screen ZZZ session; it does not change firmware focus preferences.

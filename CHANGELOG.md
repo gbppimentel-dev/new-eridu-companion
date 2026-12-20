@@ -1,5 +1,13 @@
 # changelog
 
+## 2.7.14 — Second Screen App Switcher
+
+- Add a header shortcut and Companion Options entry for Second Screen: YouTube, Choose App and Leave Companion.
+- Show installed launchable apps with local icons and searchable names. Open the selected app on the companion's current display; leave Cocoon pairing unchanged.
+- Fix Back navigation: close a panel first, return other tabs to Today, then leave the companion from Today. Keep its task available in Recents.
+- Stop automation and local observation when handing over the screen. Game tasks and account preferences are retained.
+
+
 ## 2.7.13 — Failume Heights Coffee Recovery
 
 - Use Quick Nav → Failume Heights → Tin Master's Coffee instead of the daily errand warp into changing Tin Master conversations.

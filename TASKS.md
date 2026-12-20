@@ -255,3 +255,8 @@ These unchecked items are not implied complete by a passing build or a synthetic
 - [x] v2.7.13: Add Special-name, payment and dialogue regression checks.
 - [ ] v2.7.13: Verify production route, coffee completion recovery and signed build on Thor; wireless ADB disconnected during testing.
 - [ ] v2.7.13: Verify a fresh coffee purchase after the daily limit resets.
+
+- [x] v2.7.14: Add a compact Second Screen switcher with YouTube, searchable installed apps and Leave Companion.
+- [x] v2.7.14: Fix root Back/swipe-back to leave the companion while retaining its task.
+- [x] v2.7.14: Pass 862 native and 105 UI checks and 538×468/468×468 layout checks.
+- [x] v2.7.14: Installed via wireless ADB; verified YouTube and Settings handoff, app search/icons, explicit Leave, root swipe-back and companion resume with the same ZZZ task retained on the main display.

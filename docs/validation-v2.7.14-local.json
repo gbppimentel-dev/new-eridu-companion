@@ -1,0 +1,48 @@
+{
+  "version": "2.7.14",
+  "versionCode": 38,
+  "status": "signed-installed-wireless-second-screen-tests-passed",
+  "apkSha256": "10d0949bf2434024746f4b20c9ed9ec52cd0df8ee5025a97c35ee08611a00f65",
+  "hostChecks": {
+    "native": 862,
+    "ui": 105,
+    "publicationAudit": true,
+    "diffCheck": true,
+    "signedAndroidBuild": true
+  },
+  "layouts": {
+    "viewports": [
+      "538x468",
+      "468x468"
+    ],
+    "switcherScrolls": false,
+    "appListScrollOnly": true,
+    "horizontalOverflow": false
+  },
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "companionDisplay": 4,
+    "verifiedFromPackageManager": true
+  },
+  "liveTests": {
+    "youtubeOnLowerDisplay": true,
+    "sameGameTaskOnMainDisplay": true,
+    "installedAppsAndIcons": true,
+    "searchInstalledApps": true,
+    "settingsHandoffOnLowerDisplay": true,
+    "rootSwipeBackLeavesCompanion": true,
+    "explicitLeaveWorks": true,
+    "companionTaskResumable": true,
+    "resumeClearsSwitcher": true,
+    "noAutomationStarted": true,
+    "youtubeInitialFocusObservedOnMain": true
+  },
+  "scope": "No game input, dailies or purchases during screen-switch tests; no firmware focus preference or Cocoon pairing changes.",
+  "githubUpdated": false,
+  "limits": [
+    "Other apps may have their own resizing or display restrictions.",
+    "Initial focus restoration is best effort and does not lock firmware input routing.",
+    "Fresh Failume Heights coffee purchase remains outside this validation."
+  ]
+}

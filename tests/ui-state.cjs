@@ -3,7 +3,7 @@ const elements=new Map();const element=()=>({innerHTML:'',textContent:'',hidden:
 const document={documentElement:{style:{setProperty(){}}},querySelector(s){if(!elements.has(s))elements.set(s,element());return elements.get(s)},querySelectorAll(){return []}};
 const ctx=vm.createContext({document,window:{},console,setInterval(){},clearTimeout(){},setTimeout(){},URL,Date,Number,String,JSON,Map,Set});
 vm.runInContext(fs.readFileSync('assets/catalog.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/ui.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/app.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/game-ui.js','utf8'),ctx);
-vm.runInContext(fs.readFileSync('assets/official-map.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/daily.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/weekly.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/terminal.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync('assets/official-map.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/daily.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/weekly.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/terminal.js','utf8'),ctx);vm.runInContext(fs.readFileSync('assets/second-screen.js','utf8'),ctx);
 const run=s=>vm.runInContext(s,ctx);let checks=0;function check(s,msg){assert.ok(run(s),msg);checks++;}
 const profile=JSON.parse(fs.readFileSync('tests/fixtures/profile.json','utf8'));
 ctx.profile=profile;run(`state={uid:'1000000001',server:'prod_gf_jp',session:'disconnected',sections:{showcase:{state:'ready',at:Date.now(),data:profile}}}`);
@@ -165,3 +165,17 @@ check(`renderLive().includes('Do Weeklies')&&eriduDailyGrid().includes('showWeek
 run(`gameObservation.weeklyHistory={};showWeeklyPlan()`);
 check(`$('#modal-body').innerHTML.includes('Checked In Game')&&!$('#modal-body').innerHTML.includes('0 / 3 Remaining')`,'Unknown weekly quota is never shown as zero');
 console.log('8 weekly UI checks passed; '+checks+' total UI checks passed');
+
+run(`screenCalls=[];window.screenCalls=screenCalls;Eridu=window.Eridu={leaveSecondScreen(){screenCalls.push('leave')},secondScreen(id){screenCalls.push(id)},secondScreenApps(){screenCalls.push('apps')}};closeModal();tab='Today';goBack()`);
+check(`screenCalls.length===1&&screenCalls[0]==='leave'`,'Back from Today leaves only the companion');
+run(`screenCalls=[];tab='Agents';goBack()`);check(`tab==='Today'&&screenCalls.length===0`,'Back from a tab returns to Today first');
+run(`showSecondScreen();receiveSecondScreenApps({apps:[{id:'com.google.android.youtube',name:'YouTube'},{id:'org.example.reader',name:'Reader <test>'},{id:'bad-id',name:'Rejected'}]})`);
+check(`$('#modal').open&&$('#modal-body').innerHTML.includes('YouTube')&&$('#modal-body').innerHTML.includes('Leave Companion')`,'Second Screen has YouTube and an explicit leave action');
+run(`showSecondScreenApps()`);check(`$('#screen-app-list').innerHTML.includes('Reader &lt;test&gt;')&&!$('#screen-app-list').innerHTML.includes('Rejected')`,'App names escaped and invalid targets rejected');
+run(`$('#screen-app-search').value='reader';renderSecondScreenAppList()`);check(`!$('#screen-app-list').innerHTML.includes('YouTube')&&$('#screen-app-list').innerHTML.includes('Reader')`,'Installed apps can be searched');
+run(`goBack()`);check(`secondScreenMode==='menu'&&$('#modal').open`,'Back from app picker returns to screen choices');
+run(`goBack()`);check(`!$('#modal').open&&secondScreenMode===''`,'Back closes screen choices before leaving');
+run(`openSecondScreenApp('com.google.android.youtube')`);check(`screenCalls.includes('com.google.android.youtube')`,'Chosen app forwarded to native launcher');
+console.log('8 second-screen and Back regressions passed; 104 total UI checks passed');
+
+run(`showSecondScreen();leaveSecondScreen()`);check(`!$('#modal').open&&secondScreenMode===''`,'Explicit Leave clears its panel for the next resume');console.log('1 handoff resume regression passed; 105 total UI checks passed');
