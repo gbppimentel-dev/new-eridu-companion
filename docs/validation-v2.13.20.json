@@ -1,0 +1,48 @@
+{
+  "version": "2.13.20",
+  "versionCode": 80,
+  "apkSha256": "c90a5344a4dbd6c748c9717a6ace70632205639d17feffe2a17ffa19778232c6",
+  "status": "signed-preview-installed-on-thor",
+  "gameVersion": "3.4.0",
+  "scope": "Quick Nav horizontal search, shortcut focus and cumulative coffee and farming recovery changes",
+  "checks": {
+    "nativeSuitePassed": true,
+    "coffeeGuards": 138,
+    "handbookAndReceipt": 109,
+    "controllerFocus": 14,
+    "presetNavigation": 145,
+    "dailySafety": 155,
+    "ui": 183,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "installedChecksumMatches": true,
+    "installedVersionConfirmed": true,
+    "arcadeClassesEquivalentTo21313": 31,
+    "arcadeMethodsEquivalentTo21313": 329,
+    "certificateMatchesVersion": "2.7.14",
+    "optimizerWorkerRequests": 63,
+    "optimizerGoalAgents": 62,
+    "publicationAudit": true
+  },
+  "device": [
+    "Quick Nav opened on Blazewood with the quest marker on the Lower Level shortcut. Failume Heights was outside the visible grid.",
+    "The live grid wraps vertically. Right from the rightmost column revealed another column. Directional tests of the revised reader found Failume Heights after five left movements from the Starloop view and two matching observations of the destination.",
+    "The coffee art produced a false selected state even while the area tile was active. The new bottom-edge check distinguished the area, A-Shuo and Tin Master’s Coffee. After leaving the coffee shortcut it read the focused area twice and reported no focused shortcut.",
+    "The previous saved run remained complete after installing the final APK. The updated app launched on display 4 with the game on display 0."
+  ],
+  "limits": [
+    "This was a supervised navigation check with the production reader and individual controller steps. No second order or new day was triggered. A single uninterrupted run from a fresh Coffee 0/1 with a pinned quest still needs another daily reset.",
+    "Coffee receipt recovery ran on 2.13.14 and the live W-Engine run finished on 2.13.18. Version 2.13.19 was a local build for the horizontal correction before the shortcut change. The final signed build includes these changes."
+  ],
+  "publicBuildDeviceValidated": true,
+  "installation": {
+    "transport": "Wireless ADB",
+    "gameDisplay": 0,
+    "companionDisplay": 4,
+    "verifiedFromPackageManager": true
+  },
+  "priorBuildChecks": [
+    "The awarded coffee receipt was recovered on v2.13.14. Android closed the companion under memory pressure. After reopening, the Handbook confirmed the completed errand and the run advanced.",
+    "The saved daily plan completed two W-Engine EXP battles with Angels on v2.13.18, returned to the city and checked daily rewards. Backup Battery was disabled."
+  ]
+}

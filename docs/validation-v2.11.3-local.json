@@ -1,0 +1,33 @@
+{
+  "version": "2.11.3",
+  "versionCode": 50,
+  "apkSha256": "6db973d4743e3acdedde7264d41fa4da1aaf3fef19e2ed3838a3b72f91f89f11",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 2999,
+    "presetSubset": 125,
+    "ui": 137,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Replayed the prior reader on a highlighted preset and reproduced Angels 5. The new reader found Angels on row four in the right column both before and after focus moved.",
+    "Confirmed WAIT then RIGHT from the adjacent card and WAIT then A from the selected full Angels card. These were isolated decisions without controller input.",
+    "Reproduced the prior blank Sunna reading. The revised Android reader verified Sunna, Aria, Nangong Yu in forward order and the 75/60 cost twice.",
+    "Simulated every card from four initial positions, duplicate Down movement, stale frames, missing targets and partial overlays.",
+    "Verified the installed checksum, package version, fresh observer and Connected status on display 4. The same ZZZ task stayed on display 0. Farming remained stopped."
+  ],
+  "limits": [
+    "No live inputs or battle in the verification. An extra physical Down event could not be confirmed in the older build's status log."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

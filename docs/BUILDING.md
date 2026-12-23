@@ -32,11 +32,18 @@ Set `NEWERIDU_KEY_PASSWORD` if separate. The builder passes environment referenc
 
 ```sh
 node tests/ui-state.cjs
+node tests/optimizer-gear.cjs
+node tests/optimizer-controller.cjs
+node tests/build-tracker.cjs
+node tests/optimizer-targets.cjs
+node tools/optimizer/test.mjs
 python3 tests/native-checks.py
 python3 tests/publication-audit.py
 ```
 
-Private calibration tests are retained as optional local tools. They need locally supplied `private/calibration/` images and are not advertised as reproducible public CI. Public fixtures in `tests/fixtures/` are synthetic and contain no player's account state.
+The checked-in calculator runs with Node for synthetic tests. The normal APK build uses that same bundle. To update the pinned dependency or regenerate the worker from source, follow the [optimizer build guide](../tools/optimizer/README.md).
+
+Private calibration tests are retained as optional local tools. They need locally supplied `private/calibration/` images and are not advertised as reproducible public CI. Public fixtures in `tests/fixtures/` are synthetic and contain no player's account state. With the native test dependencies available, `python3 tests/disc-reader-replay.py path/to/panels/*.png` replays private English Storage captures locally.
 
 ## visual review
 
@@ -44,6 +51,7 @@ Start an isolated Chrome instance with remote debugging on port 9230, then:
 
 ```sh
 ZZZ_REVIEW_DIR=build/review node tests/terminal-review.mjs
+node tests/disc-layout-review.mjs
 ```
 
 The public fixture is synthetic. Optional raster/font asset tools need `requirements-art.txt`; they are not needed for a normal build.
@@ -53,7 +61,7 @@ The public fixture is synthetic. Optional raster/font asset tools need `requirem
 Run checks and build/sign the candidate. Then package that exact APK:
 
 ```sh
-python3 packaging/package_release.py --apk dist/NewEriduCompanion-v2.7.14.apk
+python3 packaging/package_release.py --apk dist/NewEriduCompanion-v2.13.20.apk
 ```
 
-The package includes the APK, optional helper, quick start, notices, compatibility/validation JSON, source commit and checksums. It verifies package/version and excludes local state. A package/build check is not a substitute for hardware validation; update the validation record only for checks actually performed.
+The package includes the APK, optional helper, quick start, notices, compatibility/validation JSON, source commit and checksums. Before packaging, verify the package and version with Android build tools and check the signing certificate against the previous release. Document the checks performed on each build.

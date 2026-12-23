@@ -1,0 +1,33 @@
+{
+  "version": "2.11.5",
+  "versionCode": 52,
+  "apkSha256": "122454dfdc518bf6254f34cf9002fa1e8d52fcb1c344a9528bc6c64be3e8486e",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3011,
+    "ui": 144,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "formLayouts": 12,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Checked all three form names in both combat positions against a supplied Sunbringer account label. Verified portrait width, centering and text fit at the lower screen size.",
+    "Verified the real automation progress layout with synthetic data and Lindverne both on field and in reserve.",
+    "Verified the installed checksum, version, fresh observer, lower screen connection and unchanged ZZZ task. Lindverne appeared on field with the revised picture between Robin and Claret.",
+    "The unchanged matcher was verified live in both positions on v2.11.4."
+  ],
+  "limits": [
+    "The rare Dracaene form was tested in replay and layout checks only. No visible reserve portrait sample was available for recognition testing.",
+    "Reopening the companion restarted its encounter counter. No game input was sent."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

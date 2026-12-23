@@ -175,6 +175,14 @@
     "source": "/ui/zzz/SuitThornedRose.png",
     "file": "gear/SuitThornedRose.webp"
   },
+  "SuitMonumentoftheStar": {
+    "source": "/ui/zzz/SuitMonumentoftheStar.png",
+    "file": "gear/SuitMonumentoftheStar.webp"
+  },
+  "SuitBloodwingNocturne": {
+    "source": "/ui/zzz/SuitBloodwingNocturne.png",
+    "file": "gear/SuitBloodwingNocturne.webp"
+  },
   "Weapon_B_Common_04": {
     "source": "/ui/zzz/Weapon_B_Common_04.png",
     "file": "gear/Weapon_B_Common_04.webp"

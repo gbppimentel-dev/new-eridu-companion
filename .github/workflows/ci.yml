@@ -31,6 +31,11 @@ jobs:
         run: |
           python3 tests/publication-audit.py
           node tests/ui-state.cjs
+          node tests/optimizer-gear.cjs
+          node tests/optimizer-controller.cjs
+          node tests/build-tracker.cjs
+          node tests/optimizer-targets.cjs
+          node tools/optimizer/test.mjs
           python3 tests/native-checks.py
       - name: install Android SDK components
         run: |

@@ -1,0 +1,113 @@
+{
+  "version": "2.13.7",
+  "versionCode": 67,
+  "apkSha256": "6868c4244f2ddd91336d6ce7f10f12751d6bb807b0b56cfb178fbc842edf205a",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 160,
+    "acceleration": 780,
+    "yellowPositioningAndTail": 140,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 453,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 176,
+    "interiorRoutes": 40,
+    "gemTracking": 20
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [
+      {
+        "gameScore": 493100,
+        "estimatedPeakLength": 20,
+        "companionScore": 493100
+      },
+      {
+        "gameScore": 640000,
+        "estimatedPeakLength": 22,
+        "companionScore": 640000
+      },
+      {
+        "gameScore": 38100,
+        "estimatedPeakLength": 12,
+        "companionScore": 38100
+      },
+      {
+        "gameScore": 5529600,
+        "estimatedPeakLength": 42,
+        "companionScore": 5529600
+      },
+      {
+        "gameScore": 428100,
+        "estimatedPeakLength": 38,
+        "companionScore": 428100
+      }
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 5,
+      "previousBestInGame": 6763100,
+      "best": 5529600,
+      "median": 493100,
+      "lowest": 38100,
+      "atLeast3M": 1,
+      "atLeast30M": 0
+    },
+    "observations": [
+      "The five-game sequence excludes an earlier score of 438,500 from a previous build that also appears in the session panel.",
+      "All five companion estimates matched the final Solo results. The fourth reached 5,529,600. The median remained below the previous two installed samples.",
+      "The last four diagnostic games used the final tracker. Three of these four reached the first yellow wave. No round reached 30 million."
+    ],
+    "diagnosticTrials": {
+      "rounds": 18,
+      "best": 5528600,
+      "median": 666200,
+      "totalTime": 2558,
+      "yellowWave": 9,
+      "near": 9,
+      "target": 0,
+      "description": "Separate controller-only tuning games with different revisions. Wave counts require two visible yellow readings.",
+      "scores": [
+        569100,
+        1574400,
+        691800,
+        5528600,
+        3578800,
+        1482600,
+        236100,
+        278500,
+        373500,
+        640600,
+        118000,
+        343800,
+        354600,
+        3975800,
+        1807000,
+        1652100,
+        122000,
+        1942000
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "version": "2.11.1",
+  "versionCode": 48,
+  "apkSha256": "5aece5f1b0d7f22ee11ffddc8546e8f33b7e74e4cecba140c73c42edc1516b2d",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 2568,
+    "ui": 133,
+    "syntheticLayouts": 65,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Tested exact Angels priority, preset fallback and deployment verification offline. Weekly selection remains independent.",
+    "Bundled 1088 portrait references for 65 agents. Replayed one standard reference for each agent at each HUD position, including a simulated 36-agent cache overlay. All 195 placements matched.",
+    "Of 33 alternate references per position, 31 matched on field and 30 in each reserve slot. No wrong identities in these replays. Confirmed both Sunna outfits.",
+    "Five saved combat frames returned all three expected agent IDs. Four noncombat frames returned no IDs.",
+    "Verified signature, 766 bundled assets, installed checksum, launch on display 4, new observer process, Connected status and uninterrupted ZZZ task on display 0."
+  ],
+  "limits": [
+    "These are offline calibration and replay checks. The common reserve brightness map used 22 of the standard examples. Results do not estimate accuracy during live gameplay.",
+    "Some Sunbringer transformations were unconfirmed. Obscured portraits and unknown story characters can remain unidentified.",
+    "No live combat or Battery use. Live preset OCR, controller timing and swaps still need verification."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

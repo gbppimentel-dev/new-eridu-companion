@@ -1,5 +1,25 @@
 # Daily Routine — Local Development
 
+## Current Farming Setup
+
+The [December 23 Thor run](validation-v2.13.18-local.json) verified switching from another squad to Angels, two W-Engine EXP clears, return to the city and the final daily reward check. With Backup Battery disabled, the companion stopped when the balance fell below the cost of another batch. That resumed portion took 5 minutes 40 seconds.
+
+Local v2.13.18 checks all four sides of each visible squad card. This lets the companion follow a pulsing outline when its corners fade. Two cards with visible outlines, a disagreement with a complete focus box, or a missing scrollbar position all block selection. The routine waits for two matching reads at each position, including after every controller movement. The Angels name, full party count and three deployment names remain separate checks.
+
+Local v2.13.16 reads both lines of each material preset inside the text area. The controller prompt and edit icon can appear beside the active preset, so the reader excludes them. Two fresh frames must show the requested label on the Waves of Enemies screen. The companion then verifies the reward preview.
+
+Local v2.13.17 reads the two wrapped item names separately on Challenge Rewards. For W-Engine EXP the preview must show both W-Engine Energy Module and W-Engine Power Supply. In the captured layout, the Power Supply appears in the right column. Missing, conflicting or duplicate labels stop deployment. The Dennies check still requires a recognized quantity. The selected reward check must pass on two fresh frames.
+
+Since v2.13.15, the squad preview and final deployment check both read the Combat Options and Deploy buttons in their own areas. Seeing those buttons identifies the screen only. Actual deployment still requires the selected rewards, a verified Angels squad and the expected Battery cost.
+
+Local v2.11.2 checks the highlighted Handbook row after each scroll. On the Area Patrol screen, the companion compares the active heading with the outlined card twice. If the game opens on another stage, it navigates one card at a time and checks again. An unclear reading or a persistent mismatch stops the run before squad deployment. A stage visible elsewhere in the carousel cannot authorize a battle. The same checks run on reentry after a Backup top-up.
+
+Local v2.11.1 uses the [Angels Of Delusion rotation](COMBAT-ROTATION.md#angels-of-delusion-farming) for every Battery target. Keep a saved **Angels** preset of Sunna, Aria and Nangong Yu in ZZZ. The app prioritizes this exact name if the stage remembered a different squad, verifies the members and order, and checks the cost. If it cannot verify the team it stops before deployment. Weekly bosses continue to use Koleda, Rina and Claret.
+
+The stage picker includes the artwork for [Attendant and Bodyguard](https://zenless.hoyoverse.com/en-us/news/167559?page=news). Existing stage lists can display Monument of the Star and Bloodwing Nocturne without another scan. This is farming artwork only. The bundled optimizer does not have formulas for these two sets.
+
+## Previous Releases
+
 Local v2.7.11 checks the UI layout before the routine's existing start gate. A verified Controller city needs no input. Touch mode uses five fixed, caption-verified setup targets to open the menu, Options, Input, UI Layout and Controller; verified controller Back then returns to the city. This runs only after a user routine request and linked-account verification. Opening the companion alone changes no setting. A live isolated test completed Touch → Controller → city in about 44 seconds, without errands or resource spending. Unknown screens, account changes and Stop remain guarded.
 
 Local v2.7.10 applies the controller-HUD fast path and verified-squad combat dispatch to farming, matching the behavior already used for weekly bosses. The alternate arena repeatedly classified as Unknown despite a confirmed squad and visible controller HUD, so menu OCR delayed portrait observations and the rotation stopped at its swap-confirmation deadline. Combat no longer depends on background similarity while those HUD checks pass. All portrait age, repeated-confirmation, swap, target and progress safeguards remain active. Private bounded diagnostics now record public active-agent IDs and frame age, without raw OCR or account identifiers.
@@ -31,6 +51,10 @@ v2.7.0 includes the [Koleda / Rina / Claret combat rotation](COMBAT-ROTATION.md)
 The plan selects errands, farming target and whether to use Backup Battery Charge once to complete the final batch. Daily errands use the Asia reset at 04:00 UTC+08; failed or stopped runs remain retryable. Available daily engagement rewards are banked before errands, again before farming, and after farming. Farm Only checks rewards before and after combat too. Errand-cycle completion is saved as soon as all four errands and the reward checkpoint are verified, so a later farming interruption cannot undo it. Task checkpoints are saved immediately from in-game progress or a verified service result. Max Engagement alone never marks a task complete. Old day-complete records without task evidence cannot lock out unfinished errands.
 
 Farming is available independently of that reset and reads the current game balance, including overflow above 240. Starting at 03:00 and again at 05:00 does not assume the Battery has refilled.
+
+The handbook Battery counter moves as nearby balances change width. The reader locates its text in the header, separates the neighboring icons and checks for a full amount followed by /240. It accepts over-cap balances after coffee. Two valid but different readings or a missing counter leave the routine waiting. Deployment still requires the selected stage, squad and cost.
+
+When a timed event drops an extra item after the last battle, its receipt may offer Go and Confirm. The companion checks the Obtained heading, both buttons, the Select prompt and the yellow highlight on Confirm in two successive frames before pressing A. It never navigates to Go. It waits for the return screen and then closes the stage, rereads Battery and checks daily rewards.
 
 HoYoLAB notes never gate the routine. Starting Battery is read in game, confirmed battle costs are subtracted locally for repeats, and the game balance is re-read after exiting results. Menu inputs settle for one second and transitions must match twice. Returns wait through unrecognized fade frames without sending speculative inputs, and handbook closing verifies its sidebar level. The observed server-timeout dialog is handled only after its Reconnect and Log In Again button labels are verified; recovery is bounded to three Reconnect attempts.
 
@@ -102,10 +126,12 @@ Controller discovery requires BTN_SOUTH, BTN_EAST and both stick axes, rather th
 
 At controller-run initialization, the helper brings the already-visible main-display ZZZ activity into input focus once. This addresses a case where task focus alone left gamepad delivery on the companion display. It does not swap tasks or launch the game from the background. No touch fallback was added for Store confirmations.
 
-### Failume Heights Coffee (2.7.13)
+### Failume Heights Coffee
 
-Coffee checks its handbook errand first. A completed card is recorded without travelling or ordering again. An incomplete card routes through Quick Nav → Failume Heights → Tin Master's Coffee, avoiding the changing Boastrum/Tin Master conversation route. Wrapped area names are read within the corresponding Quick Nav tile.
+Coffee checks its handbook errand first. A completed card is recorded without travelling or ordering again. An incomplete card routes through Quick Nav → Failume Heights → Tin Master's Coffee, avoiding the changing Boastrum/Tin Master conversation route. Wrapped area names are read within the corresponding Quick Nav tile. A quest pin may open Quick Nav on a different set of columns. The focused grid can be recognized even if the Quick Nav heading and Failume Heights are both off screen. Scanning tolerates a flickering unrelated caption when a majority of the readable tiles still match in place and the focus stays put. When the destination is out of view, the helper checks the focused area grid twice and searches left, then right. Moving up or down wraps within a column. Only horizontal movement reveals other columns. It stops at repeated boundaries or after twelve moves in either direction. Selecting a destination still requires a visible Failume Heights label and matching focus. This search leaves the tracked quest alone. The yellow coffee graphic can fill most of the upper part of its shortcut. The controller reader requires the lower focus border beneath the name as well. See the [Thor Quick Nav check](validation-v2.13.20-local.json).
 
 Conversation advances require the visible Tin Master speaker caption and are bounded by repeated text and a total input limit. Returning to the city triggers handbook verification instead of another interaction press. An observed 80-Battery receipt is still confirmed and verified; when only the completed errand is observed, history records that the reward amount was not observed. The routine never infers coffee completion just from a HoYoLAB Battery update.
 
-Local tests cover already-served dialogue, unchanged conversations, city input rejection, Special name variants, supported Denny/free prices and unsafe prices/resource prompts. Fresh-order and full route validation for this candidate remain pending until Thor reconnects.
+On restart, the city behind an Obtained popup cannot advance the routine. While Coffee is active, the receipt takes priority over navigation, dialogue, focus and handbook waits. A short glimpse of the city while an award is appearing cannot by itself finish the visit. The city must remain visible across observations for at least 2.4 seconds before the handbook check. A receipt that reappears during that check uses the same retry limit.
+
+The controller confirms a reward only after reading **Obtained**, **Battery Charge**, **80** and **Confirm** together. The amount is read independently in text and digit modes. Conflicting amounts block the input. Each retry requires another current receipt, with at most four confirmation attempts. If the popup has already closed, the routine checks the handbook for **Coffee 1/1** before moving on.

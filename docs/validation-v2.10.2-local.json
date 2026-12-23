@@ -1,0 +1,32 @@
+{
+  "version": "2.10.2",
+  "versionCode": 44,
+  "apkSha256": "2f16b31413f47d5ea20976ab614e2ea42e602f20e643c2f23ed0f77b52ee2e89",
+  "status": "signed-local-installed",
+  "hostChecks": {
+    "native": 1250,
+    "ui": 117,
+    "syntheticLayouts": 36,
+    "workerRequests": 52,
+    "syntheticAgentSuggestions": 62,
+    "loadedProfileIcons": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "syntheticChecks": [
+    "Rendered slanted roster tiles and matching profile icons at 538 by 468 pixels.",
+    "Tested protection mode migration, reordered scans, stale and missing owner details, spare copies, untracking, cached results and changes during a search.",
+    "Used the packaged offline optimizer and synthetic gear responses. After verifying Alice's six slots, Aria had 12 of 18 pieces available. After verifying Aria's result, Nangong Yu had six. The three builds had no overlap."
+  ],
+  "limits": [
+    "Installation verified through Android Package Manager. In-app checks on Thor are left to the player.",
+    "Scanned copies with identical stats lack unique game identifiers. A matching spare can be recommended.",
+    "Gear protection applies to the local optimizer. Compiler receives disc-only data."
+  ],
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "verifiedFromPackageManager": true
+  },
+  "githubUpdated": false
+}

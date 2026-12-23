@@ -1,0 +1,37 @@
+{
+  "version": "2.13.14",
+  "versionCode": 74,
+  "apkSha256": "07d3f048658a23071c3875f58bfa86407593e7c98759556d51d8dc3e420bf194",
+  "status": "installed-local",
+  "scope": "Coffee receipt and Quick Nav recovery",
+  "diagnosis": [
+    "Fourteen consecutive status samples on 2.13.13 identified the 80 Battery Charge receipt. No receipt handler or confirmation event followed before the game lost foreground.",
+    "The earlier Quick Nav wait required the destination to be visible on the initial grid. A tracked quest can position this grid elsewhere."
+  ],
+  "changes": [
+    "Route a verified receipt out of any coffee travel, controller focus or handbook wait. Re-read the entire receipt before every controller confirmation.",
+    "Require a stable city before handbook verification and retain one shared retry limit when the popup returns.",
+    "Search a verified Quick Nav grid in both directions with bounded moves. Select only an identified destination under controller focus."
+  ],
+  "checks": {
+    "nativeSuitePassed": true,
+    "coffeeGuards": 119,
+    "handbookAndReceipt": 109,
+    "ui": 183,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "installedChecksumMatches": true,
+    "installedVersionConfirmed": true,
+    "arcadeClassesEquivalentTo21313": 31,
+    "arcadeMethodsEquivalentTo21313": 329
+  },
+  "device": [
+    "Recovered the already-awarded 80 Battery Charge receipt. The companion entered the handbook and Android recorded a low-memory exit while checking the errand.",
+    "Reopened on display 4 and reissued the same W-Engine EXP plan with reserve disabled. The handbook verified Coffee and the run advanced through Daily Draw."
+  ],
+  "limits": [
+    "The live run started from the receipt after the quest pin was cleared. A new coffee order with a quest on a different map page remains unverified.",
+    "The experimental Snake model remains local to the Mac. The staged APK used the released arcade code in place of the separate work in progress."
+  ],
+  "githubUpdated": false
+}

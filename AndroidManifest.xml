@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.gbppimentel.zzz" android:versionCode="38" android:versionName="2.7.14">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.gbppimentel.zzz" android:versionCode="80" android:versionName="2.13.20">
  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="32"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -13,6 +13,8 @@
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
   <activity android:name=".LoginActivity" android:exported="false" android:resizeableActivity="true" android:configChanges="orientation|screenSize|keyboardHidden"/>
+  <activity android:name=".CompilerActivity" android:exported="false" android:process=":compiler" android:resizeableActivity="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
+  <provider android:name=".CompilerFile" android:authorities="dev.gbppimentel.zzz.compiler" android:process=":compiler" android:exported="false"/>
   <receiver android:name=".ReminderReceiver" android:exported="false"/>
   <receiver android:name=".BootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter></receiver>
  </application>

@@ -1,0 +1,31 @@
+{
+  "version": "2.10.3",
+  "versionCode": 45,
+  "apkSha256": "7b2f36ebe147458303f300725bb8b140455845d31f2f6f8cc528d175ffbc0cfd",
+  "status": "signed-local-installed",
+  "hostChecks": {
+    "native": 1250,
+    "ui": 123,
+    "syntheticLayouts": 41,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Inspected the previous installed release on Thor and compared all three modes without changing game gear. Restored the filter selection.",
+    "Replayed the slot conflict with saved disc data and reconstructed assignments in the packaged offline UI. Verified ownership labels and alternative set selection.",
+    "Tested stat ceilings, combined constraints, duplicate copies, stale reservations, account switching and protection during a search."
+  ],
+  "limits": [
+    "The installed version was verified through Android Package Manager. In-app hardware checks remain pending. Replayed ownership was limited to the relevant conflicts.",
+    "Large searches may exceed the optional budget for proving a stat ceiling.",
+    "Gear ownership depends on available records. Identical copies lack game item identifiers."
+  ],
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "verifiedFromPackageManager": true
+  },
+  "githubUpdated": false
+}

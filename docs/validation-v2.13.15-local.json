@@ -1,0 +1,18 @@
+{
+  "version": "2.13.15",
+  "versionCode": 75,
+  "apkSha256": "dfcfdc510f03f4ad52ea5840c574455896fa81a630b673f61e248583abae5356",
+  "status": "superseded-locally",
+  "scope": "Material preset preview and pre-deployment squad recognition",
+  "checks": {
+    "nativeSuitePassed": true,
+    "ui": 183,
+    "installedChecksumMatches": true,
+    "arcadeClassesEquivalentTo21313": 31,
+    "arcadeMethodsEquivalentTo21313": 329
+  },
+  "device": [
+    "The live 2.13.14 preview showed the previous squad. Full-frame OCR missed Deploy. The two dedicated footer regions correctly identified the squad screen and rejected the previous squad as Angels.",
+    "After installing 2.13.15, the already-focused W-Engine tile read as w engine an specialization i. The run stopped before deployment at 297 Battery. The label reader and its initial wait were corrected in 2.13.16."
+  ]
+}

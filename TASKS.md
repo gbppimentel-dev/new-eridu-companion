@@ -1,5 +1,264 @@
 # tasks & validation
 
+## Preview v2.13.20
+
+- [x] Verify horizontal Quick Nav from the quest-selected page, including the difference between focused shortcut borders and yellow coffee artwork.
+- [x] Recover an existing coffee receipt and confirm the completed Handbook errand during the v2.13.14 recovery.
+- [x] Switch to Angels, verify W-Engine EXP, complete two battles and check rewards after returning to the city on [v2.13.18](docs/validation-v2.13.18-local.json).
+- [x] Check the signed [v2.13.20 APK](docs/validation-v2.13.20.json) against the installation on Thor and the previous preview certificate.
+- [ ] Test an uninterrupted daily run from Coffee 0/1 with a pinned quest after reset. Check the coffee award and final rewards on the same build.
+
+## Local v2.13.13 Snake Duel
+
+- [x] Compare yellow turns on 450 moves across eight held-out games. Direction matches improved from 283 to 302. The gain at a distance of one to three cells was only one turn in 76.
+- [x] Compare forecasts during nine controller trials. Across 205 readable one-cell moves, the new predictor matched 140 and the earlier rule matched 127. Test escape from a closing bend and the crossing between parallel yellow and a second opponent.
+- [x] Verify 560 yellow reaction, 896 pursuit, 978 acceleration, 945 moving bomb and 552 escape reserve checks. Complete the native and UI suites, install in place and compare the checksum on Thor.
+- [x] Check five consecutive games from the installed High Score button against ZZZ. All five scores matched. Median 1,289,100 and best 4,158,200. The first summary also included a score from the prior build. See the [five individual scores](docs/validation-v2.13.13-local.json).
+- [ ] Reach 30 million in at least four of five consecutive games. None of the five reached 30 million.
+
+## Local v2.13.12 Snake Duel
+
+- [x] Check earlier exits from tight bends near the rim. Across 36,899 replayed decisions, 24 matched baseline moves changed. Reachable space increased in 21, stayed the same in two and fell in one. Three had fewer than eight observations left.
+- [x] Guard length recovery after a large clash. Wait for five shorter readings and confirm the additional four tail positions are clear. Verify 280 escape reserve checks, 375 lane and length checks and the full native and UI suites.
+- [x] Install the signed build in place on Thor, verify the APK checksum and compare five consecutive High Score results with ZZZ. All five matched, with a median of 494,500 and a best of 2,860,300. See the [local validation record](docs/validation-v2.13.12-local.json).
+- [ ] Reach 30 million in at least four of five consecutive games on one build. The measured pass count was 0 of five.
+
+## Local v2.13.11 Snake Duel
+
+- [x] Check steering decisions against 27,514 recorded positions. Of 858 changed moves that matched the recorded baseline and had eight later observations, 636 left more room, 188 less and 34 the same.
+- [x] Verify High Score button durations, focus handling and status publication timing. Verify the signature and installed checksum on Thor.
+- [x] Compare five consecutive installed games with ZZZ. All five scores matched. The median was 537,500 and the best was 3,202,600. See the [local validation record](docs/validation-v2.13.11-local.json).
+- [ ] Reach 30 million in at least four of five consecutive games on one build. None of these five games reached 30 million.
+
+## Local v2.13.10 Snake Duel
+
+- [x] Compare exits against moving opponents, with extra checks for a closing bend, a rival on the flank and a late sprint.
+- [x] Use fresh rainbow observations before extending the star chase. Verify the speed fallback on the recorded northbound sprint from 95856-2.
+- [x] Verify the APK signature, update in place and match the checksum of the installed APK on Thor.
+- [x] Compare five consecutive installed games with ZZZ. All scores matched, with a median of 255,900 and a high of 388,100. See the [local validation record](docs/validation-v2.13.10-local.json).
+- [ ] Reach 30 million in at least four of five consecutive games on one build.
+
+## Local v2.13.9 Snake Duel
+
+- [x] Replay earlier crossings against 89 recorded games. Three decisions changed. Each crossing had four clear tiles in the recorded path.
+- [x] Compare the final-score reader with 22 calibration screens, including the 35,500 game. Reject all 167 unrelated frames.
+- [x] Install the signed update over wireless ADB and verify the installed APK checksum while Thor is asleep.
+- [x] Check the result reader after charging. ZZZ and the installed companion both displayed 3,031,500. The three separate diagnostic runs are in the following version's validation record.
+
+## Local v2.13.8 Snake Duel
+
+- [x] Replay an early Down turn, a star flash at the wall and the leading edge of a pink rival. Check that stale frames cannot authorize an exit or invent a second rival.
+- [x] Check the moving bomb against 2,268 recorded pairs. The predicted footprint overlapped the later reading by 86.5% on average.
+- [x] Run seven tuning rounds. The best was 2,293,300. Test the signed update from the High Score panel. ZZZ reported 2,016,000 and 35,500 in two consecutive games.
+- [x] Compare the last score with the result screen. The second game was underestimated by 2,000. Addressed in v2.13.9, pending live verification.
+- [ ] The two-game trial ended at low battery. The previous record remains 6,763,100. Verify at least four scores of 30 million or more in five consecutive games on one build.
+
+## Local v2.13.7 Snake Duel
+
+- [x] Compare five consecutive installed games with the 18 tuning games. The installed scores matched ZZZ, with a median of 493,100 and best of 5,529,600. The tuning games peaked at 5,528,600.
+- [ ] Confirm repeated 30 million scores in consecutive Solo games.
+
+## Local v2.13.6 Snake Duel
+
+- [x] Compare the installed High Score routine with diagnostic play on Thor. The 24 tuning games reached 2,646,800 at best. In five separate installed games the best was 1,622,300 and the median was 531,500.
+- [ ] Confirm repeated 30 million scores in consecutive Solo games.
+
+## Local v2.13.5 Snake Duel
+
+- [x] Test routes from crowded outer lanes to the interior, with the return preference disabled while chasing yellow.
+- [x] Cover the adjacent approach from all four directions. Drop it on a blocked exit or lost sighting.
+- [x] Run five consecutive games from the installed companion. All five score estimates matched ZZZ. The median was 3,431,100 and the new best was 6,763,100.
+- [ ] Sustain a run through multiple yellow encounters and verify repeatable high-value clashes.
+- [ ] Verify at least four scores of 30 million or more in five consecutive games on one version. The first five games on this build reached the threshold zero times.
+
+## Local v2.13.4 Snake Duel
+
+- [x] Test early direction changes against yellow head and neck positions. The next reading confirmed all seven in one observed round.
+- [x] Check extended rim turns only on early, visible pivots at normal speed. Keep the original timing for Item Collection.
+- [x] Compare installed High Score estimates with ZZZ. Both matched at 466,800 and 38,000.
+- [ ] Verify at least four scores of 30 million or more in five consecutive games on one version.
+
+## Local v2.13.3 Snake Duel
+
+- [x] Check yellow travel time, obstructed lanes and short-player routes through rival crossings.
+- [x] Test wall pickups in all four directions, a star obscured by points and a five-tile passage with no exit.
+- [x] Test ambiguous yellow pixels beside a bean and paths that become unsafe during a pickup.
+- [x] Compare ZZZ and the installed High Score build on Thor. Both rounds matched at 439,000 and 2,130,600.
+- [ ] Verify at least four scores of 30 million or more in five consecutive games on one version.
+
+## Local v2.13.2 Snake Duel
+
+- [x] Stage for yellow, track changes of direction and check the outer lane before a wall turn.
+- [x] Test the acceleration and braking logic with clear lanes, blocked lanes, missed inputs and changed speed.
+- [x] Test the predicted tail opening, a competing red snake, and safe exits after the star fades.
+- [x] Compare High Score with ZZZ results on the installed build. The first two results matched at 1,248,000 and 530,000.
+- [ ] Verify at least four scores of 30 million or more in five consecutive games on one version.
+
+## Local v2.13.1 Snake Duel
+
+- [x] Verify solo pause and results entry, a complete five-round item session, and Stop in v2.13.0.
+- [x] Add deterministic tests for closing lanes, head-on encounters, moving rivals, missed inputs and covered eyes.
+- [x] Reject score samples from other accounts, incomplete rounds and repeat status messages.
+- [x] Verify the improved High Score planner and current decision strip in the installed APK.
+- [x] Check the two-round median, low score and 30M count against the ZZZ results on both screens.
+- [ ] Verify repeatable 30 million scores on Thor.
+- [ ] Verify a full ten-round item session.
+
+## Local v2.12.5 YouTube Focus
+
+- [x] Reuse the visible game task after four seconds of idle time, including after later YouTube interactions.
+- [x] Verify idle timing, active touches, keyboard state and task changes with local checks.
+- [x] Verify the installation, retained game process and return of input focus on Thor.
+- [x] Check that returning to the companion stops the helper and resumes HUD observation.
+- [ ] Check the keyboard and the lower-screen focus lock during a live session.
+- [ ] Compare long gameplay sessions with active video playback against the earlier low-memory exits.
+
+## Local v2.12.4 Second Screen and Memory
+
+- [x] Confirm Android reported low-memory exits and identify the game launch request in the old switcher.
+- [x] Isolate the YouTube shortcut, release picker icons and pause the hidden interface.
+- [x] Reuse live capture buffers and test HUD detection, controller behavior and lifecycle changes.
+- [x] Verify memory record rotation, privacy limits, handoff samples and resumed detection.
+- [x] Verify two YouTube handoffs on Thor with the same game task, visible YouTube and input focus on display 0.
+- [ ] Compare long sessions under sustained gameplay and video load with the prior low-memory exit history.
+
+## Local v2.12.3 Post-Battle Rewards
+
+- [x] Reproduce the two-button reward interrupting the return from farming.
+- [x] Verify the new reader against all three captures, a Coffee receipt and a handbook screen.
+- [x] Check installed checksum, observer, game display, companion display and completed routine after reopening.
+- [ ] Observe the next live two-button receipt after a full run.
+
+## Local v2.12.2 Handbook Battery
+
+- [x] Reproduce the clipped final digit on the stopped handbook and replay the same capture on Thor with the corrected reader.
+- [x] Check shifted positions, different digit counts, conflicting amounts, invalid capacities and nearby balances.
+- [x] Verify the installed APK checksum and lower-screen launch.
+- [x] Verify four live patrols, regular Battery accounting, return to the city and final rewards. The two-button event receipt required one manual confirmation on v2.12.2.
+
+## Local v2.12.1 Coffee Receipt
+
+- [x] Reproduce the stopped receipt using the previous Android reader.
+- [x] Verify both captured 80 Battery Charge receipts and reject an unrelated reward on Thor.
+- [x] Test unreadable amounts, mismatched amounts, backup items, stale frames, delayed city return and bounded retries.
+- [x] Verify the installed version, single controller confirmation, handbook credit, Daily Draw, Video Store and all four reward tiers.
+
+## Local v2.12.0 Hollow Zero Rest Area
+
+- [x] Check the Eous HUD against two real captures, combat frames, a brief occlusion and a simulated return to battle.
+- [x] Check 65 agents across the three smaller portrait slots with and without the account overlay.
+- [x] Install and verify the rest area UI with Eous, Eldreda, Robin, Claret and the linked bounty progress on Thor.
+- [ ] Observe additional rest layouts and a live transition back to combat.
+
+## Local v2.11.6 Matching Combat Portraits
+
+- [x] Check all three portrait frames for identical outlines, sizes and alignment with Lindverne in the center and in reserve.
+- [x] Verify the installed update and the live Robin, Lindverne and Claret cards on Thor.
+
+## Local v2.11.5 Combat Card Framing
+
+- [x] Check all three form names in both positions, including an account label of Sunbringer.
+- [x] Verify the combat card widths and centering with the automation progress bar visible.
+- [x] Verify the signed update on Thor, including Lindverne centered between Robin and Claret.
+
+## Local v2.11.4 Sunbringer Combat Portraits
+
+- [x] Reproduce Lindverne's missing name and portrait on field and in reserve. Replay both HUD sizes with Robin and Claret.
+- [x] Check the active card, reserve card and a form change with no switch. Confirm that a single misread cannot replace a confirmed form.
+- [x] Install and reopen on the lower display. Verify Lindverne in reserve and on field during the same live ZZZ encounter.
+- [ ] Verify a live transformation and check Dracaene in reserve if a visible reserve portrait becomes available.
+
+## Local v2.11.3 Angels Preset Selection
+
+- [x] Reproduce the incorrect Angels title and missing Sunna label with the Android reader.
+- [x] Simulate all 20 locations, jumps, stalled movement, delayed frames and ambiguous scrollbars.
+- [x] Replay the real neighboring cards, highlighted Angels and the deployed squad screen. Check direction, card application, all three labels and Battery cost.
+- [x] Verify the v2.11.3 install and reopen the connected companion on the lower screen.
+- [ ] Verify the route with live controller input in a user-started run.
+
+## Local v2.11.2 Drive Disc Stage Verification
+
+- [x] Confirm the requested disc pair and wrong active stage on Thor.
+- [x] Replay the captured screen through Android OCR and verify the decision to move left without deploying.
+- [x] Verify the installed package and Connected state on display 4.
+- [ ] Verify Handbook navigation, horizontal correction and the final active heading during a live farming run.
+
+## Local v2.11.1 Live Combat Portraits
+
+- [x] Check that the exact Angels preset takes priority when a switch is necessary.
+- [x] Replay 65 standard HUD portraits and 33 alternate forms in all three positions. Check partial teams, account cache overlays, corrections, occlusion and stale matches.
+- [x] Verify the installed package, new observer, Connected state and both screen locations on Thor.
+- [ ] Check solo guests, unusual transformations and rapid swaps in live play.
+
+## Local v2.11.0 Angels Of Delusion Farming
+
+- [x] Exercise all six orders, both bumper directions and the independent weekly boss requirement.
+- [x] Check two-frame confirmation, stale inputs, chain selection, missed swaps, unexpected assists and incomplete portraits offline.
+- [x] Review the farming plan, live controller feedback and both new stage covers at the Thor screen size.
+- [ ] Verify the saved Angels preset and deployment labels in ZZZ on Thor.
+- [ ] Confirm EX detection, assist timing, charged attacks, results and return to the city in a live farming run.
+
+## Local v2.10.4 Drive Disc Stat Highlights
+
+- [x] Compare the game and companion screens for a matching slot with different substat rolls.
+- [x] Test agent-specific priorities, flat and percentage stats, rarity-specific rolls and invalid values.
+- [x] Check all six rows, long owner names, conflicts and independently colored bonuses at the Thor viewport.
+- [x] Verify the signed APK and its packaged assets against the local build.
+- [x] Verify the installed version and APK checksum on Thor after the in-place update.
+- [ ] Confirm stat colors on Thor after installation.
+
+## Local v2.10.3 Disc Borrowing And Missing Builds
+
+- [x] Compare the three protection settings on the previous Thor installation and restore its original selection.
+- [x] Check blocked sets, alternative layouts, borrowing warnings, missing stat explanations and tracked conflicts in the offline build.
+- [x] Verify account-specific restoration, oversized state handling, Quick retry limits and cached result eligibility.
+- [x] Verify the installed APK version on Thor through Android Package Manager.
+- [ ] Check the new borrowing and missing slot screens in the installed app.
+
+## Local v2.10.2 Agent Profiles And Disc Protection
+
+- [x] Check the six-column grid, all 62 profile icons and matching profile art on the agent page and in the optimizer.
+- [x] Test agent-specific protection, migration, stale ownership, reordered scans, identical copies and interrupted searches.
+- [x] Verify that the gear protection controls and reserved count fit the lower-screen viewport.
+
+## Local v2.10.1 Agent Portraits And Compiler Import
+
+- [x] Check the slanted portraits, labels and badges in the roster and both optimizer pickers.
+- [x] Test repeated reads of the same ZOD file, separate reader positions, expiry and replacement.
+- [x] Import a saved inventory on Thor and verify total and eligible counts. Reopen Teams and confirm the bag persists.
+
+## Local v2.10.0 Team Builds And Gear Checks
+
+- [x] Verify the compact agent list, optimizer picker and teammate selection at the lower-screen viewport.
+- [x] Validate synthetic Compiler ZOD through the live importer and check its S-rank +15 rules.
+- [x] Open Compiler on the lower display, verify the confirmation and cancel without sharing the real inventory.
+- [x] Sync an owned agent on Thor. Exercise matching, mismatched rolls, timeouts, repeated checks and account changes using synthetic builds.
+- [ ] Verify a complete equipment swap after the player chooses and equips a new build.
+
+## Local v2.9.1 Suggested Optimizer Goals
+
+- [x] Test three distinct, scored targets for all 62 supported agents using synthetic data.
+- [x] Exercise all four goal tabs and reject overflowing option buttons at the Thor viewport.
+- [x] Verify that a saved Ultimate selection stays separate from Claret's recommended Enhanced Basic goal.
+
+## Local v2.9.0 Disc Optimizer
+
+- [x] Bundle the open-source Zenless Optimizer calculator, license, original adapter and reproducible build instructions.
+- [x] Exercise the packaged calculator in an offline browser with synthetic gear.
+- [x] Compare fixed layouts against small exhaustive searches. Verify known gear protection, duplicate copies and cancellation.
+- [x] Verify Quick and Full searches, the six-slot results view and current gear comparison on Thor.
+- [x] Reopen the latest matching results after restarting the signed companion.
+- [ ] Validate additional individual hit estimates against combat recordings.
+
+## Local v2.8.0 Drive Disc Scanner
+
+- [x] Isolate the on-demand scan from daily and weekly tasks and prevent concurrent runs.
+- [x] Match selected card positions, substat numbers and upgrade counts against local screen samples.
+- [x] Verify ZOOD v1 import, export and duplicate detection using synthetic data in an isolated optimizer database.
+- [x] Check compact progress, review, interrupted scans and export guidance at Thor viewport size.
+- [x] Verify a signed live scan, manual stop with saved inventory intact and Downloads export on Thor.
+- [ ] Validate live lower-rank equipment and additional client languages.
+
 ## Local v2.7.11 Automatic Controller Layout
 
 - [x] Diagnose December 7 early-session failures: Touch layout active, zero routine inputs/spending.

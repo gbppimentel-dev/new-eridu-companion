@@ -9,10 +9,16 @@ final class Api {
  static class Failure extends IOException{final int code;final long retryAfter;Failure(int c,String m){this(c,m,0);}Failure(int c,String m,long r){super(m);code=c;retryAfter=r;}}
  static String encode(String s)throws Exception{return URLEncoder.encode(s,"UTF-8");}
  static String ds()throws Exception{String t=""+(System.currentTimeMillis()/1000),r=UUID.randomUUID().toString().substring(0,6);byte[] bytes=MessageDigest.getInstance("MD5").digest(("salt=6s25p5ox5y14umn1p61aqyyvbvvl3lrt&t="+t+"&r="+r).getBytes("UTF-8"));StringBuilder h=new StringBuilder();for(byte b:bytes)h.append(String.format("%02x",b&255));return t+","+r+","+h;}
- JSONObject request(String address,JSONObject body,boolean auth)throws Exception{
+ JSONObject freshAgent(String id,int remainingMs)throws Exception{
+  if(id==null||!id.matches("[1-9][0-9]{3,5}")||remainingMs<=0)throw new IOException("Invalid gear request");
+  return request(RECORD+"avatar/info?"+params(false)+"&id_list%5B%5D="+id,null,true,remainingMs);
+ }
+ JSONObject request(String address,JSONObject body,boolean auth)throws Exception{return request(address,body,auth,0);}
+ private JSONObject request(String address,JSONObject body,boolean auth,int remainingMs)throws Exception{
   if(auth&&!LIMITS.allowed(System.currentTimeMillis()))throw new Failure(429,"Automatic refresh paused. Wait for the service cooldown, or reconnect after account verification.",Math.max(0,LIMITS.blockedUntil-System.currentTimeMillis()));
   URL url=new URL(address);String host=url.getHost();if(!"https".equals(url.getProtocol())||!(host.equals("enka.network")||host.equals("sg-act-public-api.hoyolab.com")||host.equals("sg-public-api.hoyolab.com")||host.equals("api-account-os.hoyolab.com")))throw new IOException("Unrecognized data source");
   HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(20000);c.setRequestProperty("User-Agent","NewEriduCompanion/2.0 (personal Android companion)");c.setRequestProperty("Accept","application/json");
+  if(remainingMs>0){c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");int connect=Math.max(1,remainingMs/3);c.setConnectTimeout(connect);c.setReadTimeout(Math.max(1,remainingMs-connect));}
   if(auth){c.setRequestProperty("Cookie",cookies);c.setRequestProperty("DS",ds());c.setRequestProperty("x-rpc-app_version","1.5.0");c.setRequestProperty("x-rpc-client_type","5");c.setRequestProperty("x-rpc-language","en-us");c.setRequestProperty("x-rpc-lang","en-us");c.setRequestProperty("Referer","https://act.hoyolab.com/");c.setRequestProperty("Origin","https://act.hoyolab.com");}
   try{if(body!=null){c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");try(OutputStream out=c.getOutputStream()){out.write(body.toString().getBytes("UTF-8"));}}
    int status=c.getResponseCode();long retry=SyncPolicy.retryAfter(c.getHeaderField("Retry-After"),System.currentTimeMillis());if(status!=200){if(auth)LIMITS.failure(System.currentTimeMillis(),status,retry);throw new Failure(status,status==429?"Refresh limited. Please wait before trying again.":status==424||status==503?"Game service is updating. Try again later.":"Service returned HTTP "+status,retry);}

@@ -1,0 +1,86 @@
+{
+  "version": "2.13.4",
+  "versionCode": 64,
+  "apkSha256": "16aaf9e2027775a5f03c6de87fb1de331b2940a6a956f9c2ea60f8db01df62f7",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 160,
+    "acceleration": 656,
+    "yellowPositioningAndTail": 116,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7089,
+    "yellowInterceptChecks": 360,
+    "forcedLanes": 50,
+    "scoreRoute": 402,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 176
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [
+      {
+        "gameScore": 466800,
+        "companionScore": 466800,
+        "estimatedPeakLength": 24
+      },
+      {
+        "gameScore": 38000,
+        "companionScore": 38000,
+        "estimatedPeakLength": 15
+      }
+    ],
+    "preInstallDeviceExperiments": {
+      "rounds": 4,
+      "best": 2464800,
+      "median": 281000,
+      "totalTime": 407,
+      "yellowWave": 1,
+      "near": 1,
+      "target": 0,
+      "note": "Four additional completed diagnostic rounds, the final two using longer directional holds. Total time is in seconds, including result transitions."
+    },
+    "consistent30MVerified": false,
+    "criterion": "At least four 30M scores in five consecutive games using one version.",
+    "limitations": [
+      "Fast turns near a rival and covered pickups can still end a round.",
+      "A stalled or missed yellow collision cannot be inferred from the planned route alone."
+    ],
+    "earlyTurnObservations": {
+      "replaySingleNewPatch": 182,
+      "headOrNeckOnNextFrame": 179,
+      "liveDetections": 7,
+      "liveConfirmedInNextReading": 7,
+      "liveTurns": 2,
+      "note": "Replay counts require one new adjacent patch and consecutive readable yellow observations 80–280 ms apart. The stricter live reader also checks the icon, tracked age, displacement and covered status. Confirmation refers to position, not to a collision."
+    },
+    "preRunSummary": {
+      "rounds": 37,
+      "best": 5108000,
+      "median": 384800,
+      "totalTime": 4463,
+      "yellowWave": 14,
+      "near": 14,
+      "target": 0,
+      "note": "All 37 completed diagnostic rounds up to v2.13.4. Multiple versions, excluding rounds played from the installed app, one interrupted trial, and any later experiments."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+/* The page stays fixed. The longer, advanced lists scroll independently. */
+#optimizer .opt-goal-tabs .segments{width:100%;display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr}
+#optimizer .opt-goal-tabs .segments button{min-width:0;min-height:27px;font:11px/1.2 ZZZ;padding:4px 5px}
+#optimizer .opt-prompt{display:flex;gap:9px;align-items:center;padding:1px 3px}
+#optimizer .opt-prompt b{font:13px/1.2 ZZZ}
+#optimizer .opt-prompt small{font-size:10.5px;margin-top:2px}
+#optimizer .opt-prompt .opt-avatar{width:36px;height:36px}
+#optimizer .opt-picks{display:grid;gap:6px;grid-auto-rows:minmax(max-content,1fr);padding-bottom:1px}
+#optimizer .opt-pick{padding:8px 13px;gap:13px;background:linear-gradient(107deg,#373737,#232323)}
+#optimizer .opt-pick.active{background:linear-gradient(107deg,#404522,#292a1d);border-color:var(--acid)}
+#optimizer .opt-pick strong{font:13px/1.24 ZZZ}
+#optimizer .opt-pick small{font-size:10.5px;color:#d3d3d3;margin-top:4px}
+#optimizer .opt-pick em{display:inline-block;font:9px/1.16 ZZZ;color:#1b1b10;background:var(--acid);margin-left:9px;padding:3px 7px;border-radius:20px;vertical-align:2px}
+#optimizer .opt-pick>.opt-glyph{height:30px;width:30px;object-fit:contain}
+#optimizer .opt-pick>.daily-icon:last-child{width:18px;flex:none}
+#optimizer .opt-goals>.opt-option{line-height:1.32}
+#optimizer .opt-goals>.opt-option span{overflow-wrap:anywhere}
+#optimizer .opt-goals .opt-glyph{width:20px;height:20px;flex:none;object-fit:contain}
+#optimizer .opt-goals+.opt-foot span{overflow-wrap:anywhere}
+#optimizer .opt-goal .opt-advice{color:var(--acid)}

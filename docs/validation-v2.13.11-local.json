@@ -1,0 +1,173 @@
+{
+  "version": "2.13.11",
+  "versionCode": 71,
+  "apkSha256": "f21ab6b3c3774ae4c0bb9deb024ac4c5ac51585d2609c2a990f1e6627449e5d0",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 568,
+    "acceleration": 802,
+    "yellowPositioningAndTail": 194,
+    "defensiveLanes": 932,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 501,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 184,
+    "interiorRoutes": 40,
+    "gemTracking": 20,
+    "orbTracking": 745,
+    "finalScoreChecks": 62,
+    "flankChecksPassed": true,
+    "reserveChecks": 160,
+    "controllerHolds": 12,
+    "routeDensity": 736
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "goal": {
+      "threshold": 30000000,
+      "required": 4,
+      "consecutiveSampleSize": 5
+    },
+    "offline": {
+      "recordedDecisions": 27514,
+      "reproducedChangedDecisions": 858,
+      "increasedReachableSpace": 636,
+      "reducedReachableSpace": 188,
+      "unchangedReachableSpace": 34,
+      "nextCellOccupiedByObservedOpponentOrSpike": 0,
+      "observedFirstMovePickupsLost": 0,
+      "firstWaveApproaches": {
+        "windowMs": [
+          110400,
+          123000
+        ],
+        "row": 13,
+        "episodes": 36,
+        "columns": [
+          {
+            "x": 15,
+            "clear": 31,
+            "beans": 24
+          },
+          {
+            "x": 19,
+            "clear": 31,
+            "beans": 18
+          },
+          {
+            "x": 21,
+            "clear": 31,
+            "beans": 25
+          },
+          {
+            "x": 22,
+            "clear": 31,
+            "beans": 24
+          },
+          {
+            "x": 9,
+            "clear": 30,
+            "beans": 20
+          }
+        ],
+        "retainedColumn": 15
+      }
+    },
+    "notes": [
+      "The space comparison uses the next eight recorded board observations. It cannot predict the moves opponents would have made after a different input.",
+      "The separate diagnostic pilot tested the turn planner only. The installed app additionally changes the timing of button holds, focus handling and progress updates for High Score. Item Collection keeps its own route and hold timing.",
+      "The approach replay uses the recorded opponents and replays our tail from a starting point shortly before the first yellow sighting. No alternate column cleared more boards. The installed staging target remains column 15.",
+      "The results are all consecutive games started on this build. The Last count on the High Score panel can include the last game from the prior version. This record uses the five individual ZZZ results only."
+    ],
+    "diagnosticRounds": [
+      {
+        "variant": "2.13.11 route planner, prior to installed timing changes",
+        "games": [
+          {
+            "record": "35807-1",
+            "score": 109600,
+            "elapsedMs": 87973,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "35807-2",
+            "score": 566500,
+            "elapsedMs": 106742,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "35807-3",
+            "score": 3214300,
+            "elapsedMs": 237974,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 41,
+            "yellowCloseObservations": 17,
+            "contactPlans": 0
+          }
+        ]
+      }
+    ],
+    "thorResults": [
+      {
+        "round": 1,
+        "score": 537500,
+        "peakLength": 21
+      },
+      {
+        "round": 2,
+        "score": 3202600,
+        "peakLength": 30
+      },
+      {
+        "round": 3,
+        "score": 62100,
+        "peakLength": 22
+      },
+      {
+        "round": 4,
+        "score": 2343900,
+        "peakLength": 19
+      },
+      {
+        "round": 5,
+        "score": 54400,
+        "peakLength": 21
+      }
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 5,
+      "previousBestInGame": 6763100,
+      "best": 3202600,
+      "median": 537500,
+      "atLeast30M": 0,
+      "criterionMet": false
+    }
+  }
+}

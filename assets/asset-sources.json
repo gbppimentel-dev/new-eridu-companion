@@ -566,6 +566,11 @@
       "url": "https://act.hoyolab.com/app/zzz-game-record/images/zero-top-icon-right.314c0c84.png"
     }
   },
+  "area_patrol_3_4": {
+    "rewards": "https://zenless.hoyoverse.com/en-us/news/167559",
+    "catalog": "https://github.com/EnkaNetwork/API-docs/tree/master/store/zzz",
+    "icons": "Original ZZZ Drive Disc artwork from https://enka.network/ui/zzz/, packaged as lossless WebP."
+  },
   "equipment": {
     "Weapon_B_Common_02": {
       "source": "/ui/zzz/Weapon_B_Common_02.png",
@@ -742,6 +747,14 @@
     "SuitThornedRose": {
       "source": "/ui/zzz/SuitThornedRose.png",
       "file": "gear/SuitThornedRose.webp"
+    },
+    "SuitMonumentoftheStar": {
+      "source": "/ui/zzz/SuitMonumentoftheStar.png",
+      "file": "gear/SuitMonumentoftheStar.webp"
+    },
+    "SuitBloodwingNocturne": {
+      "source": "/ui/zzz/SuitBloodwingNocturne.png",
+      "file": "gear/SuitBloodwingNocturne.webp"
     },
     "Weapon_B_Common_04": {
       "source": "/ui/zzz/Weapon_B_Common_04.png",
@@ -1111,5 +1124,18 @@
   },
   "task_glyphs": "Code-native task glyphs for activity, scratch ticket, VHS store and weekly calendar; remaining task and rarity graphics are original cached HoYoLAB assets.",
   "controller": "Face-button vector outlines from the bundled original ZZZ font, centered by exact outline bounds; other controls are code-native plates with Thor labels.",
-  "combat_portraits": "Original public HoYoLAB hollow_icon_path portraits; bundled for the linked roster. Recognition uses shared active/reserve registration, without screenshot identity samples."
+  "hollow_zero_rest": {
+    "file": "zzz/eous.png",
+    "art": "Eous' New Avatar, original Zenless Zone Zero profile artwork © HoYoverse / miHoYo.",
+    "catalog": "https://zzz.gachabase.net/items/profile-icons/3202019/eous-new-avatar/release?lang=en",
+    "url": "https://cdn.gachabase.net/zzz/assets/1220bcea5f0bfb8f831e0e08dff1f548.png",
+    "sha256": "22276647228566fdd1084aac04f6550af8ce4bd7b800a9fb3284f0b96a7f5d77"
+  },
+  "combat_portraits": {
+    "art": "Original HoYoverse HUD art from public HoYoLAB hollow_icon_path assets and IconRoleGeneral sprites in the Gachabase release gallery. Lindverne and Dracaene use original IconRoleCircle assets for their base forms.",
+    "catalog": "https://github.com/EnkaNetwork/API-docs/tree/master/store/zzz",
+    "gallery": "https://zzz.gachabase.net/agents/release?lang=en-us",
+    "sources": "tests/fixtures/public-hud.json",
+    "registration": "Shared active and reserve windows for 65 agents and additional outfit variants. Recognition vectors come solely from public game art."
+  }
 }

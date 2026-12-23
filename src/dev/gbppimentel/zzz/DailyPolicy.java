@@ -12,10 +12,60 @@ final class DailyPolicy {
  static boolean templeClaimReady(String status,String claim,String revenue){return clean(status).replace(" ","").matches("automanagementi?completed")&&clean(claim).matches("claim(?: [0-9]+)?")&&clean(revenue).equals("revenue");}
  static boolean templeRewardReceipt(String title,String confirm,String currency){String item=clean(currency);return clean(title).equals("obtain rewards")&&clean(confirm).equals("confirm")&&(item.equals("omnicoin")||item.equals("cloud crest"));}
  static boolean handbookHeader(int selected,String[] captions){if(selected<0||selected>4||captions==null||captions.length!=5)return false;String[] names={"primer","errands","training","combat","tactics"};int matches=0;for(int i=0;i<5;i++)if(clean(captions[i]).equals(names[i]))matches++;return matches>=3;}
+ // The handbook counter moves with the widths of the other balances. Keep
+ // short gaps within "275 / 240", but separate the icon and next currency.
+ static int[] handbookCounter(int[] pixels,int width){
+  int left=-1,right=-1;
+  for(int x=0;x<=width;x++){
+   int white=0;
+   for(int p=x;x<width&&p<pixels.length&&white<2;p+=width){
+    int c=pixels[p];
+    if((c>>16&255)>150&&(c>>8&255)>150&&(c&255)>150)white++;
+   }
+   if(white>=2){
+    if(left<0)left=x;
+    right=x;
+   }else if(left>=0&&(x==width||x-right>12)){
+    int span=right-left+1;
+    if(span>=70&&span<=145&&left>=12&&right+12<width)return new int[]{left-12,span+24};
+    left=-1;
+   }
+  }
+  return null;
+ }
+ private static final Pattern HANDBOOK_CHARGE=Pattern.compile("\\s*([0-9]{1,4})\\s*/\\s*240\\s*");
+ private static int parseHandbookBattery(String line){
+  Matcher match=HANDBOOK_CHARGE.matcher(line);
+  return match.matches()?Integer.parseInt(match.group(1)):-1;
+ }
+ static int handbookBattery(String plain,String bright){
+  int a=parseHandbookBattery(plain),b=parseHandbookBattery(bright);
+  if(a>=0&&b>=0&&a!=b)return -1;
+  return Math.max(a,b);
+ }
  static String handbookDirection(int from,int to){if(from<0||from>4||to<0||to>4)return null;int right=(to-from+5)%5;if(right==0)return "";return right<=2?"R1":"L1";}
  static boolean menuCaption(String value,String label){return clean(value).matches("(?:[a-z0-9]{1,2} )?"+label+"(?: [a-z0-9]{1,2})?");}
  static boolean gameMenu(String options,String storage,String agents){return menuCaption(options,"options")&&menuCaption(storage,"storage")&&menuCaption(agents,"agents");}
  static boolean confirmCaption(String value){String s=clean(value).replaceFirst("^a ","").replace(" ","");return s.equals("confirm")||s.equals("confirrn")||s.equals("confinn");}
+ // The two-button award has an event link on the left. Confirm must be
+ // selected on the right, including during the yellow highlight animation.
+ static boolean eventConfirmFocused(int[] pixels){
+  int go=0,confirm=0;
+  for(int y=176;y<188;y++)for(int x=0;x<50;x++){
+   if(rewardYellow(pixels[y*480+176+x]))go++;
+   if(rewardYellow(pixels[y*480+252+x]))confirm++;
+  }
+  return go<60&&confirm>300;
+ }
+ private static boolean rewardYellow(int c){
+  return (c>>16&255)>140&&(c>>8&255)>140&&(c&255)<88;
+ }
+ static boolean eventReceipt(boolean obtained,boolean focused,String left,String right,String select){
+  return obtained&&focused&&clean(left).equals("go")&&clean(right).equals("confirm")&&clean(select).equals("select");
+ }
+ static boolean confirmEvent(boolean previous,boolean current,long age,int attempts){
+  return previous&&current&&age>=0&&age<=8000&&attempts<2;
+ }
  static boolean coffeeReceipt(String title,String item,int amount,String confirm){return clean(title).equals("obtained")&&clean(item).replace(" ","").equals("batterycharge")&&amount==80&&confirmCaption(confirm);}
  static boolean canResumeErrand(String selected,String visible,boolean confirmed,long age,boolean requested,boolean knownScreen){return requested&&knownScreen&&canContinue(selected,visible,confirmed,age);}
  static boolean storeOpeningConfirmation(String message,String ending,String button){return clean(message).equals("wishing you a prosperous store opening may the dennies")&&clean(ending).equals("flow")&&clean(button).equals("confirm");}
@@ -53,5 +103,19 @@ final class DailyPolicy {
  static int forecastBattles(int battery,int batch,boolean reserve,int reserves){if(battery<=0||batch<=0)return 0;return battery/batch+(reserve&&reserveTopOff(battery%batch,batch,reserves)>0?1:0);}
  static long estimateMs(int errands,int battles,long battleMs){return errands*45000L+battles*(Math.max(30000,Math.min(300000,battleMs))+45000L)+120000L;}
  static int[] batteryPair(String text){Matcher m=Pattern.compile("(?<![0-9])([0-9]{1,3})\\s*/\\s*(20|40|60|80|100)(?![0-9])").matcher(text.replace(",",""));if(!m.find())return null;return new int[]{Integer.parseInt(m.group(1)),Integer.parseInt(m.group(2))};}
+ static boolean materialRewards(String target,String amountLine,String left,String right){
+  String a=clean(left),b=clean(right),line=clean(amountLine);
+  String module="w engine energy module",supply="w engine power supply";
+  if("engine-xp".equals(target))
+   return (a.equals(module)&&b.equals(supply)||a.equals(supply)&&b.equals(module))&&!line.contains("denny");
+  String names=" "+line+" "+a+" "+b+" ";
+  if(names.contains("power supply")||names.contains("energy module"))return false;
+  boolean logs=names.contains(" log ")||names.contains(" logs ");
+  boolean plating=names.contains("plating");
+  if("dennies".equals(target))return !logs&&!plating&&dennyReward(line)>0;
+  if(names.contains("denny"))return false;
+  if("agent-xp".equals(target))return logs&&!plating;
+  return "plating".equals(target)&&plating&&!logs;
+ }
  static int dennyReward(String text){String s=clean(text);if(!s.contains("denny")||s.contains("investigator log")||s.contains("plating agent")||s.contains("power supply"))return 0;Matcher m=Pattern.compile("(?<![0-9])(25000|50000|75000|100000|125000)(?![0-9])").matcher(s.replace(" ",""));return m.find()?Integer.parseInt(m.group(1)):0;}
 }

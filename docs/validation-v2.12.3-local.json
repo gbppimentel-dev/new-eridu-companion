@@ -1,0 +1,31 @@
+{
+  "version": "2.12.3",
+  "versionCode": 57,
+  "apkSha256": "28148a66514b412cfe4b859c2f12d1a440bdd2ef3668e53edb6fd496616cb82a",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3087,
+    "ui": 149,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "On v2.12.2 the two-button Heart Card receipt blocked the stage exit after four completed patrols. One manual controller press on Confirm let the existing routine return to the city, recheck Battery and verify rewards.",
+    "Replayed all three event captures on Thor. The new event detector recognized each one and rejected a coffee receipt and a handbook screen.",
+    "Host tests cover reversed buttons, left or ambiguous focus, unreadable captions, stale frames, consecutive readings and the two-press bound.",
+    "Verified the installed checksum and both active displays. The new observer confirmed the linked session in the city, and the previous routine remained complete."
+  ],
+  "limits": [
+    "A new order after daily reset and automatic dismissal of a newly earned two-button event reward have not yet been observed on this version."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

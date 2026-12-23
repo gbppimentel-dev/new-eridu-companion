@@ -4,7 +4,7 @@ import android.graphics.Bitmap;import org.json.*;import java.nio.file.Files;impo
 final class GameContextReader implements Runnable {
  volatile JSONObject latest=new JSONObject();volatile String phase="unknown";
  String read(String n)throws Exception{return new String(Files.readAllBytes(new File(GameObserver.DIR,n).toPath()),"UTF-8");}
- public void run(){try{OcrEngine ocr=new OcrEngine();GameCapture capture=new GameCapture(1920,1080);GameCapture.Foreground foreground=new GameCapture.Foreground();ContextParser parser=new ContextParser(read("combat-catalog.json"));ContextParser.Identity identity=new ContextParser.Identity();long hiddenSince=0;int loginFrames=0;
+ public void run(){OcrEngine ocr=null;try{ocr=new OcrEngine();GameCapture capture=new GameCapture(1920,1080);GameCapture.Foreground foreground=new GameCapture.Foreground();ContextParser parser=new ContextParser(read("combat-catalog.json"));ContextParser.Identity identity=new ContextParser.Identity();long hiddenSince=0;int loginFrames=0;
   while(GameObserver.watching()){long start=System.currentTimeMillis();Bitmap full=null,small=null;try{
    if(!foreground.gameVisible()){if(hiddenSince==0)hiddenSince=start;if(start-hiddenSince>5000){identity.clear();latest=new JSONObject();}Thread.sleep(500);continue;}hiddenSince=0;
    full=capture.frame();String uid=ocr.uid(full);identity.update(uid);small=Bitmap.createScaledBitmap(full,960,540,true);full.recycle();full=null;
@@ -17,5 +17,6 @@ final class GameContextReader implements Runnable {
    if(foreground.gameVisible()&&GameObserver.watching())latest=out;
   }catch(Exception ignored){}finally{if(full!=null)full.recycle();if(small!=null)small.recycle();}
   long used=System.currentTimeMillis()-start;Thread.sleep(Math.max(200,1500-used));}
- }catch(Throwable e){try{latest=new JSONObject().put("ocr",false);}catch(Exception ignored){}}}
+ }catch(Throwable e){try{latest=new JSONObject().put("ocr",false);}catch(Exception ignored){}}
+ finally{if(ocr!=null)ocr.api.recycle();}}
 }

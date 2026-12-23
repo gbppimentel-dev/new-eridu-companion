@@ -1,0 +1,258 @@
+{
+  "version": "2.13.13",
+  "versionCode": 73,
+  "apkSha256": "70636aa421ec59fa3ce59f3413c45b3f70a1af19a63c71bd7cbd73c539ca8ee6",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 568,
+    "acceleration": 978,
+    "yellowPositioningAndTail": 338,
+    "defensiveLanes": 932,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 501,
+    "laneAndLength": 375,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 184,
+    "interiorRoutes": 40,
+    "gemTracking": 20,
+    "orbTracking": 945,
+    "finalScoreChecks": 62,
+    "flankChecksPassed": true,
+    "reserveChecks": 552,
+    "controllerHolds": 12,
+    "routeDensity": 736,
+    "reaction": 560,
+    "pursuitPrediction": 896
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "goal": {
+      "threshold": 30000000,
+      "required": 4,
+      "consecutiveSampleSize": 5
+    },
+    "offline": {
+      "yellow": {
+        "trainingGames": 30,
+        "trainingExamples": 1730,
+        "regularization": 7,
+        "validationGames": 8,
+        "validationExamples": 450,
+        "originalCorrect": 283,
+        "newCorrect": 302,
+        "highConfidence": {
+          "threshold": 0.72,
+          "correct": 146,
+          "observations": 171
+        },
+        "byDistance": [
+          {
+            "cells": "1–3",
+            "old": 42,
+            "new": 43,
+            "total": 76
+          },
+          {
+            "cells": "4–6",
+            "old": 120,
+            "new": 138,
+            "total": 212
+          },
+          {
+            "cells": "7+",
+            "old": 121,
+            "new": 121,
+            "total": 162
+          }
+        ]
+      },
+      "pursuit": {
+        "matchedChanges": 125,
+        "moreSpace": 122,
+        "lessSpace": 2,
+        "equalSpace": 1,
+        "horizon": 8
+      },
+      "earlyBend": {
+        "matchedChanges": 293,
+        "moreSpace": 272,
+        "lessSpace": 19,
+        "equalSpace": 2
+      },
+      "orbFlash": {
+        "ambiguousSquares": 46,
+        "recovered": 36,
+        "otherYellowReadingsPreserved": 3275
+      }
+    },
+    "notes": [
+      "Only consecutive games played from the installed High Score button count for the goal. Earlier controller trials used development versions.",
+      "Yellow prediction used visible, consecutive, single-cell advances. Splits keep entire games together. The close range gain is one correct turn in 76.",
+      "Escape replays keep opponents on their recorded routes after a hypothetical move. Extra reachable space does not establish survival or score. The final crossing code also requires at least ten visible segments.",
+      "Contacts are planner proposals. The game awards points for other enemies colliding as well. A score jump alone does not identify a kill."
+    ],
+    "diagnosticRounds": [
+      {
+        "variant": "Conditional yellow prediction and pair approach",
+        "games": [
+          {
+            "record": "62717-1",
+            "score": 1127600,
+            "elapsedMs": 144399,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 43,
+            "yellowCloseObservations": 13,
+            "contactPlans": 0
+          },
+          {
+            "record": "62717-2",
+            "score": 2084100,
+            "elapsedMs": 191302,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 97,
+            "yellowCloseObservations": 49,
+            "contactPlans": 0
+          },
+          {
+            "record": "62717-3",
+            "score": 4751500,
+            "elapsedMs": 138446,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 100,
+            "yellowCloseObservations": 54,
+            "contactPlans": 1
+          }
+        ]
+      },
+      {
+        "variant": "Preserve aligned approaches and trace fast rivals",
+        "games": [
+          {
+            "record": "65775-1",
+            "score": 408600,
+            "elapsedMs": 97585,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "65775-2",
+            "score": 610800,
+            "elapsedMs": 114494,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "65775-3",
+            "score": 1196800,
+            "elapsedMs": 146329,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 21,
+            "yellowCloseObservations": 7,
+            "contactPlans": 0
+          }
+        ]
+      },
+      {
+        "variant": "Early bend escape, verified pair sprint and bomb classification",
+        "games": [
+          {
+            "record": "3417-1",
+            "score": 1723900,
+            "elapsedMs": 141729,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 49,
+            "yellowCloseObservations": 32,
+            "contactPlans": 1
+          },
+          {
+            "record": "3417-2",
+            "score": 209300,
+            "elapsedMs": 91275,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "3417-3",
+            "score": 3339800,
+            "elapsedMs": 266039,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 133,
+            "yellowCloseObservations": 25,
+            "contactPlans": 1
+          }
+        ]
+      }
+    ],
+    "livePrediction": {
+      "games": 9,
+      "readableOneCellAdvances": 205,
+      "previousCorrect": 127,
+      "newCorrect": 140,
+      "highConfidence": {
+        "correct": 62,
+        "observations": 74
+      }
+    },
+    "thorResults": [
+      {
+        "round": 1,
+        "score": 596500,
+        "peakLength": 27
+      },
+      {
+        "round": 2,
+        "score": 64600,
+        "peakLength": 20
+      },
+      {
+        "round": 3,
+        "score": 4158200,
+        "peakLength": 46
+      },
+      {
+        "round": 4,
+        "score": 1379600,
+        "peakLength": 27
+      },
+      {
+        "round": 5,
+        "score": 1289100,
+        "peakLength": 30
+      }
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 5,
+      "previousBestInGame": 6763100,
+      "best": 4158200,
+      "median": 1289100,
+      "atLeast30M": 0,
+      "criterionMet": false
+    }
+  }
+}

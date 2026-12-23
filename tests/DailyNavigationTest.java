@@ -2,6 +2,47 @@ package dev.gbppimentel.zzz;
 public final class DailyNavigationTest {
  static int checks;static void check(boolean value){if(!value)throw new AssertionError("Daily navigation "+checks);checks++;}
  public static void main(String[]args){
+  int[] buttons=new int[480*270];
+  check(!DailyPolicy.eventConfirmFocused(buttons));
+  for(int y=176;y<188;y++)for(int x=0;x<50;x++)buttons[y*480+176+x]=0xffffee00;
+  check(!DailyPolicy.eventConfirmFocused(buttons));
+  for(int y=176;y<188;y++)for(int x=0;x<50;x++)buttons[y*480+252+x]=0xffbfca00;
+  check(!DailyPolicy.eventConfirmFocused(buttons));
+  for(int y=176;y<188;y++)for(int x=0;x<50;x++)buttons[y*480+176+x]=0xff131313;
+  check(DailyPolicy.eventConfirmFocused(buttons));
+  check(DailyPolicy.eventReceipt(true,true,"Go","Confirm","Select"));
+  check(!DailyPolicy.eventReceipt(true,false,"Go","Confirm","Select"));
+  check(!DailyPolicy.eventReceipt(false,true,"Go","Confirm","Select"));
+  check(!DailyPolicy.eventReceipt(true,true,"Confirm","Go","Select"));
+  check(!DailyPolicy.eventReceipt(true,true,"Go","Confirm Purchase","Select"));
+  check(!DailyPolicy.eventReceipt(true,true,"Go","Confirm",""));
+  check(!DailyPolicy.eventReceipt(true,true,"","Confirm","Select"));
+  check(DailyPolicy.confirmEvent(true,true,400,0));
+  check(!DailyPolicy.confirmEvent(false,true,400,0));
+  check(!DailyPolicy.confirmEvent(true,false,400,1));
+  check(!DailyPolicy.confirmEvent(true,true,8001,0));
+  check(!DailyPolicy.confirmEvent(true,true,400,2));
+  // The counter used to end exactly at the right edge of the fixed crop.
+  for(int start:new int[]{192,241,260,300})for(int digits=1;digits<=4;digits++){
+   int width=520,span=66+16*digits;
+   int[] band=new int[width*36];
+   for(int y=6;y<30;y++){
+    for(int x=start-48;x<start-24;x++)band[y*width+x]=0xffffffff;
+    for(int x=0;x<span;x++)if(x%16<14&&(x<span-66||x>=span-58))band[y*width+start+x]=0xfff0f0f0;
+    for(int x=start+span+28;x<start+span+55;x++)band[y*width+x]=0xffffffff;
+   }
+   band[start-17]=0xffffffff;
+   int[] crop=DailyPolicy.handbookCounter(band,width);
+   check(crop!=null&&crop[0]==start-12&&crop[1]==span+24);
+  }
+  check(DailyPolicy.handbookCounter(new int[520*36],520)==null);
+  check(DailyPolicy.handbookBattery("275/240","275 / 240")==275);
+  check(DailyPolicy.handbookBattery("0/240","")==0);
+  check(DailyPolicy.handbookBattery(""," 35 /240 ")==35);
+  check(DailyPolicy.handbookBattery("215/240","15/240")==-1);
+  check(DailyPolicy.handbookBattery("275/244","975/24")==-1);
+  check(DailyPolicy.handbookBattery("275/2409","78 275/240")==-1);
+  check(DailyPolicy.handbookBattery("275/240 55","/240")==-1);
   String[] primer={"Primer","| Errands","Training","Combat","| Tactics"},tactics={"b Primer.","| Errands","Training","Combat","Tactics |"};
   check(DailyPolicy.handbookHeader(0,primer));check(DailyPolicy.handbookHeader(4,tactics));check(DailyPolicy.handbookHeader(2,new String[]{"b Primer.","| Errands","* Training |","Combat","| Tactics"}));
   check(!DailyPolicy.handbookHeader(-1,primer));check(!DailyPolicy.handbookHeader(5,primer));check(!DailyPolicy.handbookHeader(4,null));check(!DailyPolicy.handbookHeader(4,new String[]{"Primer"}));check(!DailyPolicy.handbookHeader(4,new String[]{"Primer","Errands","","",""}));check(!DailyPolicy.handbookHeader(4,new String[]{"Tactics","Combat","Training","Errands","Primer"}));

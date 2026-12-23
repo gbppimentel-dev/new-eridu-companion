@@ -1,0 +1,34 @@
+{
+  "version": "2.10.4",
+  "versionCode": 46,
+  "apkSha256": "007f3c928fdad00bd1678b259e8f0d7946a17eed846cb47e3955b5aea05fb90f",
+  "status": "signed-local-installed",
+  "hostChecks": {
+    "native": 1250,
+    "ui": 123,
+    "syntheticLayouts": 43,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "agentPriorityMappings": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Compared the live game and tracked disc screenshots. Tested priority labels separately from extra rolls and white totals.",
+    "Checked the packaged renderer against saved export roll counts and reconstructed scanner values without connecting to a game account.",
+    "Verified that all six tracked and ranked rows fit the 538 by 468 viewport. Checked long set names, shared discs and switching agents.",
+    "Verified the package name, version code, signature and 734 packaged assets.",
+    "Updated Thor in place from v2.10.3. Android reported version code 46 and the same app data directory. The installed APK matched the signed build byte for byte."
+  ],
+  "limits": [
+    "The new UI has only been tested offline. The game reference covers one agent. Other priorities come from the bundled avatar catalog.",
+    "A stored scan cannot show changes made after scanning. Pieces with identical rolls remain indistinguishable."
+  ],
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "verifiedFromPackageManager": true,
+    "installedApkSha256Matches": true
+  },
+  "githubUpdated": false
+}

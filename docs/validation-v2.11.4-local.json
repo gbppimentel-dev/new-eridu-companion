@@ -1,0 +1,33 @@
+{
+  "version": "2.11.4",
+  "versionCode": 51,
+  "apkSha256": "94abbcd3bf2cb5ff7cf99a8a67bd4fa9e6dd63232c2dc0fe3f6eb4ca6fb3ae5f",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3011,
+    "ui": 141,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Replayed four captured combat frames. Lindverne matched twice on field and twice in reserve alongside Robin and Claret. The matcher kept the same identity thresholds.",
+    "All 195 standard portrait placements matched with and without the simulated account cache. For alternate portraits 33 of 33 matched on field and 30 of 33 in each reserve slot. The other samples returned no identity.",
+    "Checked the packaged cards at 538 by 468, including a transformation without a position change. Confirmed three distinct agents, correct portraits and one active label.",
+    "Verified the APK signature, 768 packaged assets, installed checksum, fresh observer and Connected status on display 4. ZZZ stayed in the same task on display 0.",
+    "On Thor, saw Lindverne in reserve with Claret on field, then Lindverne centered and tagged On Field with Claret and Robin in reserve. No gameplay inputs were sent."
+  ],
+  "limits": [
+    "The two Dracaene reserve examples were blank. One Severian costume also remained unidentified in the reserve replay. A live transformation between forms was not observed.",
+    "Reopening the companion during the update restarted its local encounter timer."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

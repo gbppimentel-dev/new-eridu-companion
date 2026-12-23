@@ -1,0 +1,203 @@
+{
+  "version": "2.13.10",
+  "versionCode": 70,
+  "apkSha256": "661e174bbdd9706dd39843fbc18a10cf9501d814d1e3b89d22334505c50feb92",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 568,
+    "acceleration": 802,
+    "yellowPositioningAndTail": 194,
+    "defensiveLanes": 932,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 501,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 184,
+    "interiorRoutes": 40,
+    "gemTracking": 20,
+    "orbTracking": 745,
+    "finalScoreChecks": 62,
+    "flankChecksPassed": true,
+    "reserveChecks": 160
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "goal": {
+      "threshold": 30000000,
+      "required": 4,
+      "consecutiveSampleSize": 5
+    },
+    "priorVersion": {
+      "version": "2.13.9",
+      "installedResult": 3031500,
+      "companionRead": 3031500
+    },
+    "diagnosticRounds": [
+      {
+        "variant": "2.13.9 reference",
+        "games": [
+          {
+            "record": "74177-1",
+            "score": 698300,
+            "elapsedMs": 115968,
+            "estimatedBeforeResults": 698300,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 1,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "74177-2",
+            "score": 4135800,
+            "elapsedMs": 182924,
+            "estimatedBeforeResults": 4135800,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 39,
+            "yellowCloseObservations": 27,
+            "contactPlans": 3
+          },
+          {
+            "record": "74177-3",
+            "score": 647500,
+            "elapsedMs": 128795,
+            "estimatedBeforeResults": 647500,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 29,
+            "yellowCloseObservations": 18,
+            "contactPlans": 2
+          }
+        ]
+      },
+      {
+        "variant": "Star timing, early exit and yellow flank",
+        "games": [
+          {
+            "record": "57429-1",
+            "score": 986200,
+            "elapsedMs": 143638,
+            "estimatedBeforeResults": 986200,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 114,
+            "yellowCloseObservations": 74,
+            "contactPlans": 0
+          },
+          {
+            "record": "57429-2",
+            "score": 2484400,
+            "elapsedMs": 232221,
+            "estimatedBeforeResults": 2484400,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 16,
+            "yellowCloseObservations": 7,
+            "contactPlans": 0
+          },
+          {
+            "record": "57429-3",
+            "score": 472100,
+            "elapsedMs": 115486,
+            "estimatedBeforeResults": 472100,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          }
+        ]
+      },
+      {
+        "variant": "Add paired approaches, exit counts and late sprints",
+        "games": [
+          {
+            "record": "95856-1",
+            "score": 466600,
+            "elapsedMs": 110439,
+            "estimatedBeforeResults": 466600,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "95856-2",
+            "score": 7500,
+            "elapsedMs": 23354,
+            "estimatedBeforeResults": 7500,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "95856-3",
+            "score": 4538500,
+            "elapsedMs": 177327,
+            "estimatedBeforeResults": 4535500,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 227,
+            "yellowCloseObservations": 86,
+            "contactPlans": 0
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "Controller input in Solo mode. Development runs are separate from installed runs. Elapsed time includes result detection. Observations of yellow can repeat in one encounter. A planned contact does not establish a kill.",
+      "The final build also checks for speed persisting after a long boost and adjusts escape selection for large coils. The motion check uses the observed northbound coordinates from 95856-2.",
+      "In 20 changed decisions with a reproduced original input and a 14-observation follow-up, the larger bend check increased reachable space in 19 and reduced it in one. Rival movements come from the original recording and could change in a live game."
+    ],
+    "thorResults": [
+      {
+        "round": 1,
+        "score": 15500,
+        "peakLength": 11
+      },
+      {
+        "round": 2,
+        "score": 255900,
+        "peakLength": 23
+      },
+      {
+        "round": 3,
+        "score": 334300,
+        "peakLength": 24
+      },
+      {
+        "round": 4,
+        "score": 388100,
+        "peakLength": 23
+      },
+      {
+        "round": 5,
+        "score": 201300,
+        "peakLength": 19
+      }
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 5,
+      "previousBestInGame": 6763100,
+      "best": 388100,
+      "median": 255900,
+      "atLeast30M": 0,
+      "criterionMet": false
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "version": "2.12.5",
+  "versionCode": 59,
+  "apkSha256": "30eb65c5ec8b6c15076342ef61d2469b4e2115081d8884319027da77a4d4ba88",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3183,
+    "ui": 160,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Thor reported version 2.12.5 (59). The installed APK matched the signed local build.",
+    "Opened YouTube twice through Second Screen. Android restored input focus to display 0 after approximately 4.5 seconds each time. ZZZ retained the same process and task, with YouTube visible on display 4.",
+    "Three spaced lower-screen taps kept YouTube focused. Android input returned to ZZZ approximately 4.8 seconds after the last tap.",
+    "A six-second held touch retained lower-screen focus throughout the hold. ZZZ regained focus approximately 4.7 seconds after release.",
+    "Reopening the companion ended the helper and resumed the HUD observer. The next YouTube handoff stopped the observer and started one new helper."
+  ],
+  "limits": [
+    "The interaction tests used a paused video. Sustained video playback during combat and low-memory behavior still require live use.",
+    "Keyboard deferral was tested locally. The keyboard and lower-screen focus lock were not exercised on the device."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

@@ -1,0 +1,32 @@
+{
+  "version": "2.12.0",
+  "versionCode": 54,
+  "apkSha256": "1677026e6b5ea0283d2dadfa9aced1088e408bf63ee91c6d47e38ebb643a4d0b",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3031,
+    "ui": 149,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "dailyLayouts": 17,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Confirmed the Eous layout with both live captures at two resolutions. Verified that ordinary combat did not activate the rest screen.",
+    "Replayed all 195 standard agent placements on the three compact rest slots with and without the account overlay. Both runs matched every identity.",
+    "Tested entry, a brief missing detection, a loading transition and return to battle. Checked that the previous target and active marker disappear and a new combat timer starts.",
+    "Verified the installed checksum and connection on display 4 while the original game task remained active on display 0. Eous, Eldreda, Robin, Claret, the rest timer, bounty progress and six daily cards were visible."
+  ],
+  "limits": [
+    "Only the captured three-agent rest HUD was verified live. The return to combat was simulated. No inputs were sent to the game."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

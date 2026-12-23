@@ -1,0 +1,33 @@
+{
+  "version": "2.12.1",
+  "versionCode": 55,
+  "apkSha256": "a49f57b20bd8f4b39d67e2db6835cf73ba0ecc3b9aee64505a6cdd0413988f1d",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3047,
+    "ui": 149,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Routine diagnostics showed one verified 80 Battery Charge reward followed by missing amounts and a timeout on the same receipt.",
+    "Replayed the frozen confirmation on Android. The previous reader missed the amount and the confirmation caption. The new reader returned 80 in both modes and correctly identified the label and Confirm on two distinct captures.",
+    "The same reader rejected an unrelated reward panel. Host checks covered invalid amounts, a backup item label, stale observations, incomplete evidence and retry limits.",
+    "Verified the installed checksum, version, observer and linked game session. The companion reopened on display 4 with ZZZ running on display 0.",
+    "Resumed the stopped full routine on the verified receipt. One controller confirmation returned to the city and opened the handbook without another coffee order.",
+    "The handbook credited Coffee. Daily Draw and Video Store finished and all four daily reward tiers were claimed. The subsequent Battery read failed before any farming spend. See v2.12.2."
+  ],
+  "limits": [
+    "Live recovery began at the earned receipt. A new coffee order from the start of a fresh day remains untested on this version."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

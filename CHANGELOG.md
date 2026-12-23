@@ -1,5 +1,225 @@
 # changelog
 
+## 2.13.20 · Quick Nav, Coffee Recovery and Farming
+
+- Search across Quick Nav columns when a tracked quest opens the map away from Failume Heights. Verify the border below the shortcut name so yellow artwork cannot select the coffee booth.
+- Prioritize the 80 Battery receipt while waiting for menus or dialogue. Confirm only a fresh matching receipt, then check the Coffee errand before continuing.
+- Read both lines of the active material preset and both reward columns. W-Engine EXP requires Energy Module and Power Supply.
+- Verify the Angels preset through pulsing controller highlights and check the deployment names and cost before starting a battle.
+- See the [preview notes](docs/releases/v2.13.20.md) for the Drive Disc optimizer, updated combat display, YouTube focus and Solo Snake Duel features added since v2.7.14.
+
+## 2.13.13 · Snake Duel Rival Prediction
+
+- Predict yellow’s next turn from its heading, the available lanes and our position. Recalculate the following turn for each possible move we make.
+- Prefer an open crossing when yellow and another rival approach. Accelerate only with a clear braking lane and space to turn after the crossing.
+- Compare escape routes against red and black snakes that can change course. Leave a broad bend earlier if a pink or purple snake can close it.
+- Keep tracking a moving bomb through a yellow flash when the whole square matches its expected position.
+
+## 2.13.12 · Snake Duel Corner Exits
+
+- Check for a turn back into a tight bend near the edge. Prefer a wider side lane when two clear steps and enough distance from approaching rivals are visible.
+- Keep immediate pickups, active stars, yellow pursuits and blind turns under their existing rules.
+- Recheck the tail after a large clash. Release the extra space only after five shorter readings and a clear view of the four additional tiles.
+
+## 2.13.11 · Snake Duel Turn Timing
+
+- Check where recent segments will still be when a route reaches a bend. Favor paths that leave room for a second turn.
+- Keep the requested button duration for High Score and update the status before taking the next screenshot. Skip redundant focus changes when starting a verified boost.
+
+## 2.13.10 · Snake Duel Movement And Survival
+
+- Check how many paths stay open through the next six moves. Steer out of a closing bend before a long tail blocks the way.
+- Keep two exits when drawing yellow toward another snake. Turn aside before the two opponents close the lane and avoid following a yellow turn into a corner.
+- Extend the star chase while the rainbow is visible. Allow time to clear opponents before it expires.
+- Use short boosts to stay ahead of fast pursuers in later waves. Check the speed again after releasing A to avoid overshooting a turn.
+
+## 2.13.9 · Snake Duel Pursuit And Final Score
+
+- Cross a red or black snake's lane earlier when its movement is confirmed, the wall is approaching and the turn leaves a clear route. Recheck the route on each frame.
+- Compare two readings of Your Result after High Score finishes. Keep the live estimate if either reading is unclear or the two scores disagree.
+
+## 2.13.8 · Snake Duel Interceptions And Survival
+
+- Check the straight lane for a yellow interception before ruling out a boost. Leave space for other snakes already closing in on yellow.
+- Track a moving bomb across flashes and bounces. Verify that its predicted location is safe before approaching.
+- Correct turns that land one lane early and recheck exits after the star hides the eyes. Watch for rivals that advance two cells between observations.
+- Avoid forcing pickups in crowded corners. Watch for a closing spiral earlier and leave room to clear a rival after cutting across its path.
+
+## 2.13.7 · Snake Duel Tracking And Escape Routes
+
+- Use short boosts on clear straights and check how much of the board stays reachable before committing to an outer lane.
+- Check the leading edge of nearby snakes and their next turn. Favor yellow interceptions where the opponent has fewer ways out.
+- Track blue and green star transitions, reject score popups and verify the rainbow trail before turning away from the wall.
+- Wait for consistent movement before switching out of speed mode. Resume looking for food when normal movement returns after a star.
+
+## 2.13.6 · Snake Duel Survival
+
+- Look for several escape routes before entering a corner. Check the winding trail, enemy crossings and the space needed to turn out after a boost.
+- Recheck the head position after contact. Look for the orange neck and a visible rainbow trail when a popup covers the eyes.
+- Aim for the moving diamond's future square. Avoid confusing a folded yellow rival with a star or beans.
+- Keep Item Collection separate from these High Score changes.
+
+## 2.13.5 · Snake Duel Escape Routes
+
+- Check the return path to open ground when other snakes approach the rim. Keep the wall interception available while pursuing yellow.
+- When a small yellow snake approaches in the next lane, favor lining up beside it while an exit remains clear. Drop that preference if the tip disappears or the exit closes.
+
+## 2.13.4 · Yellow Snake Turns
+
+- Watch the leading edge of a moving yellow snake for a change of direction. A partial sighting can cancel a risky approach. Only a confirmed head can authorize contact.
+- Turn inward earlier during a star. Hold a direction slightly longer when approaching the outer wall at normal speed with a clear view.
+
+## 2.13.3 · Yellow Snake Approaches
+
+- Account for the time it takes both snakes to reach the turn. Favor a lane where yellow has fewer ways to turn away. Drop an interception's bonus when the route changes.
+- Leave room for red or black snakes crossing yellow's path, including when the player is too short to fight. Distinguish a nearby bean from a bend in the yellow snake.
+- Plan a way out before eating at the edge. Check for closing rivals during score popups and avoid passages that end against a fresh section of the player's trail.
+- Use the visible rainbow trail to help steer through star effects. Item Collection is unchanged.
+
+## 2.13.2 · Snake Duel Interception
+
+- High Score moves toward open central lanes before the first yellow wave. It follows the visible head and looks for a safe approach from the opposite direction.
+- Use short A presses to get ahead on clear straights. A wall turn needs a five-tile lead and a visible barrier. The planner can also leave an open lane between an approaching red snake and yellow.
+- Check when the tail will move, account for growth and avoid tight turns near fading stars. Resume steering after changes in speed.
+- Keep Item Collection separate. High Score still plays a single round, and the game decides the final score.
+
+## 2.13.1 · Snake Duel Routes
+
+- Check which exits a faster rival can close before steering toward food. Keep alternative turns available during the 13-step search.
+- Track the yellow snake’s heading and speed. Compare visible lengths before attempting a head-on clash. Reassess after a turn or a lost sighting.
+- Follow a short, previously checked route while points obscure the eyes. Adjust turn timing after a green pickup.
+- See the current steering decision on Today. After two finished score rounds the High Score panel shows the median, low score and 30M count for up to ten recent rounds in this session. Scores are estimates. The 30M target remains experimental.
+
+## 2.13.0 · Solo Snake Duel
+
+- Start a short item session in Today → Snake Duel. Choose 1, 5 or 10 rounds from the solo results screen or a paused solo game.
+- Check completed rounds and estimated pickups in the activity strip. ZZZ tracks the actual Omnivorous achievement total.
+- Choose High Score for one full round. The planner looks ahead for food, diamonds, stars and bombs. It tracks approaching rivals and checks escape routes after growth. The strip shows elapsed time, estimated score and peak length.
+- Stop from the companion or hold L3 and R3 together for a second. Sessions end on a changed task or account. No screen captures are saved.
+
+## 2.12.5 · YouTube Focus
+
+- Interact with YouTube on the lower screen. The companion returns focus to the existing ZZZ task after four quiet seconds, including after later interactions.
+- Wait through a held touch, recent scrolling, keyboard use and pending input. Respect a lower-screen focus lock and end the session if the original task pair changes.
+- Run this check separately while HUD capture, OCR and automation are paused.
+
+## 2.12.4 · Second Screen and Memory
+
+- Open YouTube directly without loading the installed app gallery. Release app icons when the picker closes.
+- Keep ZZZ on its existing task. The observer can request focus once after confirming that both apps are visible, then stop capture and controller monitoring.
+- Reuse HUD pixel buffers, keep sampled motion history and release each capture on errors. Pause the hidden WebView and let Android reclaim its renderer.
+- Record bounded local memory readings and Android memory warnings for troubleshooting.
+
+## 2.12.3 · Post-Battle Rewards
+
+- Recognize the two-button event receipt after the last farming result. The controller can dismiss the reward when Confirm is highlighted and Go is inactive.
+- Require two consecutive readings and limit confirmation attempts. Keep waiting if focus is unclear.
+
+## 2.12.2 · Handbook Battery
+
+- Follow the Battery counter when adjacent balances shift its position. Read the whole amount, including balances above 240 after coffee.
+- Check the normal and high-contrast readings. Wait if the capacity is unreadable or the two valid amounts disagree.
+
+## 2.12.1 · Coffee Receipt
+
+- Read the 80 Battery Charge amount separately from its two-line label. Keep the checkmark and button edges out of the Confirm text.
+- Recheck the receipt before each controller input. If the popup closes during verification, check Coffee in the handbook without attempting another order.
+
+## 2.12.0 · Hollow Zero Rest Area
+
+- Switch Today to a dedicated Eous screen when Hollow Zero shows the Bangboo portrait and three compact squad panels.
+- Show confirmed agents in HUD order, a separate rest timer and synced Bounty Commission progress. Keep all six daily cards accessible.
+- Clear the previous target and on-field marker while resting. Start a fresh combat timer when battle resumes.
+
+## 2.11.6 · Matching Combat Portraits
+
+- Use the same slanted frame, dimensions and alignment for all three combat portraits. The center card keeps its yellow border and On Field tag when agents switch.
+- Keep the frames aligned when automation progress appears. Crop square portraits inside the shared frame.
+
+## 2.11.5 · Combat Card Framing
+
+- Call the base form Eldreda in combat even when account data labels her Sunbringer. Keep Lindverne and Dracaene on their corresponding cards.
+- Frame the original Lindverne and Dracaene portraits like the other slanted HUD strips. Center the picture and name when automation progress is visible.
+
+## 2.11.4 · Sunbringer Combat Portraits
+
+- Recognize Lindverne on field and in reserve. Display her name and portrait beside the other squad members.
+- Update the card when the HUD shows Eldreda, Lindverne or Dracaene. Keep one Sunbringer roster entry and the same encounter timer through a form change.
+
+## 2.11.3 · Angels Preset Selection
+
+- Read all six visible preset names and isolate Angels from the pencil and controller prompt. Move directly to the matching card.
+- Shorten directional taps, wait for a confirmed change in focus and move back if a repeated input passes the target. Stop if movement or the full 3/3 preset cannot be verified.
+- Read the short Sunna label on a highlighted card separately from the longer Nangong Yu label. Keep the squad and Battery checks before deployment.
+
+## 2.11.2 · Drive Disc Stage Verification
+
+- Follow the highlighted Handbook row across scrolls and recheck its exact name before opening Area Patrol.
+- Read the active heading and outlined disc card twice before moving on to the squad. Correct a mismatch one controller step at a time and stop if the stage cannot be confirmed.
+- Reject stale and partial picker matches. Keep newly scanned stages available before local artwork arrives.
+
+## 2.11.1 · Live Combat Portraits
+
+- Search for **Angels** first when farming needs to switch teams. Keep the existing order and verify all three deployed agents.
+- Expand bundled combat recognition from 36 to 65 agents. Recognize unowned trials, story guests and mixed teams independently of the farming and weekly presets.
+- Confirm each slot separately, remove stale On Field tags during swaps and retry narrow reserve portraits. Merge downloaded roster references without counting duplicate images.
+
+## 2.11.0 · Angels Of Delusion Farming
+
+- Use Sunna, Aria and Nangong Yu in every Battery farming mode. Select a saved preset if needed, check the actual agents and direction, and verify the deployment cost. Keep the weekly boss squad separate.
+- Add controller sequences for Ether Veil, Perfect Pitch and charged stun attacks. Show tap and hold feedback and the latest move on the progress display.
+- Require a verified combat HUD before a repeat. Bound the wait for incomplete portrait readings and keep the original input timestamp when checking for stale frames.
+- Add both disc covers for Attendant and Bodyguard and keep the resource warning clear of the Start button.
+
+## 2.10.4 · Drive Disc Stat Highlights
+
+- Highlight the selected agent's recommended stats in Tracked Build and Ranked Builds. Show each substat's upgrade count in orange and its total in white.
+- Use saved disc data so existing tracked builds work without rescanning. Give long owner names space beneath the set and main stat.
+
+## 2.10.3 · Disc Borrowing And Missing Builds
+
+- Explain borrowing in terms of who can lend discs. Highlight affected agents in results and conflicts in tracked builds.
+- Check all six slots together and show which set, owner, level or filter prevents a build. Offer a compatible adjustment without weakening protection.
+- Retry small empty Quick searches in Full. Report exact stat gaps when the solver can verify a maximum.
+- Restore tracked builds before saving account updates and retain reservations when optional history fills local storage.
+
+## 2.10.2 · Agent Profiles And Disc Protection
+
+- Show six slanted portraits per row on Thor. Use the same official profile icons in agent details, the optimizer and both pickers.
+- Add **Gear Protection** to Disc Filters. Keep **All Known** as the default, choose **Verified Builds** to build agents in priority order, or use **Team Only** for the previous opt-out behavior.
+- Reserve one copy per verified slot across rescans and stale wearer records. Reject old recommendations if their discs become reserved during a search.
+
+## 2.10.1 · Agent Portraits And Compiler Import
+
+- Show close-ups in slanted frames in Agents, Choose Agent and Teammates. Keep names, levels, Mindscapes, specialties, elements and ranks visible.
+- Fix the ZOD file read error on Thor. Compiler can now reopen the same read-only file throughout a confirmed import.
+
+## 2.10.0 · Team Builds And Gear Checks
+
+- Use compact portraits in Agents, Choose Agent and Teammates. Keep the large artwork on individual builds.
+- Track one local recommendation per agent. Verify all six slots against a fresh HoYoLAB response, show unmatched pieces and save verified builds in History.
+- Add Sync Gear for equipment changes made independently of the local optimizer. Resolve conflicting owners of identical scanned gear using the newest available agent details.
+- Open Compiler in a separate WebView with a dedicated ZOD file adapter. Offer only the saved disc list after confirmation, with no UID, cookies, credentials or automatic public profile lookup.
+
+## 2.9.1 · Suggested Optimizer Goals
+
+- Show three explained goals per agent. Keep existing choices and distinguish the current selection from the recommendation.
+- Group detailed options into Skill Hits, Stats and Formulas. Hide unsupported stats and defensive assists with no damage multiplier.
+- Use Title Case in the target picker. Give long labels room to wrap in skill, set and stat lists. Improve spacing for teammates, large scores and disc names.
+
+## 2.9.0 · On-Device Disc Optimizer
+
+- Search upgraded discs from the Agent Build page or Drive Discs. Choose a target and up to two teammates, with the current W-Engine fixed.
+- Rank up to five builds using the bundled MIT-licensed Zenless Optimizer calculator. Compare six slots and stat changes on the lower display.
+- Add Quick and Full searches, flexible and fixed set layouts, main stat choices, stat minimums and gear filters. Fixed layouts skip incompatible combinations before scoring.
+- Remember each agent's plan and the latest matching results on this device. Keep the optimizer independent of game inputs, ads and website sessions.
+
+## 2.8.0 · Drive Disc Scanner
+
+- Start a controller scan from Agents → Drive Discs. The scanner checks only upgraded gear, preserves identical copies and stays independent of farming.
+- Review validated discs, see unreadable card positions and stop on the lower screen or by holding both stick buttons.
+- Save a disc-only ZOOD file to Downloads for optional manual import. The companion never uploads the inventory.
+
 ## 2.7.14 — Second Screen App Switcher
 
 - Add a header shortcut and Companion Options entry for Second Screen: YouTube, Choose App and Leave Companion.

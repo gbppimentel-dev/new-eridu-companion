@@ -28,6 +28,11 @@ def main():
  run(bt/'d8','--lib',jar,'--min-api','30','--output',build/'dex',*list((build/'classes').rglob('*.class')),*([ROOT/'reference/ocr-classes.jar'] if not a.paired_home else []))
  if (base/'assets').exists():shutil.copytree(base/'assets',build/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('observer.jar'))
  if not a.paired_home:
+  # Keep the formula evaluator in its own worker. Only the local sandbox page
+  # loads this bundle, and only when the user requests the optimizer.
+  engine=build/'assets/optimizer-engine.js'
+  source=engine.read_text(encoding='utf-8')
+  engine.write_text('function eriduWorkerMain(){\n'+source+'\n}\n',encoding='utf-8')
   with zipfile.ZipFile(build/'assets/observer.jar','w') as z:z.write(build/'dex/classes.dex','classes.dex')
  run(bt/'aapt','package','-f','-M',base/'AndroidManifest.xml','-S',base/'res','-A',build/'assets','-I',jar,'-F',build/'unsigned.apk')
  with zipfile.ZipFile(build/'unsigned.apk','a') as z:z.write(build/'dex/classes.dex','classes.dex')

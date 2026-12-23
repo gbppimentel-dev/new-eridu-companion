@@ -1,0 +1,168 @@
+{
+  "version": "2.13.1",
+  "versionCode": 61,
+  "apkSha256": "2686dd25c8aa2aa7f136f793db8a5edf4ad3088deeaca1a27d950ca4f5c2c5f5",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "arcade": 16,
+    "scoreRoute": 377,
+    "escapeChecks": 7032,
+    "yellowInterceptChecks": 111,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "method": "Consecutive three-round groups in the on-device diagnostic controller. Each group used a different planner revision on live solo boards. The game did not replay identical boards. Raw scores are listed in play order, including early losses. The installed APK results are recorded separately.",
+  "groups": [
+    {
+      "label": "Initial active planner",
+      "scores": [
+        252000,
+        86800,
+        105500
+      ],
+      "durationMs": [
+        93913,
+        62910,
+        80854
+      ],
+      "low": 86800,
+      "median": 105500,
+      "reached3M": 0,
+      "reached30M": 0
+    },
+    {
+      "label": "First movement and escape changes",
+      "scores": [
+        44500,
+        283500,
+        822500
+      ],
+      "durationMs": [
+        60582,
+        96450,
+        147469
+      ],
+      "low": 44500,
+      "median": 283500,
+      "reached3M": 0,
+      "reached30M": 0
+    },
+    {
+      "label": "Reject glints and check likely movement after a gap",
+      "scores": [
+        26500,
+        173800,
+        272000
+      ],
+      "durationMs": [
+        60615,
+        89322,
+        111821
+      ],
+      "low": 26500,
+      "median": 173800,
+      "reached3M": 0,
+      "reached30M": 0
+    },
+    {
+      "label": "Compare arrival times at exits and calibrate yellow tracking",
+      "scores": [
+        98500,
+        187100,
+        310600
+      ],
+      "durationMs": [
+        76975,
+        81939,
+        99369
+      ],
+      "low": 98500,
+      "median": 187100,
+      "reached3M": 0,
+      "reached30M": 0
+    },
+    {
+      "label": "Corner risk, verified clashes and first speed timing",
+      "scores": [
+        241000,
+        332100,
+        1122000
+      ],
+      "durationMs": [
+        95964,
+        97381,
+        149121
+      ],
+      "low": 241000,
+      "median": 332100,
+      "reached3M": 0,
+      "reached30M": 0
+    }
+  ],
+  "changesSinceLastGroup": [
+    "Recognize pink and cyan star phases. Adjust the speed clock during star effects and check stalled wall turns.",
+    "Recheck upcoming hazards during score overlays. Increase food priority and avoid spending bombs on a viable yellow intercept."
+  ],
+  "limits": [
+    "The high score target remains experimental. No observed session reached 30 million.",
+    "A hidden speed transition can cause an early turn. Rivals can change course and effects can hide the head.",
+    "The live score is an estimate from the running digits. The ZZZ results screen is authoritative."
+  ],
+  "githubUpdated": false,
+  "installedTrial": {
+    "mode": "Today → Snake Duel → High Score, once per round, starting at solo results",
+    "scores": [
+      501500,
+      1108100,
+      303100
+    ],
+    "estimatedPeakLength": [
+      25,
+      30,
+      15
+    ],
+    "median": 501500,
+    "low": 303100,
+    "reached3M": 0,
+    "reached10M": 0,
+    "reached30M": 0,
+    "visibleScoreMatchesGameResults": [
+      true,
+      true,
+      true
+    ],
+    "verified": [
+      "Live steering intent, score, elapsed time, controller feedback, Stop button and all Today cards remained visible.",
+      "The second run tracked a cyan head during star power, then continued normal play.",
+      "After two results the median was 804,800. After three results the panel showed median 501,500, low 303,100 and 0/3 at 30M."
+    ]
+  },
+  "achievements": {
+    "verifiedCount": 26,
+    "total": 30,
+    "bestScoreAcrossAllTests": 5189900,
+    "highestLength": 98,
+    "itemCount": 144,
+    "remaining": [
+      "King Snake",
+      "World Devourer",
+      "Apex of Evolution",
+      "Omnivorous"
+    ]
+  }
+}

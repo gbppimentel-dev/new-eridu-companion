@@ -1,0 +1,81 @@
+{
+  "version": "2.13.9",
+  "versionCode": 69,
+  "apkSha256": "d41cc4b59f0403a872da7009c8ab51c3f2eb05e8139bf58a4ffafc0ec91fdde3",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 568,
+    "acceleration": 802,
+    "yellowPositioningAndTail": 161,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 475,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 184,
+    "interiorRoutes": 40,
+    "gemTracking": 20,
+    "orbTracking": 745,
+    "finalScoreChecks": 62
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": false,
+    "display": null
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [],
+    "sameBuildSummary": {
+      "consecutiveRounds": 0,
+      "previousBestInGame": 6763100,
+      "best": null,
+      "median": null,
+      "atLeast30M": 0
+    },
+    "offline": {
+      "archivedGames": 89,
+      "plausibleEarlyCrossings": 123,
+      "changedCrossings": 3,
+      "changedCrossingsWithFourClearRecordedTiles": 3,
+      "resultCalibrationScreens": 22,
+      "calibrationMatches": 22,
+      "nonResultScreens": 167,
+      "nonResultFalsePositives": 0,
+      "physicalEightDigitSample": false,
+      "experimentalYellowPrediction": {
+        "shipped": false,
+        "gamesWithComparableSteps": 29,
+        "comparableSteps": 1014,
+        "existingCorrect": 581,
+        "candidateCorrect": 648,
+        "withinThreeTiles": 278,
+        "existingCloseCorrect": 138,
+        "candidateCloseCorrect": 170,
+        "newInterceptionPreferences": 2,
+        "newPreferencesMatchingObservedTurn": 0,
+        "description": "One-step comparisons on reconstructed boards with a visible yellow moving one square between readings. The candidate was tuned on archived games. This cannot establish changes in final scores."
+      }
+    },
+    "observations": [
+      "The three changed turns passed the escape check. The four tiles after each turn were clear in the saved observations. A rival could react differently to the changed path in a live game.",
+      "The result reader checks the Your Result row twice. It recovered 35,500 from the second v2.13.8 game. Eight-digit results were tested on artificial stroke patterns only.",
+      "Installed over wireless ADB. No new game was started on this build. Repeatable 30 million scores remain unverified."
+    ]
+  }
+}

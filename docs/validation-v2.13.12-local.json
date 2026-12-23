@@ -1,0 +1,184 @@
+{
+  "version": "2.13.12",
+  "versionCode": 72,
+  "apkSha256": "638053d74a7177894e1d672d61d7a82ba96161723aa5631ebe84e8f44e5592ff",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 568,
+    "acceleration": 802,
+    "yellowPositioningAndTail": 194,
+    "defensiveLanes": 932,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 501,
+    "laneAndLength": 375,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 184,
+    "interiorRoutes": 40,
+    "gemTracking": 20,
+    "orbTracking": 745,
+    "finalScoreChecks": 62,
+    "flankChecksPassed": true,
+    "reserveChecks": 280,
+    "controllerHolds": 12,
+    "routeDensity": 736
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "goal": {
+      "threshold": 30000000,
+      "required": 4,
+      "consecutiveSampleSize": 5
+    },
+    "offline": {
+      "recordedDecisions": 36899,
+      "changedWhereBaselineMatched": 24,
+      "moreSpace": 21,
+      "sameSpace": 2,
+      "lessSpace": 1,
+      "immediatePickupsLost": 0,
+      "changedFirstSquareOccupiedByRivalOrSpikeOnNextRecordedFrame": 0,
+      "fullEightFutureObservations": {
+        "cases": 21,
+        "moreSpace": 18,
+        "sameSpace": 2,
+        "lessSpace": 1
+      },
+      "earlierRecordings": {
+        "games": 101,
+        "visibleSingleCellTurnRequestsInFinalSecond": 172,
+        "movedAsRequested": 170,
+        "runsWithPassableMoveOccupiedByRivalNextFrameInFinalSecond": 24
+      },
+      "yellowApproaches": {
+        "minElapsedMs": 115000,
+        "observedApproaches": 37,
+        "distinctGames": 18,
+        "oneOrTwoTilesWithVisibleFollowUp": 18,
+        "changedDirection": 18,
+        "sideExitsAvailable": {
+          "both": 29,
+          "one": 6,
+          "neither": 2
+        }
+      }
+    },
+    "notes": [
+      "The reach comparison looks up to eight observations ahead. Opponents stay on their recorded paths even after an alternate turn. These numbers measure room to move, not survival or score.",
+      "The first three diagnostic games used a separate strategy holding the first star for yellow. None reached the first wave. The installed logic keeps the prior star policy.",
+      "The last two diagnostics test the new corner rule. The installed version adds conservative length recovery after a severe clash. Only the installed sample counts toward the four-of-five goal.",
+      "The approach sample requires an aligned head, a visible, unprotected player and a first-step interception plan. The direction change count excludes obscured or missing yellow heads, including both sightings with no apparent side exit. It is not a kill-rate estimate."
+    ],
+    "diagnosticRounds": [
+      {
+        "variant": "Rejected delayed star trial",
+        "games": [
+          {
+            "record": "50674-1",
+            "score": 618100,
+            "elapsedMs": 118162,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "50674-2",
+            "score": 195000,
+            "elapsedMs": 91723,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          },
+          {
+            "record": "50674-3",
+            "score": 30600,
+            "elapsedMs": 77246,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 0,
+            "yellowCloseObservations": 0,
+            "contactPlans": 0
+          }
+        ]
+      },
+      {
+        "variant": "2.13.12 corner exits before length change",
+        "games": [
+          {
+            "record": "70839-1",
+            "score": 4121300,
+            "elapsedMs": 248757,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 46,
+            "yellowCloseObservations": 25,
+            "contactPlans": 0
+          },
+          {
+            "record": "70839-2",
+            "score": 1319800,
+            "elapsedMs": 185109,
+            "bothResultReadsAgree": true,
+            "yellowObservations": 150,
+            "yellowCloseObservations": 82,
+            "contactPlans": 1
+          }
+        ]
+      }
+    ],
+    "thorResults": [
+      {
+        "round": 1,
+        "score": 181600,
+        "peakLength": 17
+      },
+      {
+        "round": 2,
+        "score": 494500,
+        "peakLength": 27
+      },
+      {
+        "round": 3,
+        "score": 97600,
+        "peakLength": 18
+      },
+      {
+        "round": 4,
+        "score": 2433800,
+        "peakLength": 39
+      },
+      {
+        "round": 5,
+        "score": 2860300,
+        "peakLength": 42
+      }
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 5,
+      "previousBestInGame": 6763100,
+      "best": 2860300,
+      "median": 494500,
+      "atLeast30M": 0,
+      "criterionMet": false
+    }
+  }
+}

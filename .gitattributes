@@ -17,3 +17,4 @@
 
 # Preserve upstream font notices verbatim.
 assets/fonts/*-OFL.txt -whitespace
+assets/optimizer-engine.js linguist-generated=true

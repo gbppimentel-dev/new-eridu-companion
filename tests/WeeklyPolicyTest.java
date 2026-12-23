@@ -8,5 +8,24 @@ public final class WeeklyPolicyTest {
  for(String x:new String[]{"Battery Charge 60","Restore Battery Charge","Polychrome Refresh","Auto Combat","Use Ether Battery"})check(WeeklyPolicy.paid(x));check(!WeeklyPolicy.paid("Remaining rewards: 3/3 Next"));check(WeeklyPolicy.bossName("Dead End Butcher"));check(WeeklyPolicy.bossName("Twin Marionettes"));check(!WeeklyPolicy.bossName("<script>"));check(!WeeklyPolicy.bossName("A"));check(!WeeklyPolicy.bossName(null));check(WeeklyPolicy.freeSquad(3,1000,true,false,false));check(!WeeklyPolicy.freeSquad(3,20000,true,false,false));check(!WeeklyPolicy.freeSquad(3,-1,true,false,false));check(!WeeklyPolicy.freeSquad(0,1000,true,false,false));check(!WeeklyPolicy.freeSquad(3,1000,false,false,false));check(!WeeklyPolicy.freeSquad(3,1000,true,true,false));check(!WeeklyPolicy.freeSquad(3,1000,true,false,true));
  check(WeeklyPolicy.remainingDigits("3","3")==3);check(WeeklyPolicy.remainingDigits("0","3")==0);check(WeeklyPolicy.remainingDigits("37","3")==-1);check(WeeklyPolicy.remainingDigits("3","8")==-1);check(WeeklyPolicy.remainingDigits("","3")==-1);check(WeeklyPolicy.remainingDigits(null,"3")==-1);check(WeeklyPolicy.activeClaim(0xffffff00));check(WeeklyPolicy.activeClaim(0xff9ac800));check(!WeeklyPolicy.activeClaim(0xff666666));check(!WeeklyPolicy.activeClaim(0xffdddddd));check(!WeeklyPolicy.activeClaim(0xff3355ff));check(WeeklyPolicy.requiredSquad("Koleda","Rina","Claret"));check(!WeeklyPolicy.requiredSquad("Rina","Koleda","Claret"));check(!WeeklyPolicy.requiredSquad("Koleda","Rina","Ellen"));check(WeeklyPolicy.stagingMarker(960,0,true,false));check(WeeklyPolicy.stagingMarker(880,11,true,false));check(!WeeklyPolicy.stagingMarker(879,0,true,false));check(!WeeklyPolicy.stagingMarker(1041,0,true,false));check(!WeeklyPolicy.stagingMarker(960,12,true,false));check(!WeeklyPolicy.stagingMarker(960,0,false,false));check(!WeeklyPolicy.stagingMarker(960,0,true,true));
  check(WeeklyPolicy.clearedResult("Complete Notorious\n=","1/1","Complete"));check(WeeklyPolicy.clearedResult("Complete Notorious Hunt","1 / 1","Exit"));check(!WeeklyPolicy.clearedResult("Complete Notorious Hunt","0/1","Complete"));check(!WeeklyPolicy.clearedResult("Finish Combat Within 5m","1/1","Complete"));check(!WeeklyPolicy.clearedResult("Complete Notorious Hunt","1/1","Deploy"));check(!WeeklyPolicy.clearedResult("Complete Notorious Hunt","11/1","Exit"));int[] pixels=new int[480*270];check(!WeeklyPolicy.bossBar(pixels));for(int y=13;y<16;y++)for(int x=288;x<423;x++)pixels[y*480+x]=0xff00ff00;check(WeeklyPolicy.bossBar(pixels));java.util.Arrays.fill(pixels,0);check(WeeklyPolicy.focusedTile(pixels)==-1);for(int i=0;i<9;i++){java.util.Arrays.fill(pixels,0);int l=new int[]{120,436,750}[i%3]/4,t=new int[]{240,470,700}[i/3]/4,r=l+78,b=t+57;for(int x=l;x<r;x++){pixels[t*480+x]=0xff9ac800;pixels[(b-1)*480+x]=0xff9ac800;}for(int y=t;y<b;y++){pixels[y*480+l]=0xff9ac800;pixels[y*480+r-1]=0xff9ac800;}check(WeeklyPolicy.focusedTile(pixels)==i);}check(WeeklyPolicy.focusedTile(null)==-1);for(int j=0;j<pixels.length;j++)if(pixels[j]!=0)pixels[j]=0xffd5c900;check(WeeklyPolicy.focusedTile(pixels)==8);
- System.out.println(checks+" weekly reset and free quota checks passed");}
+ String[] forward={"Sunna","Aria","Nangong Yu"};
+ for(int i=0;i<3;i++){
+  String first=forward[i],next=forward[(i+1)%3],previous=forward[(i+2)%3];
+  check(WeeklyPolicy.farmOrder(first,next,previous)==1);
+  check(WeeklyPolicy.farmOrder(first,previous,next)==-1);
+  check(!WeeklyPolicy.requiredSquad(first,next,previous));
+  check(WeeklyPolicy.farmOrder(first,next,next)==0);
+  check(WeeklyPolicy.farmOrder(first,first,previous)==0);
+  check(WeeklyPolicy.farmOrder(first,next,"Claret")==0);
+  check(WeeklyPolicy.farmOrder(null,next,previous)==0);
+ }
+ check(WeeklyPolicy.farmOrder("Koleda","Rina","Claret")==0);
+ check(WeeklyPolicy.farmOrder(" SUNNA ","Aria","NANGONGYU")==1);
+ check(WeeklyPolicy.farmOrder("Nangong  Yu","aria","sunna")==-1);
+ check(WeeklyPolicy.farmOrder("Sunna","Aria","Nangong")==0);
+ check(WeeklyPolicy.farmOrder("Sunna","Shining Aria","Nangong Yu")==0);
+ check(WeeklyPolicy.farmOrder("Sunna","Aria","Angels Team")==0);
+ for(String exact:new String[]{"Angels","angels"," ANGELS "})check(WeeklyPolicy.angelsTitle(exact));
+ for(String other:new String[]{"Angels Team","Angels 2","Angels 5","AOD","TSUNDERE TEAM","",null})check(!WeeklyPolicy.angelsTitle(other));
+ System.out.println(checks+" squad, weekly reset and free quota checks passed");}
 }

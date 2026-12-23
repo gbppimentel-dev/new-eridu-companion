@@ -1,0 +1,91 @@
+{
+  "version": "2.13.8",
+  "versionCode": 68,
+  "apkSha256": "d149f7d5b111802844a84a9c5abbbda5d62f5d6039d9c5fce08c5aa1fb41944f",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 360,
+    "acceleration": 802,
+    "yellowPositioningAndTail": 161,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 475,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 184,
+    "interiorRoutes": 40,
+    "gemTracking": 20,
+    "orbTracking": 745
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [
+      {
+        "gameScore": 2016000,
+        "estimatedPeakLength": 35,
+        "companionScore": 2016000
+      },
+      {
+        "gameScore": 35500,
+        "estimatedPeakLength": 16,
+        "companionScore": 33500
+      }
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 2,
+      "previousBestInGame": 6763100,
+      "best": 2016000,
+      "median": 1025750,
+      "lowest": 35500,
+      "atLeast3M": 0,
+      "atLeast30M": 0
+    },
+    "observations": [
+      "The session panel included 428,100 from the previous build. Only games started from the installed v2.13.8 High Score panel are included in the consecutive sample.",
+      "The tuning scores span two revisions. The final installed build also corrects an early turn across a cell boundary and a partially visible rival tip spanning two new squares.",
+      "On the captured star sequence, the planner now turns Down on the second confirmed frame. Negative checks reject stale or unconfirmed scans.",
+      "Among 2,268 comparable pairs of saved bomb readings 0.8 to 2.25 seconds apart, forecast area overlap averaged 86.5% against 26.5% with a fixed position. This measures tracking only.",
+      "The first installed round reached 2,016,000. In the second, the companion estimated 33,500 and ZZZ reported 35,500. All comparisons use the game result.",
+      "The device was unplugged at 9%. Live testing paused after the second installed game. No trial met the 30 million target."
+    ],
+    "diagnosticTrials": {
+      "rounds": 7,
+      "best": 2293300,
+      "median": 567000,
+      "totalTime": 809,
+      "yellowWave": 2,
+      "near": 2,
+      "target": 0,
+      "description": "Separate controller-only tuning games with different revisions. Wave counts require two visible yellow readings.",
+      "scores": [
+        2211000,
+        687500,
+        567000,
+        116500,
+        1000,
+        101500,
+        2293300
+      ]
+    }
+  }
+}

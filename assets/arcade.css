@@ -1,0 +1,68 @@
+.arcade-icon{width:16px;height:16px;flex:none;color:var(--acid)}
+.daily-title>div:first-child{min-width:0}
+.daily-title .eyebrow{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.daily-title h2{font-size:clamp(16px,4vw,24px);white-space:nowrap}
+.daily-title:has(+.eridu-encounter) h2{font-size:clamp(16px,3.5vw,24px)}
+.daily-title-actions{flex:none}
+
+dialog.daily-dialog:has(.arcade-plan){height:fit-content;max-width:416px}
+.daily-dialog #modal-body:has(.arcade-plan){height:auto;padding:12px 14px}
+.arcade-plan{display:grid;gap:10px;margin:0}
+.arcade-mode{display:grid;grid-template-columns:1fr 1fr;gap:3px;border:2px solid #101010;background:#181818;border-radius:20px;padding:2px}
+.arcade-mode button{
+ display:flex;align-items:center;justify-content:center;gap:6px;height:29px;min-height:29px;padding:0 5px;
+ font:11px ZZZ;color:#c4c4c4;box-shadow:none;border:0;background:none;border-radius:16px;
+}
+.arcade-mode [aria-pressed=true]{background:var(--acid);color:#111}
+.arcade-goal{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;
+ overflow:hidden;border:2px solid #101010;border-radius:10px;padding:12px 15px;min-height:86px;
+ background:linear-gradient(105deg,#142a2b 30%,#0a4749 85%);
+ box-shadow:inset 0 1px 0 #fff2,0 1px 0 #fff2;
+}
+.arcade-goal:before{
+ content:"";position:absolute;inset:0;z-index:-1;opacity:.32;
+ background:linear-gradient(#84fffe77 1px,transparent 1px) 0 0/14px 14px,
+            linear-gradient(90deg,#84fffe77 1px,transparent 1px) 0 0/14px 14px;
+ mask-image:linear-gradient(90deg,transparent,#000);
+}
+.arcade-goal .arcade-icon{width:68px;height:68px;transform:rotate(-10deg);filter:drop-shadow(3px 3px #071a1b)}
+.arcade-goal small{color:#7de7e2;font:12px ZZZ}
+.arcade-goal h3{color:white;font:22px/1.15 ZZZ;margin:2px 0 0;text-shadow:1px 2px #0017}
+.arcade-score .arcade-goal{background:linear-gradient(110deg,#372211 30%,#794315)}
+.arcade-score .arcade-goal small{color:#ffc86f}
+.arcade-score .arcade-goal .arcade-icon{color:#ffcb46;filter:drop-shadow(3px 3px #301507)}
+.arcade-last{display:block;margin-top:5px;font:10px system-ui;color:#c4d4d3;font-variant-numeric:tabular-nums}
+.arcade-plan p{display:flex;align-items:center;gap:7px;font:11px/1.35 system-ui;color:#e0e0e0;margin:0}
+.arcade-plan p .daily-icon{width:19px;height:19px;color:var(--acid)}
+.arcade-strategy{display:grid;align-content:center;gap:4px;border:1px solid #ffffff1c;background:#1b1b1b;border-radius:9px;padding:8px 12px;min-height:52px}
+.arcade-strategy strong{font:11px ZZZ}
+.arcade-strategy p{font-size:10px;color:#bfbfbf}
+.arcade-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.arcade-choices button{display:grid;align-content:center;gap:4px;min-height:52px;padding:5px;border-radius:10px;font:12px ZZZ}
+.arcade-choices small{font:10px system-ui;color:#bcbcbc}
+.arcade-choices [aria-pressed=true]{background:#353c1d;color:var(--acid);box-shadow:inset 0 0 0 1.5px var(--acid)}
+.arcade-choices [aria-pressed=true] small{color:#e4eec5}
+.arcade-plan .arcade-note,.arcade-plan .daily-plan-footer>span{color:#bababa;font:10px/1.3 system-ui}
+.daily-dialog .arcade-plan .daily-plan-footer{padding-top:10px}
+.daily-dialog .arcade-plan .daily-plan-footer button{min-height:33px;padding:6px 14px;font-size:11px}
+
+.arcade-progress .daily-live-head{padding-right:85px}
+.arcade-progress .arcade-icon{width:21px;height:21px}
+#daily-active .arcade-progress+.daily-action{
+ position:absolute;top:5px;right:8px;height:28px;min-height:28px;min-width:72px;
+ border:2px solid #a36a69;color:#ffb5b0;font:11px system-ui;
+}
+@media(max-width:528px){
+ .daily-title-actions .daily-action{gap:4px;min-width:0;padding:4px 6px}
+ .daily-title-actions .daily-icon{display:none}
+ .daily-title h2{font-size:17px}
+}
+@media(max-width:438px){
+ .daily-title .arcade-launch span{position:absolute;clip-path:inset(100%)}
+ .arcade-goal .arcade-icon{width:44px;height:44px}
+ .arcade-goal h3{font-size:18px}
+ .arcade-last{font-size:9px}
+ .arcade-plan{gap:8px}
+ .arcade-plan .daily-plan-footer>span{font-size:9px}
+}

@@ -1,0 +1,208 @@
+{
+  "version": "2.13.5",
+  "versionCode": 65,
+  "apkSha256": "8f3930207f6e35f4119c9e928b0c1d1c2a3eb7bf5b1d0a25f3b394925b4d02c8",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 160,
+    "acceleration": 656,
+    "yellowPositioningAndTail": 140,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7089,
+    "yellowInterceptChecks": 360,
+    "forcedLanes": 50,
+    "scoreRoute": 402,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 176,
+    "interiorRoutes": 40
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [
+      {
+        "gameScore": 470300,
+        "companionScore": 470300,
+        "estimatedPeakLength": 29
+      },
+      {
+        "gameScore": 55600,
+        "companionScore": 55600,
+        "estimatedPeakLength": 18
+      },
+      {
+        "gameScore": 6763100,
+        "companionScore": 6763100,
+        "estimatedPeakLength": 54
+      },
+      {
+        "gameScore": 3973300,
+        "companionScore": 3973300,
+        "estimatedPeakLength": 29
+      },
+      {
+        "gameScore": 3431100,
+        "companionScore": 3431100,
+        "estimatedPeakLength": 27
+      }
+    ],
+    "preInstallDeviceExperiments": {
+      "rounds": 40,
+      "best": 5108000,
+      "median": 391400,
+      "totalTime": 4889,
+      "yellowWave": 15,
+      "near": 15,
+      "target": 0,
+      "unit": "seconds including result transitions",
+      "note": "40 completed on-device diagnostic games across experimental builds, separate from installed-app runs. Batch 17 stopped on loss of focus. Its 112,800 result is excluded. Yellow sightings require at least two visible readings after 114 s. Near means five tiles or closer. Visibility does not prove a hit.",
+      "completedDiagnosticScores": [
+        [
+          371000,
+          825000
+        ],
+        [
+          528900,
+          87100
+        ],
+        [
+          1494300,
+          52100,
+          1621400
+        ],
+        [
+          330300,
+          609500
+        ],
+        [
+          345500,
+          3114700
+        ],
+        [
+          204500,
+          840000
+        ],
+        [
+          750500,
+          5108000
+        ],
+        [
+          67800,
+          256100
+        ],
+        [
+          428000,
+          202600
+        ],
+        [
+          1382600,
+          285600
+        ],
+        [
+          3406100,
+          229600
+        ],
+        [
+          355900,
+          33100
+        ],
+        [
+          2724900,
+          608300
+        ],
+        [
+          384800,
+          466600
+        ],
+        [
+          264100,
+          79000
+        ],
+        [
+          377700,
+          1073500
+        ],
+        [
+          33100,
+          164000
+        ],
+        [
+          2464800,
+          398000
+        ],
+        [
+          750000,
+          19600,
+          4498000
+        ]
+      ]
+    },
+    "consistent30MVerified": false,
+    "criterion": "At least four 30M scores in five consecutive games using one version.",
+    "limitations": [
+      "Small samples and a changing board prevent attributing score differences to one change.",
+      "Survival through late waves and repeated high-value yellow collisions remain unverified. A planned intercept cannot be counted as a confirmed clash."
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 5,
+      "previousBestInGame": 5189900,
+      "best": 6763100,
+      "median": 3431100,
+      "lowest": 55600,
+      "atLeast3M": 3,
+      "atLeast30M": 0,
+      "notes": "All five consecutive games on the installed version, in order. The app's session summary also displayed the previous build's last result of 38,000. The version-specific median here excludes that result."
+    },
+    "observations": [
+      "In game three the companion displayed Moving Ahead Of Yellow while the game showed yellow beside the player. A later reading showed more than 4.3 million points. In game four the companion displayed Closing The Yellow Lane.",
+      "The diagnostic round that reached 4,498,000 showed a two-cell yellow snake beside the player. The score rose by about 2.8 million as visible player length fell from 24 to 22. The requested exit was different from the direction later observed, so this was not recorded as an intentional clash."
+    ],
+    "sessionValidation": {
+      "completedDiagnosticGames": 40,
+      "installedGamesByVersion": {
+        "2.13.2": [
+          1248000,
+          530000
+        ],
+        "2.13.3": [
+          439000,
+          2130600
+        ],
+        "2.13.4": [
+          466800,
+          38000
+        ],
+        "2.13.5": [
+          470300,
+          55600,
+          6763100,
+          3973300,
+          3431100
+        ]
+      },
+      "completedGames": 51,
+      "atLeast30M": 0,
+      "interruptedAndExcluded": 1,
+      "temporaryPilotRemoved": true,
+      "gameFocusedAtEnd": true
+    }
+  }
+}

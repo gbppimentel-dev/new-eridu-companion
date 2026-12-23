@@ -4,6 +4,12 @@
 
 Java hosts a local WebView. `app.js`, `game-ui.js` and `terminal.js` normalize source fields, gate live-session presentation, and render the compact ZZZ interface. Game fonts, transparent cutouts and original HUD portraits provide visual identity. Controller observation is passive.
 
+## drive discs
+
+`DiscLink` connects the archive to a separate, explicitly started controller routine. `DiscAutomation` follows the Storage grid. `DiscReader` checks the visible card against the detail panel before `DiscFormat` validates stat rolls. `DiscInventory` saves account-specific snapshots. An optional Downloads export contains disc data only.
+
+`optimizer-gear.js` converts saved inventory and agent details to solver keys. `optimizer.js` controls the plan, prefilters candidates and keeps results scoped to the current gear and plan. A private message channel connects it to a bundled subframe. Only that subframe permits the dynamic evaluation needed by the formula engine. It runs a dedicated local worker with network connections disabled. Closing the panel releases the frame and worker. See the [calculation model](../tools/optimizer/README.md).
+
 ## account data
 
 `Api` requests available official HoYoLAB records and Enka showcase data. `SyncPolicy` applies intervals and failure backoff. `AuthRecovery` separates scoped badge expiry from core authentication. Official login pages have no native JavaScript bridge. Validated account cookies are stored through AndroidKeyStore-backed encryption in `Vault`; stale requests cannot replace a newer login.

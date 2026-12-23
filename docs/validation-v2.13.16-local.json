@@ -1,0 +1,23 @@
+{
+  "version": "2.13.16",
+  "versionCode": 76,
+  "apkSha256": "d4c1489a8406ba2ba6b245e51d6727205b5c27b7b41ef16ce30005bcc00ce3f9",
+  "status": "superseded-locally",
+  "scope": "Quick Nav entry, receipt startup and material names",
+  "checks": {
+    "nativeSuitePassed": true,
+    "coffeeGuards": 128,
+    "handbookAndReceipt": 109,
+    "ui": 183,
+    "installedChecksumMatches": true,
+    "arcadeClassesEquivalentTo21313": 31,
+    "arcadeMethodsEquivalentTo21313": 329
+  },
+  "device": [
+    "A focused W-Engine Specialization preset was selected correctly on Thor. The dedicated squad preview opened and closed successfully. The routine then rejected a matching preview before spending any Battery.",
+    "Replaying the frame on Thor established that Power Supply was in the second column and the single-line left item read was empty. The two dedicated name regions correctly returned both wrapped names."
+  ],
+  "limits": [
+    "The pinned-quest route was covered by host tests. The already-awarded coffee was not ordered a second time."
+  ]
+}

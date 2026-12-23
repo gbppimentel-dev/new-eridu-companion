@@ -9,6 +9,7 @@ final class ControllerSetup {
    while(System.currentTimeMillis()<until){
     DailyScreen f=a.screen(false);ControllerSetupPolicy.Action action=f.setup==null?ControllerSetupPolicy.Action.WAIT:f.setup.action;
     // Preserve the existing pending-receipt recovery and unknown-screen gate.
+    if(inputs==0&&a.action.equals("start")&&f.coffeeRewardReceipt)return;
     if(action==ControllerSetupPolicy.Action.WAIT&&inputs==0&&(f.storeOpeningConfirm||f.coffeeRewardReceipt||f.journal()||f.weekly!=null&&f.weekly.huntSetup))return;
     if(action==previous)stable++;else{previous=action;stable=1;}
     if(stable<2||action==ControllerSetupPolicy.Action.WAIT){Thread.sleep(350);continue;}

@@ -1,0 +1,36 @@
+{
+  "version": "2.13.0",
+  "versionCode": 60,
+  "apkSha256": "4d8c7766bc4050895e794b889a873c853b2a57e3ebc418a7084b2e01b3f92c38",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "arcade": 16,
+    "scoreRoute": 363,
+    "ui": 180,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Thor reported version 2.13.0 (60). The installed APK matched the signed local APK.",
+    "A solo session resumed from the paused board, reached an early pickup and finished on results. The item panel showed 1/1 rounds and an estimated one item.",
+    "A five-round test from results progressed into the second round before Stop. A separate Stop test displayed Stopped By You.",
+    "Started High Score on the lower display. The live display matched the visible game score at 1,000, 12,500 and 190,000 points.",
+    "The compact progress strip, Stop and all Today cards fit on the lower screen.",
+    "A second five-round item test finished all five rounds and showed an estimated five pickups. The full High Score round ended at 190,000, matching ZZZ."
+  ],
+  "limits": [
+    "Only solo mode with the standard Thor controller, ZZZ on display 0 and the companion on display 4 was tested. A full 10-round session is still unverified.",
+    "Pickups are inferred from movement. The official achievement count remains in ZZZ.",
+    "High Score is experimental. Continuous boost was a separate controller test outside the APK."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

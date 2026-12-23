@@ -1,0 +1,74 @@
+{
+  "version": "2.13.3",
+  "versionCode": 63,
+  "apkSha256": "b7b38ec5250b683f8f039315d2510d9f46a4389f7d5cdbfeb72b3404a2c83d75",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 160,
+    "acceleration": 656,
+    "yellowPositioningAndTail": 116,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7089,
+    "yellowInterceptChecks": 184,
+    "forcedLanes": 50,
+    "scoreRoute": 402,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 148
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [
+      {
+        "gameScore": 439000,
+        "companionScore": 439000,
+        "estimatedPeakLength": 19
+      },
+      {
+        "gameScore": 2130600,
+        "companionScore": 2130600,
+        "estimatedPeakLength": 37
+      }
+    ],
+    "preInstallDeviceExperiments": {
+      "rounds": 10,
+      "best": 2724900,
+      "median": 381250,
+      "totalTime": 1127,
+      "yellowWave": 4,
+      "near": 4,
+      "target": 0,
+      "note": "Ten completed experimental rounds after 2.13.2, across five strategy revisions. Times include result transitions. One additional trial lost focus before the game ended. Its 112,800 result is excluded."
+    },
+    "consistent30MVerified": false,
+    "criterion": "At least four 30M scores in five consecutive games using one version.",
+    "limitations": [
+      "Fast turns near a rival and covered pickups can still end a round.",
+      "A stalled or missed yellow collision cannot be inferred from the planned route alone."
+    ],
+    "straightLineReplay": {
+      "segments": 714,
+      "meanAbsoluteErrorTilesPrior": 2.399,
+      "meanAbsoluteErrorTilesBaselineSpeed": 0.41,
+      "note": "Overlapping straight stretches from 13 recorded rounds with visible yellow. The comparison uses the initial 6.37 tiles per second. Actual play updates speed on the device. Direction changes and hits are not measured by this check."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "version": "2.12.4",
+  "versionCode": 58,
+  "apkSha256": "dfdb9a2281c05bc5488d6b166212f2e310955cad9f130043dc116f815320a287",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3123,
+    "ui": 159,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Verified all 769 packaged assets and signing continuity. The APK checksum on Thor matched the local signed build.",
+    "The first test exposed that setting the focused task could leave Android input on display 4. The final build selects the existing visible game task after checking both displays.",
+    "Performed two handoffs on the final build, including a warm return to the companion. YouTube stayed visible on display 4. ZZZ kept its existing process, task and activity on display 0. Neither switch sent ZZZ a new launcher intent.",
+    "Android reported input focus on display 0 after both switches. ZZZ regained top-resumed status in approximately 0.42 and 0.41 seconds.",
+    "Verified the capture helper exited while YouTube was visible, resumed after reopening the companion, and exited on the next handoff. Private readings continued during the handoff and recorded a trim callback.",
+    "No additional ZZZ exit was recorded during the checks."
+  ],
+  "limits": [
+    "Checked handoff and Android focus, without sending play controls to YouTube or game controls to ZZZ. Sustained simultaneous video playback and combat were not tested.",
+    "Android can still suspend or reclaim a cached process. Diagnostics can end before a low-memory exit and cannot identify allocation ownership from aggregate memory alone."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

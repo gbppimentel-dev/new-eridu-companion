@@ -1,0 +1,31 @@
+{
+  "version": "2.11.0",
+  "versionCode": 47,
+  "apkSha256": "e036cd46fb5f7d4130872dd811f88e38733f7e1b71afaad107845f42d80387c9",
+  "status": "signed-local",
+  "hostChecks": {
+    "native": 2553,
+    "ui": 128,
+    "syntheticLayouts": 65,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Tested both directions and all three starting agents, HUD portrait routing, EX and Ultimate follow-ups, chain choices, partial teams, missed swaps, stale evidence and recovery.",
+    "Exercised the preset selector offline against seven simulated menu paths, including wrong preset labels, non-default squads and weekly boss selection.",
+    "Reviewed 14 daily, 8 weekly and 43 disc and optimizer layouts. Verified the new cover pair and the farming warning above the footer.",
+    "Verified the signed package, version and 736 bundled assets."
+  ],
+  "limits": [
+    "No live deployment, battle or Battery spending. Controller hold timing, OCR of the preset labels and live portrait recognition still need verification on Thor.",
+    "The rotation estimates opportunities for charged attacks. It does not count Fandom Power or Downbeats.",
+    "Stage artwork is separate from optimizer support. Monument of the Star and Bloodwing Nocturne have no formulas in the bundled optimizer."
+  ],
+  "installation": {
+    "installed": false,
+    "verifiedFromPackageManager": false
+  },
+  "githubUpdated": false
+}

@@ -1,0 +1,67 @@
+{
+  "version": "2.13.2",
+  "versionCode": 62,
+  "apkSha256": "e76cf116fbe38ffed73a81e71f29935b9542d124598e0173e80ff63acbeb5fb1",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 160,
+    "acceleration": 656,
+    "yellowPositioningAndTail": 102,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7079,
+    "yellowInterceptChecks": 164,
+    "forcedLanes": 50,
+    "scoreRoute": 381,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [
+      {
+        "gameScore": 1248000,
+        "companionScore": 1248000,
+        "estimatedPeakLength": 13
+      },
+      {
+        "gameScore": 530000,
+        "companionScore": 530000,
+        "estimatedPeakLength": 33
+      }
+    ],
+    "preInstallDeviceExperiments": {
+      "rounds": 23,
+      "best": 5108000,
+      "median": 428000,
+      "totalTime": 2929,
+      "yellowWave": 9,
+      "near": 9,
+      "target": 0,
+      "note": "Across multiple planner revisions. Time in seconds includes result transitions. A nearby sighting or a planned turn does not establish a successful duel."
+    },
+    "consistent30MVerified": false,
+    "criterion": "At least four 30M scores in five consecutive games using one version.",
+    "limitations": [
+      "Fast turns near a rival and covered pickups can still end a round.",
+      "A stalled or missed yellow collision cannot be inferred from the planned route alone."
+    ]
+  }
+}

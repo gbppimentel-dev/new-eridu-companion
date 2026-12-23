@@ -15,14 +15,16 @@ final class SecondScreenApps {
   }
   Collator collator=Collator.getInstance();apps.sort((a,b)->collator.compare(a.optString("name"),b.optString("name")));JSONArray out=new JSONArray();for(JSONObject a:apps)out.put(a);return out;
  }
- static void launch(Activity c,String pkg)throws Exception{
-  if(!allowed(c,pkg))throw new ActivityNotFoundException();Intent intent=c.getPackageManager().getLaunchIntentForPackage(pkg);int display=c.getDisplay()==null?4:c.getDisplay().getDisplayId();
+ static int launch(Activity c,String pkg)throws Exception{
+  if(!allowed(c,pkg)||c.getDisplay()==null)throw new ActivityNotFoundException();
+  int display=c.getDisplay().getDisplayId();
+  Intent intent=c.getPackageManager().getLaunchIntentForPackage(pkg);
+  if(!SecondScreenPolicy.safeTarget(display,pkg,intent==null||intent.getComponent()==null?null:intent.getComponent().getPackageName()))throw new ActivityNotFoundException();
   if(!((ActivityManager)c.getSystemService(Context.ACTIVITY_SERVICE)).isActivityStartAllowedOnDisplay(c,display,intent))throw new ActivityNotFoundException();
-  Intent game=null;
-  try{File observation=new File(c.getFilesDir(),"observation.json");if(observation.length()<65536){JSONObject frame=new JSONObject(new String(java.nio.file.Files.readAllBytes(observation.toPath()),"UTF-8"));if(SecondScreenPolicy.restoreGameFocus(display,frame.optBoolean("gameVisible"),System.currentTimeMillis()-frame.optLong("at")))game=c.getPackageManager().getLaunchIntentForPackage("com.HoYoverse.Nap");}}catch(Exception ignored){}
-  ActivityOptions options=ActivityOptions.makeBasic();options.setLaunchDisplayId(display);intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);c.startActivity(intent,options.toBundle());
-  // Keep controller focus with the already-visible main-screen game, without
-  // changing a firmware focus preference or launching a hidden game session.
-  if(game!=null)try{ActivityOptions main=ActivityOptions.makeBasic();main.setLaunchDisplayId(0);game.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);c.startActivity(game,main.toBundle());}catch(ActivityNotFoundException|SecurityException ignored){}
+  ActivityOptions options=ActivityOptions.makeBasic();
+  options.setLaunchDisplayId(display);
+  intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+  c.startActivity(intent,options.toBundle());
+  return display;
  }
 }

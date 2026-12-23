@@ -25,9 +25,21 @@ public final class ControllerReader {
   if(!WATCH.exists()||System.currentTimeMillis()-WATCH.lastModified()>4000)return;
   try(DataInputStream input=new DataInputStream(new FileInputStream(controller()))){
    write(PID,Integer.toString(android.os.Process.myPid()));ERROR.delete();publish(true);
-   Thread watch=new Thread(()->{while(true){try{Thread.sleep(1000);if(!WATCH.exists()||System.currentTimeMillis()-WATCH.lastModified()>4000){publish(false);cleanup();System.exit(0);}publish(true);}catch(Exception e){cleanup();System.exit(0);}}},"ThorControllerWatch");watch.setDaemon(true);watch.start();
+   boolean embedded=args.length>0&&"embedded".equals(args[0]);
+   Thread watch=new Thread(()->{
+    try{
+     while(!GameObserver.closing&&WATCH.exists()&&System.currentTimeMillis()-WATCH.lastModified()<=4000){
+      Thread.sleep(1000);
+      if(!GameObserver.closing&&WATCH.exists())publish(true);
+     }
+     publish(false);
+    }catch(Exception ignored){}finally{
+     cleanup();
+     if(!embedded)System.exit(0);
+    }
+   },"ThorControllerWatch");watch.setDaemon(true);watch.start();
    byte[] record=new byte[24];ByteBuffer b=ByteBuffer.wrap(record).order(ByteOrder.LITTLE_ENDIAN);
-   while(true){input.readFully(record);event(b.getShort(16)&65535,b.getShort(18)&65535,b.getInt(20));}
+   while(!GameObserver.closing){input.readFully(record);if(!GameObserver.closing)event(b.getShort(16)&65535,b.getShort(18)&65535,b.getInt(20));}
   }
  }catch(Exception e){try{publish(false);write(ERROR,"unavailable");}catch(Exception ignored){}}finally{cleanup();}}
 }

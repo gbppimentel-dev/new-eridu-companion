@@ -1,0 +1,19 @@
+{
+  "version": "2.13.17",
+  "versionCode": 77,
+  "apkSha256": "0485316f6dd4380fc1ceb4f081696d3e1fdf37dad19a4e4edc8d2c666e1ec661",
+  "status": "superseded-locally",
+  "scope": "Verify both material preview columns before squad selection",
+  "checks": {
+    "nativeSuitePassed": true,
+    "dailySafety": 155,
+    "ui": 183,
+    "installedChecksumMatches": true,
+    "arcadeClassesEquivalentTo21313": 31,
+    "arcadeMethodsEquivalentTo21313": 329
+  },
+  "device": [
+    "The saved W-Engine EXP plan passed both item checks on ZZZ 3.4.0. The runner opened the preset grid and stopped without deploying the former team or spending Battery.",
+    "Live captures showed one fixed selection with a pulsing outline. The complete connected outline was intermittently unavailable. The four-side reader in 2.13.18 was evaluated at two positions on this same grid."
+  ]
+}

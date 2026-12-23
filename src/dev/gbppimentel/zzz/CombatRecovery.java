@@ -2,16 +2,21 @@ package dev.gbppimentel.zzz;
 
 /** A separate target/progress watchdog: sending attacks never refreshes its clock. */
 final class CombatRecovery {
+ private final CombatSquad expected;
+ CombatRecovery(CombatSquad expected){this.expected=expected;}
+ static boolean canPause(CombatRotation.Frame frame,long now){
+  return frame!=null&&frame.controls&&!frame.chain&&now>=frame.at&&now-frame.at<=900;
+ }
  static final class Decision {
   final boolean run,stop;final String key,label;final int hold;
   Decision(boolean run,boolean stop,String key,int hold,String label){this.run=run;this.stop=stop;this.key=key;this.hold=hold;this.label=label;}
  }
- static final Decision RUN=new Decision(true,false,"",0,""),WAIT=new Decision(false,false,"",0,"Finding A Visible Target"),STOP=new Decision(false,true,"",0,"No Target Progress. Battle Paused.");
+ static final Decision RUN=new Decision(true,false,"",0,""),WAIT=new Decision(false,false,"",0,"Finding A Visible Target"),STOP=new Decision(false,true,"",0,"No Target Progress.");
  long lastAt,lastTick,progressAt=-1,lastTarget=-1,nextMove,trialUntil;int fill=-1,moves,trialMove;
  Decision next(CombatRotation.Frame f,long now){
   if(f==null||f.at<=lastAt||now<f.at||now-f.at>900)return WAIT;
   lastAt=f.at;long elapsed=lastTick==0?0:Math.max(0,now-lastTick);lastTick=now;
-  if(!f.team.equals(CombatRotation.TEAM)||f.squadLost||!f.controls||f.chain){if(progressAt>=0)progressAt+=elapsed;if(lastTarget>=0)lastTarget+=elapsed;return f.chain?RUN:WAIT;}
+  if(!expected.matches(f)||!f.controls||f.chain){if(progressAt>=0)progressAt+=elapsed;if(lastTarget>=0)lastTarget+=elapsed;return f.chain&&expected.matches(f)?RUN:WAIT;}
   if(progressAt<0){progressAt=now;lastTarget=now;}
   CombatTarget.Signal t=f.target;
   if(moves>0&&now<nextMove){if(t!=null)fill=t.fill;return WAIT;}

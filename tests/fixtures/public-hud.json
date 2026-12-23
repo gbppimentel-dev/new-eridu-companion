@@ -1,0 +1,744 @@
+{
+  "version": "3.4",
+  "catalog": "https://github.com/EnkaNetwork/API-docs/tree/master/store/zzz",
+  "gallery": "https://zzz.gachabase.net/agents/release?lang=en-us",
+  "agents": {
+    "1011": {
+      "name": "Anby",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/9cfb816052dea5b1861bf42ee2eb9b50.png",
+        "sha256": "c0c5120749e11e3fc304ed8ec1dc886b157bdc456d2cb09eb3221a90a3ece336",
+        "sprite": "IconRoleGeneral01"
+      }
+    },
+    "1021": {
+      "name": "Nekomata",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/65f031ff989c384e0c11d7038555f4b9.png",
+        "sha256": "ae527316d9422c059e8ff7fa8eb751159bcfc3116cd5fc062063c85482ae721d",
+        "sprite": "IconRoleGeneral11"
+      }
+    },
+    "1031": {
+      "name": "Nicole",
+      "sprites": {
+        "IconRoleGeneral12_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/01517a8d61a67296e4d4d9688136c5dd.png",
+          "sha256": "8f8aa86c9d59d8e75dc379d081330244d54de6bf9c2430c419789beba43b8522"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/31096bcc6db8dd8dbac85b042b2deaae.png",
+        "sha256": "6e1d20fc1d28896f394ba34994cf38a11183e481902d821a0e7be9cb3a572fe4",
+        "sprite": "IconRoleGeneral12"
+      }
+    },
+    "1041": {
+      "name": "Soldier 11",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/24feb4cb5d12a0a7f5a2d3f34e8e77e2.png",
+        "sha256": "50a87434c44964013fcb4d1fda13c7848ec1c563ab3f2bc35790dd9730ff9e91",
+        "sprite": "IconRoleGeneral05"
+      }
+    },
+    "1051": {
+      "name": "Yidhari",
+      "sprites": {
+        "IconRoleGeneral52": {
+          "url": "https://cdn.gachabase.net/zzz/assets/57d698227f031292e15cf2bd02734f45.png",
+          "sha256": "2ce8c3c75c4f46765c2b24c3bb9012f072eb69714f1f929440c0c0584ee61961"
+        }
+      }
+    },
+    "1061": {
+      "name": "Corin",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/ffbd4ce0e2da075388bbcfb5c62b3d4b.png",
+        "sha256": "57527b1e803c17a42ae18179829ce8701a1e2aa9e4e7123b88565747c860deea",
+        "sprite": "IconRoleGeneral09"
+      }
+    },
+    "1071": {
+      "name": "Caesar",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/5aef45f1ed4221b5026fff9b857dbf06.png",
+        "sha256": "cc5ec7d83c31c2f21a7ada3f6034a76c16d2549ca678cee07980668a50a4f8db",
+        "sprite": "IconRoleGeneral25"
+      }
+    },
+    "1081": {
+      "name": "Billy",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/b07792f921826456cfaee2ac0ccaf9fc.png",
+        "sha256": "d199b925af6d40547d6cf24f61ab35ea0dda3c57672d0cbfaded65606c6a1146",
+        "sprite": "IconRoleGeneral10"
+      }
+    },
+    "1091": {
+      "name": "Miyabi",
+      "sprites": {
+        "IconRoleGeneral13": {
+          "url": "https://cdn.gachabase.net/zzz/assets/279f38aae9bdb8a7fc6f846caeb347d3.png",
+          "sha256": "f25092b890a99a7966b57a6f132e414791c87f923bb3bd5aea6137dd7c26543c"
+        },
+        "IconRoleGeneral13_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/cb372f818eeaa8aa37bfaac7ba54474b.png",
+          "sha256": "0997c1ffc636c67e65758a1cbdf933348e9c0f20cafecd9ef1626d61921dceb1"
+        }
+      }
+    },
+    "1101": {
+      "name": "Koleda",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/cae435914e2c7423e93a802e79484f83.png",
+        "sha256": "dd0dceaa1f850cd39f57403eb123567a8d15f4e118d8b53826e1cbe9bebbef99",
+        "sprite": "IconRoleGeneral14"
+      }
+    },
+    "1111": {
+      "name": "Anton",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/2cef7e4112cad387663a9aff301a184d.png",
+        "sha256": "32468270d02970b12148617277619f003d498f26a3c2196a6888e87196394081",
+        "sprite": "IconRoleGeneral15"
+      }
+    },
+    "1121": {
+      "name": "Ben",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/52b343c8a74cb5db85118dfffc0f96e8.png",
+        "sha256": "73e732455c7004c38cd13a2063702d58f275ca2611393e51c26aa063b71e88a6",
+        "sprite": "IconRoleGeneral16"
+      }
+    },
+    "1131": {
+      "name": "Soukaku",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/4ca8e067e3e72e7f077c6acc567cc58c.png",
+        "sha256": "5788a27a90e9c7e2ab17a98c9639b8d657195d991fa513f3a5ea042cd51e4621",
+        "sprite": "IconRoleGeneral17"
+      }
+    },
+    "1141": {
+      "name": "Lycaon",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/60d04ffb87c146746c17301d6336d3b0.png",
+        "sha256": "d35657462469d1749d1d448604484be21d6d7ed386f1401e7010739fae2c86a5",
+        "sprite": "IconRoleGeneral18"
+      }
+    },
+    "1151": {
+      "name": "Lucy",
+      "sprites": {
+        "IconRoleGeneral27_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/ba0e8eb8a8e93b7056a9cb1818e013c2.png",
+          "sha256": "b9ca8490723e3a87d49fd6697b9da84fea73107c74d98a644b86ec6e54eba053"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/8815bf114d6593c83c72de503c264012.png",
+        "sha256": "c9d1bf39a8c8a5e62154ad78aad87500a4f9e0d6f780015701de071550f1fcc9",
+        "sprite": "IconRoleGeneral27"
+      }
+    },
+    "1161": {
+      "name": "Lighter",
+      "sprites": {
+        "IconRoleGeneral26": {
+          "url": "https://cdn.gachabase.net/zzz/assets/fa49efcbaa3ceb408702e70ef58585ef.png",
+          "sha256": "fbea39e49555b10df53ee0ea377ef0dab1d9adcb491ae6a620bd93c9bc5d5ffa"
+        }
+      }
+    },
+    "1171": {
+      "name": "Burnice",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/875b76b04445a4d831bfe919d1502bd7.png",
+        "sha256": "175dd25c98f9eeeff54f3e9e28382c757c16f7fc34e97b0d673c945dce2757ef",
+        "sprite": "IconRoleGeneral32"
+      }
+    },
+    "1181": {
+      "name": "Grace",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/305847f6dad8e37bf921627351878d35.png",
+        "sha256": "e9b793659c1564ebd8b3ba9588347759ab82c343b080bbd67db83abd3827d6cc",
+        "sprite": "IconRoleGeneral20"
+      }
+    },
+    "1191": {
+      "name": "Ellen",
+      "sprites": {
+        "IconRoleGeneral21_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/c40f6cb30cbbdf880149ef0b242b91ae.png",
+          "sha256": "a98a05ae9aa12d5527da9979b81c877bdeb18e40211e6dc14cc6ce361af87804"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/240a2d93aa31a5b1576c8c721285da9c.png",
+        "sha256": "18efcab484d94594b6bba4ce9794d7690daf2e4fd709517f6656d29b2586ce6f",
+        "sprite": "IconRoleGeneral21"
+      }
+    },
+    "1201": {
+      "name": "Harumasa",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/cfb6994462cdc67c3ee070da7657b077.png",
+        "sha256": "5da77202688c395756252dba43e475b60c93879a2661e76b2bcaf03b0b59f257",
+        "sprite": "IconRoleGeneral35"
+      }
+    },
+    "1211": {
+      "name": "Rina",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/f754efafd74dc3c04bac0c444b56d8f5.png",
+        "sha256": "6d2f6bd30ca78620b0b952400d73580b1ddd956ae3ea0ed77876a9396fa46bd6",
+        "sprite": "IconRoleGeneral22"
+      }
+    },
+    "1221": {
+      "name": "Yanagi",
+      "sprites": {
+        "IconRoleGeneral31": {
+          "url": "https://cdn.gachabase.net/zzz/assets/b88db365de1bff2d9437e19666875966.png",
+          "sha256": "96662eb5a5c8fb6d18ff1d6e3ad9bc2a54f5b59f937a9d6d8ba1d558c0abbe7f"
+        }
+      }
+    },
+    "1241": {
+      "name": "Zhu Yuan",
+      "sprites": {
+        "IconRoleGeneral23": {
+          "url": "https://cdn.gachabase.net/zzz/assets/6529a30cd0cec5d0c29f6b3b4a2f836b.png",
+          "sha256": "ce7cc8f7397898948d1ce54cabb5bfd6549f82d5acf2741514833cb97427ccbc"
+        }
+      }
+    },
+    "1251": {
+      "name": "Qingyi",
+      "sprites": {
+        "IconRoleGeneral29": {
+          "url": "https://cdn.gachabase.net/zzz/assets/243aa3f60ddcc03ec78295fa54e2790b.png",
+          "sha256": "5252a3a510425cb62de91c68d2091abe1ddd107c0b54bc74d2e8824bf8204e0e"
+        }
+      }
+    },
+    "1261": {
+      "name": "Jane",
+      "sprites": {
+        "IconRoleGeneral24": {
+          "url": "https://cdn.gachabase.net/zzz/assets/b929bfa91f640cd5ddf4099d716c320b.png",
+          "sha256": "93ae6f1b23b7e13e18d18e96e2ba3765aa0654f7f376b72dece38a2ce4538f70"
+        },
+        "IconRoleGeneral24_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/b965356293a4c430d36e4069ef619427.png",
+          "sha256": "33885f9a16676aa581c0669f74f3f75073122a9e8d622248d3f2ef10a30d159f"
+        }
+      }
+    },
+    "1271": {
+      "name": "Seth",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/8cf6f5b24758cbb259775fdd01d41a38.png",
+        "sha256": "9963416eccacf09f0c4509c0d03b59c8e4bc088e7809fcdc6e1adc9564fb4742",
+        "sprite": "IconRoleGeneral30"
+      }
+    },
+    "1281": {
+      "name": "Piper",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/90527cf772aa55e40bda080e0c9b9c4a.png",
+        "sha256": "491ecc1be2af7b38e9933ef8da22cfc278c7cb6ab8c4e3d5b0ca8cadfeee8291",
+        "sprite": "IconRoleGeneral28"
+      }
+    },
+    "1291": {
+      "name": "Hugo",
+      "sprites": {
+        "IconRoleGeneral42": {
+          "url": "https://cdn.gachabase.net/zzz/assets/911a36cc636ba98d49d629518afaae26.png",
+          "sha256": "88351a2dfff8f19a857ad9e1537417526fe303107052e784978225b36d09d5e7"
+        }
+      }
+    },
+    "1301": {
+      "name": "Orphie & Magus",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/989af1d6933eeeaef3d1a8183e92875d.png",
+        "sha256": "3f45d540ee9c7b6b6c1efea75ab2fa3e1b6becf5e6fedde2a9d276d4def94257",
+        "sprite": "IconRoleGeneral49"
+      }
+    },
+    "1311": {
+      "name": "Astra Yao",
+      "sprites": {
+        "IconRoleGeneral36": {
+          "url": "https://cdn.gachabase.net/zzz/assets/2b9528f9c4ba6221b20ed5d3d0f4a774.png",
+          "sha256": "0d320cbcad4f5dd8ee3f9890d6ceef37899df89e84d10171e70dd5488c8b8da4"
+        },
+        "IconRoleGeneral36_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/ca7e3ee67a6dd741423fad78e912988b.png",
+          "sha256": "c391687dfd1af4cdf7207234c69df1f9849bb63e8229d46728beec1234c42857"
+        }
+      }
+    },
+    "1321": {
+      "name": "Evelyn",
+      "sprites": {
+        "IconRoleGeneral37": {
+          "url": "https://cdn.gachabase.net/zzz/assets/2ed7af9399149c3b4e5fdd005305b87c.png",
+          "sha256": "7697509b8343bebb231dd2837ac3b1e070e868f8caf3fd16c0163a7c9d3a6848"
+        }
+      }
+    },
+    "1331": {
+      "name": "Vivian",
+      "sprites": {
+        "IconRoleGeneral41": {
+          "url": "https://cdn.gachabase.net/zzz/assets/c450801fb19bebe210e23996d3338e43.png",
+          "sha256": "f0941480eb5033bec9915260cc23e548945818d24cfc785cfa09095e760def0c"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/cdc3ab452993d9590518719cdb962b65.png",
+        "sha256": "cd998281fd7f4bf8c5eb7e95dcea2d7f48b06a853a278c37cf8f851c88ab29d3",
+        "sprite": "IconRoleGeneral41_01"
+      }
+    },
+    "1341": {
+      "name": "Zhao",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/dbc592fc1ce9de64cb30eedaee3ee174.png",
+        "sha256": "d8ad78588970cffbdfc470648bba24a2464b8b6bacd134dbc9453bee3a89381b",
+        "sprite": "IconRoleGeneral56"
+      }
+    },
+    "1351": {
+      "name": "Pulchra",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/5dcbd5fb6ac345c4ab43225cea2203a5.png",
+        "sha256": "088d26f847f7de2283b47de1fc64e7c0842588f43f8743cd98bcf5ad68b67403",
+        "sprite": "IconRoleGeneral38"
+      }
+    },
+    "1361": {
+      "name": "Trigger",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/4d4fee6559e034b34256dc870257d624.png",
+        "sha256": "e163ec61a7579d2cb3bbe5f99e4e99d9a2e1059acfbfda5eaa9bc55589e41a1f",
+        "sprite": "IconRoleGeneral39"
+      }
+    },
+    "1371": {
+      "name": "Yixuan",
+      "sprites": {
+        "IconRoleGeneral44": {
+          "url": "https://cdn.gachabase.net/zzz/assets/c6d046d019199d086f4d455044d6edb2.png",
+          "sha256": "36c80c0d2a0860c4588f6a3d48da5b54cc4f9c98bcad20e45a205c9d990eb1f0"
+        },
+        "IconRoleGeneral44_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/aa8a8e5c3dcef5cfb36c874af8991c78.png",
+          "sha256": "55b66dff52af02b98b7916863d49360319c42f8cb19a4ba3005d078ff2d4b044"
+        }
+      }
+    },
+    "1381": {
+      "name": "Soldier 0 - Anby",
+      "sprites": {
+        "IconRoleGeneral40": {
+          "url": "https://cdn.gachabase.net/zzz/assets/617ba6d6ec38112147c92993f72a3b02.png",
+          "sha256": "68af5f99d35648738ba5ce9c3152a85249f83919ead3f044335532d2b4ff6663"
+        }
+      }
+    },
+    "1391": {
+      "name": "Ju Fufu",
+      "sprites": {
+        "IconRoleGeneral43": {
+          "url": "https://cdn.gachabase.net/zzz/assets/2adf672fe1ecefe487f079282abea64e.png",
+          "sha256": "963725bb8e004c4a04c733380129f94675ff4d4de7d3f1474d8a3052dd323921"
+        }
+      }
+    },
+    "1401": {
+      "name": "Alice",
+      "sprites": {
+        "IconRoleGeneral46": {
+          "url": "https://cdn.gachabase.net/zzz/assets/0e0a268881f89df93f9931b6fd8a1645.png",
+          "sha256": "8df9cb1dd2966994ba8c99b3bdb595c763aec8b65885f321dd79fa0eb6e1aa61"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/cd03d8d122bccf00ae05e0d6ede07c2d.png",
+        "sha256": "66ac4f7226b2b280ce529494a78fda07654ca1eba96e3a04547acddbf2f161eb",
+        "sprite": "IconRoleGeneral46_01"
+      }
+    },
+    "1411": {
+      "name": "Yuzuha",
+      "sprites": {
+        "IconRoleGeneral47": {
+          "url": "https://cdn.gachabase.net/zzz/assets/745505d3c1e6ce5d241c0cda2a2b4e08.png",
+          "sha256": "f099c49616c968e346e31394efb99231b89d7ffb831f80ecdd8cd4f9b95af745"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/c2145a293f4de98a452b1c33d43fbdbb.png",
+        "sha256": "b1bbe000389f5b52baa5a72cc948574f52992f988416fa08cfe88eb6db3c0170",
+        "sprite": "IconRoleGeneral47_01"
+      }
+    },
+    "1421": {
+      "name": "Pan Yinhu",
+      "sprites": {
+        "IconRoleGeneral45": {
+          "url": "https://cdn.gachabase.net/zzz/assets/d4149ebaed00c42dbe81093e5a47d71a.png",
+          "sha256": "df07df59a43503cf9898b2fedfd7ead58218758b10c2e34e8ce2988bde1d148f"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/9dbf976cf4a2a7c2229a2ccf611037ba.png",
+        "sha256": "208e9f4bcf2dcabdc6a361cfe07bba1eeab9c323f35ae814658db1b3250ad3b0",
+        "sprite": "IconRoleGeneral45_01"
+      }
+    },
+    "1431": {
+      "name": "Ye Shunguang",
+      "sprites": {
+        "IconRoleGeneral55": {
+          "url": "https://cdn.gachabase.net/zzz/assets/18b43879e5d22fe899d9692f40d4ad1d.png",
+          "sha256": "256c7410f4a160d23e40c047eda3eb3e2bd1967b9dfb0a74982099939e5a94f5"
+        },
+        "IconRoleGeneral55_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/fa872f59e6b68ae7e6956477750a87c2.png",
+          "sha256": "905da2f27ed75a7223e79b7e2f6ef3cbbe1ba9f336f4cc95f7df9cca8e45a2e1"
+        }
+      }
+    },
+    "1441": {
+      "name": "Manato",
+      "sprites": {
+        "IconRoleGeneral51": {
+          "url": "https://cdn.gachabase.net/zzz/assets/0ef5739f02986145f2d5571867cc9f62.png",
+          "sha256": "7f3f1a8f5528b7f5bf3a52416559b6445af4628b596b341c15ddae6bdeceffaf"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/487f067330df7a4c7e177a7dcb777477.png",
+        "sha256": "f484d848d58e670ad1e4d0119da699491c9e18f9775f6641ec0a1b041a8db712",
+        "sprite": "IconRoleGeneral51_01"
+      }
+    },
+    "1451": {
+      "name": "Lucia",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/24687fd3188818fb5384578180d696c8.png",
+        "sha256": "2a0bbb0f75349380348064ca26c32ee1aa95c956427ca936648393a7b0f5f034",
+        "sprite": "IconRoleGeneral50"
+      }
+    },
+    "1461": {
+      "name": "Seed",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/de160106a500884d00e5b4717c1535af.png",
+        "sha256": "807a401cff0edb1c430f8816f9b365212a44f87e0ade4ea352026b1b7f855340",
+        "sprite": "IconRoleGeneral48"
+      }
+    },
+    "1471": {
+      "name": "Banyue",
+      "sprites": {
+        "IconRoleGeneral53": {
+          "url": "https://cdn.gachabase.net/zzz/assets/f71d666d2c85bf93834c0cf03034ab0f.png",
+          "sha256": "844d6f1fe042db1a0c55e37427a6656390fbd4c965a7dd8b5d61ee6bac046197"
+        }
+      }
+    },
+    "1481": {
+      "name": "Dialyn",
+      "sprites": {
+        "IconRoleGeneral54": {
+          "url": "https://cdn.gachabase.net/zzz/assets/d251c317e3924cf28a9c03df6c5f227d.png",
+          "sha256": "9a7f13563aaaab342df558c0f3929eacdd57bf11efe516e18b99cb468a7cdfd9"
+        }
+      }
+    },
+    "1491": {
+      "name": "Sunna",
+      "sprites": {
+        "IconRoleGeneral58_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/1e1e19bc7e76dcddc787445e7b397464.png",
+          "sha256": "fc25f2718487dad7fe86bb306dac2f3b75ef5bb37be2e312588b201172a0e769"
+        },
+        "IconRoleGeneral58_02": {
+          "url": "https://cdn.gachabase.net/zzz/assets/93b59f113c0ff945bf01fda165ab681b.png",
+          "sha256": "0e3daaaf4357ac5e994736fcf07e045aa142ff3850caa93c85e98d7e90ec1172"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/494472acbe29b406014c0ee2c163e24b.png",
+        "sha256": "eb6e376038ca59f2d0d5a754a2eb38fc1e67f8257dc0aa5c89d73957f41eddea",
+        "sprite": "IconRoleGeneral58"
+      }
+    },
+    "1501": {
+      "name": "Aria",
+      "sprites": {
+        "IconRoleGeneral57_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/d618b4d24fcc320560e6e6b44db983b2.png",
+          "sha256": "002f8d313a973990070da5d1506dc01d217567c7f81ed408651b1eca4000b405"
+        },
+        "IconRoleGeneral57_02": {
+          "url": "https://cdn.gachabase.net/zzz/assets/e97a6714aadff0fca7f843dd92e8ca80.png",
+          "sha256": "adc2e498cecc5b56155749cd1fdff592381f0bc921f4a9619b09bd162ab90c0b"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/b4526d186a7d515ca7d570d934aee1db.png",
+        "sha256": "afd24a46c9a1d95dc59fdd1dd298df9d2abdf9fbf748124c8232f0639a683c50",
+        "sprite": "IconRoleGeneral57"
+      }
+    },
+    "1511": {
+      "name": "Nangong Yu",
+      "sprites": {
+        "IconRoleGeneral59_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/f9c9241c89f3bb902a7bbc13ac56a5da.png",
+          "sha256": "2db2558713b927265f67f4ad5aadbb66abd94290182c0136cbd35932272043da"
+        },
+        "IconRoleGeneral59_02": {
+          "url": "https://cdn.gachabase.net/zzz/assets/a8977d22e2154daa4abe5fb4353b85d7.png",
+          "sha256": "d6f749c688eeef6bf4d8fceb7ea5626c245d8798fc6e47353855b0fd0a423859"
+        }
+      },
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/6442c7a5db25627897e74570b2b25507.png",
+        "sha256": "b3732473a31c5d1fad119a1e581eaa1b621fe735eeb635973007e33f116492a2",
+        "sprite": "IconRoleGeneral59"
+      }
+    },
+    "1521": {
+      "name": "Cissia",
+      "sprites": {
+        "IconRoleGeneral60": {
+          "url": "https://cdn.gachabase.net/zzz/assets/1f69f87b3021d31d53932eaf3b8e3541.png",
+          "sha256": "2c13bb1a9b1292ddd56e6f9bf6eb14a00c4e4267450cfef0b3854ef9771f19a9"
+        }
+      }
+    },
+    "1531": {
+      "name": "Starlight - Billy",
+      "sprites": {
+        "IconRoleGeneral62": {
+          "url": "https://cdn.gachabase.net/zzz/assets/9761eb3d3de92e4d169c25be67c4325d.png",
+          "sha256": "fa308d41a2668a3797e28d2f7bdbf3e0a213dab30b7ab24c84bf61b72a025cb0"
+        }
+      }
+    },
+    "1541": {
+      "name": "Promeia",
+      "sprites": {
+        "IconRoleGeneral61": {
+          "url": "https://cdn.gachabase.net/zzz/assets/0139b171b73e522f07bd659725d945a3.png",
+          "sha256": "87d626777434d03fbd26bef5f763e9b88c76d4048ebd2177a02cd945e117baa0"
+        }
+      }
+    },
+    "1551": {
+      "name": "Pyrois",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/237fd6c8d2a50e0bf28923e952ae9081.png",
+        "sha256": "af4bdc5697a0f8c88310409445d254e8de7ff3945e959b5f3670cbe615bfdffa",
+        "sprite": "IconRoleGeneral63"
+      }
+    },
+    "1561": {
+      "name": "Velina",
+      "sprites": {
+        "IconRoleGeneral64": {
+          "url": "https://cdn.gachabase.net/zzz/assets/d56f2f08ca547a1014c0fd6aa322400e.png",
+          "sha256": "2bf2daf65b0e77501107b82a8bb08487c3d232ac1e5a462f6657f9c8ccabf035"
+        },
+        "IconRoleGeneral64_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/acb30c022b2ef8871e2e4ceec4871209.png",
+          "sha256": "0dcdbd3ccd1c713f2d14ad3881fabaf13ea1921d7516591c601f25819bcdabc5"
+        }
+      }
+    },
+    "1571": {
+      "name": "Norma",
+      "sprites": {
+        "IconRoleGeneral65": {
+          "url": "https://cdn.gachabase.net/zzz/assets/3e61b6aa84bb60118d71356840adfbfa.png",
+          "sha256": "8415212feb5ee956c2ccf22fcc9a6fc04207fba67e0131b6cf0296a80456874e"
+        }
+      }
+    },
+    "1581": {
+      "name": "Remielle",
+      "sprites": {
+        "IconRoleGeneral67": {
+          "url": "https://cdn.gachabase.net/zzz/assets/49ec7b2685cedf866dbe5e34de8ca117.png",
+          "sha256": "6592bfcfab94ccec57850743cb84a7b15b7c7c30b44fdac89e84997fb8a97f93"
+        },
+        "IconRoleGeneral67_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/d475fa39605bc86dd49a10ce4fa7a747.png",
+          "sha256": "22ad6cd1f5707b782fca444816fc6b2807eed9a010542c0bb2f89d0603a5ddcf"
+        },
+        "IconRoleGeneral67_02": {
+          "url": "https://cdn.gachabase.net/zzz/assets/51eb88b12905c9c665c9c922ab1748b0.png",
+          "sha256": "1c7498f55cedf8325ddccb21da853a4a3b6b133580c077f603dda2f5cd7172ca"
+        },
+        "IconRoleGeneral67_03": {
+          "url": "https://cdn.gachabase.net/zzz/assets/3cae2d1c9255fe9a379b9436978aab6f.png",
+          "sha256": "bc0f5243f2841d35b314492f6a258c4d7e7c0e6933697e27ef1a254fb4181169"
+        }
+      }
+    },
+    "1591": {
+      "name": "Sigrid",
+      "sprites": {
+        "IconRoleGeneral66": {
+          "url": "https://cdn.gachabase.net/zzz/assets/b17b319ec601f6e175623948902d3383.png",
+          "sha256": "bf0e71c3d3c779e3922269fc9a2a408ad0727e77e5a0e75bbac6b6039219f2ee"
+        },
+        "IconRoleGeneral66_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/20fca896f60cf08ff2072c1871d8da47.png",
+          "sha256": "0a2f56ecb80686a839ff8fbcd276dd5d71511418c21bc230e6106aa1097b5334"
+        }
+      }
+    },
+    "1601": {
+      "name": "Sunbringer",
+      "forms": {
+        "1601": {"name": "Eldreda"},
+        "1602": {
+          "name": "Lindverne",
+          "url": "https://cdn.gachabase.net/zzz/assets/5a47d906b18647e43af2d4b1627cc4dc.png",
+          "sha256": "e89f211232ecbc268b66d6d579e9391a673297e175ccbddbff01b6aaddc8a325",
+          "active": [[-24,27,214,89,180],[-16,27,208,89,152],[-18,25,210,92,180]],
+          "reserve": [[-5,1,182,105,180],[-3,7,187,95,180]]
+        },
+        "1603": {
+          "name": "Dracaene",
+          "url": "https://cdn.gachabase.net/zzz/assets/0524a8c139ad4c37884e90ccb0ca0053.png",
+          "sha256": "8f9136de5d9d295f66d43e7c6bd609edaeab4d80c8951a920987a5fd07a1e4c1",
+          "active": [[-37,31,216,85,152],[-22,39,198,76,0]],
+          "reserve": []
+        }
+      },
+      "sprites": {
+        "IconRoleGeneral1601": {
+          "url": "https://cdn.gachabase.net/zzz/assets/c1ce85f21b459e5f3c60936d6bd3a4c1.png",
+          "sha256": "57123cf970fa7efa4f2585cd0c527b321503cbb5d31398f873dca5476c6bd232"
+        },
+        "IconRoleGeneral1601_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/81b8b0aaa8f9712773ff5645ffa61534.png",
+          "sha256": "12ffefc1bcd1745f4031db2279f5f052e4d4b33da44c0c1912ca626977f57d80"
+        },
+        "IconRoleGeneral1602_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/753fe98d68d05707631f39065ec8c6be.png",
+          "sha256": "b7cbff72052afe36b55983532a5375b26704a2d6ee38a079636fc684a38d62a3"
+        },
+        "IconRoleGeneral1603_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/f8a0e5404741c38cbf9ad1ac60517cd7.png",
+          "sha256": "d53778837adee9d1cd98b93c82ec72808152a39c338a46965d6d7010aca64def"
+        }
+      }
+    },
+    "1611": {
+      "name": "Claret",
+      "sprites": {},
+      "original": {
+        "url": "https://act-webstatic.hoyoverse.com/darkmatter/nap/prod_gf_cn/item_icon_ub3eje/f632afab2b70cd2fc72eca663c5776e2.png",
+        "sha256": "58183074918039240a66325b17dad41220e069e5f671be307596613801bb6028",
+        "sprite": "IconRoleGeneral1611"
+      }
+    },
+    "1621": {
+      "name": "Roxy",
+      "sprites": {
+        "IconRoleGeneral68": {
+          "url": "https://cdn.gachabase.net/zzz/assets/f212a8a80d5d0406b53b2c6b51025580.png",
+          "sha256": "d067c5d9a8cb9efaaa1c2ed44c6c0440c59831b30d416c66e9415d6bf4551634"
+        }
+      }
+    },
+    "1631": {
+      "name": "Severian",
+      "sprites": {
+        "IconRoleGeneral1631": {
+          "url": "https://cdn.gachabase.net/zzz/assets/2614b19f6d8c19c415566e0b71e409bb.png",
+          "sha256": "cbc1a2b5ed3fcd601196f524ec17bf46308a76f3dd2500be3f5ac8c6b2e807e2"
+        },
+        "IconRoleGeneral1631_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/c364568da85b06914c0a88d941b47be8.png",
+          "sha256": "5d98f03117d7693398f940297205d3c4fa6459a9902c10dbd78a5367e0d8630b"
+        }
+      }
+    },
+    "1641": {
+      "name": "Phoenix",
+      "sprites": {
+        "IconRoleGeneral1641": {
+          "url": "https://cdn.gachabase.net/zzz/assets/faf6c1098dd5233331cfc31052f27bd5.png",
+          "sha256": "1cb261b19bcbbae329ccdb5cd16583b6e1e604c5a6b53874a3921d9c43638127"
+        },
+        "IconRoleGeneral1641_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/16810d9d96c2750e0fe48d9a8f093e37.png",
+          "sha256": "ecc1a1046c8b0797fdd5558decb6135ec8fc06936b34080fda2ecd1b79d24a53"
+        },
+        "IconRoleGeneral1641_02": {
+          "url": "https://cdn.gachabase.net/zzz/assets/16810d9d96c2750e0fe48d9a8f093e37.png",
+          "sha256": "ecc1a1046c8b0797fdd5558decb6135ec8fc06936b34080fda2ecd1b79d24a53"
+        }
+      }
+    },
+    "1651": {
+      "name": "Kafka",
+      "sprites": {
+        "IconRoleGeneral1651": {
+          "url": "https://cdn.gachabase.net/zzz/assets/37e6c13ea66441b6d92e3b733f9352dc.png",
+          "sha256": "26a1fa4a79c517144c8cc06ec77088d4bd41412f7aeb9ce312a319da5b8d206d"
+        }
+      }
+    },
+    "1661": {
+      "name": "Robin",
+      "sprites": {
+        "IconRoleGeneral1661": {
+          "url": "https://cdn.gachabase.net/zzz/assets/86654044e08005380426d77065c3de17.png",
+          "sha256": "02469f9c1a1e7edb417dc7fac3635439cce1afce5588f3b7965fa3d39b7633d7"
+        },
+        "IconRoleGeneral1661_01": {
+          "url": "https://cdn.gachabase.net/zzz/assets/b55e28747e7acd4c7bf2554a0d73d80f.png",
+          "sha256": "0637ee76e7b6e835489636a2f6b49f0a42dc8991b19a77df3df2b9950bf89cba"
+        }
+      }
+    }
+  }
+}

@@ -3,9 +3,9 @@ import java.util.*;
 public final class CombatRotationTest {
  static int checks;static void check(boolean v,String why){checks++;if(!v)throw new AssertionError(why);}
  static final class Driver {
-  final CombatRotation rotation=new CombatRotation();long now=100000;String agent;boolean skill,ult;
+  final CombatRotation rotation=new CombatRotation(CombatSquad.WEEKLY);long now=100000;String agent;boolean skill,ult;
   Driver(String id,boolean ready){agent=id;skill=ready;}
-  CombatRotation.Frame frame(){CombatRotation.Frame f=new CombatRotation.Frame();f.at=now;f.active=agent;f.team.addAll(CombatRotation.TEAM);f.skillReady=skill;f.ultimateReady=ult;return f;}
+  CombatRotation.Frame frame(){CombatRotation.Frame f=new CombatRotation.Frame();f.at=now;f.active=agent;f.controls=true;f.team.addAll(CombatSquad.WEEKLY.members);f.skillReady=skill;f.ultimateReady=ult;return f;}
   CombatRotation.Action tick(long advance){now+=advance;return rotation.next(frame(),now);}
   CombatRotation.Action untilAction(){for(int i=0;i<30;i++){CombatRotation.Action a=tick(200);if(a!=null)return a;}throw new AssertionError("No action for "+agent);}
   CombatRotation.Action after(CombatRotation.Action a){return tick(a.holdMs+a.settleMs+30);}

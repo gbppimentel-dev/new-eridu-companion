@@ -1,0 +1,33 @@
+{
+  "version": "2.10.1",
+  "versionCode": 43,
+  "apkSha256": "ba89d0293a2594c381d301f242cde3bb723a11b7bac1345865a6ba6cc80d1ac6",
+  "status": "signed-local-installed",
+  "hostChecks": {
+    "native": 1250,
+    "compilerDocumentChecksIncluded": 16,
+    "ui": 117,
+    "syntheticLayouts": 36,
+    "workerRequests": 52,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true
+  },
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "verifiedFromPackageManager": true,
+    "certificateMatchesPreviousRelease": true,
+    "companionDisplay": 4
+  },
+  "liveTests": [
+    "Checked slanted portrait frames and agent metadata on the lower display.",
+    "Imported a saved disc inventory through the confirmed ZOD file picker. The total and S-rank +15 counts matched.",
+    "Closed Compiler and reopened Teams. The imported bag retained the full count."
+  ],
+  "limits": [
+    "Disc-only import omits agent records and gear ownership.",
+    "No equipment changes or new inventory scans were performed during this check.",
+    "Compiler team availability depends on its recorded runs."
+  ],
+  "githubUpdated": false
+}

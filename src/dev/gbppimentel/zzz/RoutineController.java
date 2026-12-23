@@ -6,9 +6,30 @@ final class RoutineController implements AutoCloseable {
  static {String[] names={"A","B","X","Y","L1","R1","SELECT","START","L3","R3"};int[] codes={304,305,307,308,310,311,314,315,317,318};for(int i=0;i<codes.length;i++)KEYS.put(names[i],new int[]{1,codes[i],1});KEYS.put("FORWARD",new int[]{3,1,-32767});KEYS.put("BACKWARD",new int[]{3,1,32767});KEYS.put("LOOK_LEFT",new int[]{3,2,-16000});KEYS.put("LOOK_RIGHT",new int[]{3,2,16000});KEYS.put("UP",new int[]{3,17,-1});KEYS.put("DOWN",new int[]{3,17,1});KEYS.put("LEFT",new int[]{3,16,-1});KEYS.put("RIGHT",new int[]{3,16,1});KEYS.put("L2",new int[]{1,312,1});KEYS.put("R2",new int[]{1,313,1});}
  static final ControllerExpectations expected=new ControllerExpectations();
  final FileOutputStream out;final GameCapture.Foreground foreground;final Set<String> held=new HashSet<>();
- RoutineController(GameCapture.Foreground foreground)throws Exception{this.foreground=foreground;foreground.activateGameInput();out=new FileOutputStream(ControllerReader.controller());}
+ RoutineController(GameCapture.Foreground foreground)throws Exception{this(foreground,false);}
+ static RoutineController forArcade(GameCapture.Foreground foreground)throws Exception{return new RoutineController(foreground,true);}
+ private RoutineController(GameCapture.Foreground foreground,boolean arcade)throws Exception{
+  this.foreground=foreground;
+  if(arcade){
+   // Preserve the paused round. Return input to the same live game task only.
+   int task=foreground.visibleGameTask();
+   if(foreground.focusedDisplay()!=0){
+    foreground.focusAfterHandoff(task);
+    Thread.sleep(350);
+   }
+   if(foreground.focusedDisplay()!=0||foreground.visibleGameTask()!=task)throw new IOException("Return Controller Focus To Snake Duel");
+  }else foreground.activateGameInput();
+  out=new FileOutputStream(ControllerReader.controller());
+ }
  synchronized void event(int type,int code,int value)throws Exception{byte[] bytes=new byte[24];ByteBuffer b=ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);b.putShort(16,(short)type);b.putShort(18,(short)code);b.putInt(20,value);if(type!=0)expected.expect(type,code,value,System.currentTimeMillis());out.write(bytes);}
- void down(String name)throws Exception{int[] k=KEYS.get(name);if(k==null)throw new IOException("Unknown Controller Button");foreground.focusGame();held.add(name);event(k[0],k[1],k[2]);sync();}
+ void down(String name)throws Exception{
+  if(!KEYS.containsKey(name))throw new IOException("Unknown Controller Button");
+  foreground.focusGame();downFocused(name);
+ }
+ void downFocused(String name)throws Exception{
+  int[] k=KEYS.get(name);if(k==null)throw new IOException("Unknown Controller Button");
+  held.add(name);event(k[0],k[1],k[2]);sync();
+ }
  void up(String name)throws Exception{int[] k=KEYS.get(name);event(k[0],k[1],0);sync();held.remove(name);}
  void chord(String modifier,String key)throws Exception{down(modifier);try{Thread.sleep(350);if(!foreground.gameVisible())throw new IOException("Game Left The Foreground");pressFocused(key,180);Thread.sleep(100);}finally{up(modifier);}}
  void sync()throws Exception{event(0,0,0);out.flush();}
@@ -20,9 +41,10 @@ final class RoutineController implements AutoCloseable {
  }
  void hold(String name,int ms,ControllerHold.Guard guard)throws Exception{foreground.focusGame();pressFocused(name,ms,guard);}
  void pressFocused(String name,int ms)throws Exception{pressFocused(name,ms,null);}
- void pressFocused(String name,int ms,ControllerHold.Guard guard)throws Exception{
+ void pressFocused(String name,int ms,ControllerHold.Guard guard)throws Exception{pressFocused(name,ms,guard,false);}
+ void pressFocused(String name,int ms,ControllerHold.Guard guard,boolean exact)throws Exception{
   int[] key=KEYS.get(name);if(key==null)throw new IOException("Unknown Controller Button");held.add(name);
-  try{ControllerHold.run(ms,()->{if(DailyAutomation.controllerStop())throw new InterruptedException("Stopped By Controller Input");if(guard!=null)guard.check();},down->{event(key[0],key[1],down?key[2]:0);sync();},ControllerHold.REAL);}
+  try{ControllerHold.run(ms,()->{if(DailyAutomation.controllerStop())throw new InterruptedException("Stopped By Controller Input");if(guard!=null)guard.check();},down->{event(key[0],key[1],down?key[2]:0);sync();},ControllerHold.REAL,exact);}
   finally{held.remove(name);}
  }
 

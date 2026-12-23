@@ -73,7 +73,7 @@ final class WeeklyAutomation {
    a.press("START");f=a.waitFor("Verified Weekly Squad",s->s.weekly!=null&&s.weekly.squad&&s.weekly.squadReady);
    // Reject any readable Battery, consumable or refresh cost. Never fall back to paid mode.
    if(!WeeklyPolicy.freeSquad(before,System.currentTimeMillis()-proofAt,true,f.battery()!=null,WeeklyPolicy.paid(f.region(1250,950,1900,1075))))throw new IOException("Weekly Boss Shows A Resource Cost. No Deployment Sent.");
-   a.press("START");WeeklyEntry.enter(a);a.battle(0,true);
+   a.press("START");WeeklyEntry.enter(a);a.battle(0,CombatSquad.WEEKLY);
    f=a.waitFor("Weekly Boss Results",s->s.results()&&s.weekly!=null&&s.weekly.resultClear);a.press("B");a.waitFor("Post-Boss Menu",s->s.world()||s.weekly!=null&&s.weekly.huntSetup||s.journal());a.closeToCity();f=hunt();int after=quota;a.closeJournal(f);
    if(!WeeklyPolicy.quotaConsumed(before,after))throw new IOException("Weekly Reward Consumption Was Not Confirmed. No Repeat Sent.");
    long cycleDuration=System.currentTimeMillis()-cycleStarted;h.put("bossCycleEstimateMs",(h.optLong("bossCycleEstimateMs",cycleDuration)*2+cycleDuration)/3);WeeklyHistory.save(a.dir,a.uid,h);a.estimatedDuration=System.currentTimeMillis()-a.started+(planned-i-1)*h.optLong("bossCycleEstimateMs")+180000;

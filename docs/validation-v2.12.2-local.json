@@ -1,0 +1,32 @@
+{
+  "version": "2.12.2",
+  "versionCode": 56,
+  "apkSha256": "edf18b5098f0ba2d7621b2fded7b331d53c536d16b9dc6ff29c55d2f8d997a16",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3071,
+    "ui": 149,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Replayed the same handbook capture on Thor. The old fixed crop clipped the capacity and produced 275/244, leading to a timeout before any deployment. The new reader returned 275.",
+    "Checked shifted and variable-width counters, blank bands, incorrect denominators, conflicting amounts and adjacent balances.",
+    "Verified the installed checksum and lower-screen launch. The resumed routine skipped completed errands and read the live 275/240 balance.",
+    "Selected and verified Angels on Attendant and Bodyguard. Completed four patrols and all three repeats with 240 regular Battery spent and no reserve used.",
+    "A Heart Card event receipt appeared on exit. One manual controller confirmation dismissed it. Automation returned to the city, read 36 remaining in the handbook and completed the final rewards check."
+  ],
+  "limits": [
+    "The coffee test started from the earned receipt on v2.12.1. A new order from the next reset remains untested."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

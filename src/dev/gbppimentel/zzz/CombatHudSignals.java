@@ -38,9 +38,14 @@ final class CombatHudSignals {
  static String chainAgent(String text,String button){
   String clean=clean(text),legend=button.equals("L1")?"(?:lb|l1)":"(?:rb|r1)";
   if(!Pattern.compile("(?:^| )"+legend+"(?: |$)").matcher(clean).find())return "";
-  if(clean.contains("claret"))return CombatRotation.CLARET;
-  if(Pattern.compile("(?:^| )rina(?: |$)").matcher(clean).find())return CombatRotation.RINA;
-  if(clean.contains("koleda"))return CombatRotation.KOLEDA;
-  return "";
+  String selected="";
+  for(String id:new String[]{CombatRotation.CLARET,CombatRotation.RINA,CombatRotation.KOLEDA,
+                              CombatRotation.ARIA,CombatRotation.SUNNA,CombatRotation.NANGONG}){
+   String name=CombatRotation.NANGONG.equals(id)?"nangong *yu":clean(CombatRotation.name(id));
+   if(!Pattern.compile("(?:^| )"+name+"(?: |$)").matcher(clean).find())continue;
+   if(!selected.isEmpty())return ""; // OCR joined both choices. Don't guess a bumper.
+   selected=id;
+  }
+  return selected;
  }
 }

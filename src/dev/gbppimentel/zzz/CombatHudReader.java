@@ -4,18 +4,15 @@ import android.graphics.Bitmap;
 import com.googlecode.tesseract.android.ResultIterator;
 import org.json.*;
 import java.io.*;
-import java.nio.file.Files;
 import java.util.*;
 
 /** Short-lived battle reader: portraits and ready icons must come from the same frame. */
 final class CombatHudReader {
- final PortraitMatcher portraits;final Set<String> members=new HashSet<>();
- int completeFrames;boolean teamConfirmed;long missingSince;
- CombatHudReader(File dir)throws Exception{
-  File source=new File(dir,"portraits.json"),dynamic=new File(dir,"portraits.dynamic.json");
-  PortraitMatcher model=new PortraitMatcher(new String(Files.readAllBytes(source.toPath()),"UTF-8"));
-  if(dynamic.exists())try{model=new PortraitMatcher(new String(Files.readAllBytes(dynamic.toPath()),"UTF-8"));}catch(Exception ignored){}
-  portraits=model;
+ final PortraitMatcher portraits;
+ final CombatSquad.Tracker squad;
+ CombatHudReader(File dir,CombatSquad expected)throws Exception{
+  squad=new CombatSquad.Tracker(expected);
+  portraits=PortraitMatcher.bundled(dir).withRoster(new File(dir,"portraits.dynamic.json"));
  }
  CombatRotation.Frame read(Bitmap full,OcrEngine ocr,DailyScreen screen)throws Exception{
   CombatRotation.Frame out=new CombatRotation.Frame();out.at=screen.at;
@@ -27,12 +24,8 @@ final class CombatHudReader {
    JSONObject a=raw.getJSONObject(i);String id=a.optString("id");current.add(id);
    if(a.optInt("slot",-1)==0)out.active=id;
   }
-  // Confirm all three together twice. Cached squad membership alone cannot unlock input.
-  if(current.equals(CombatRotation.TEAM)){if(++completeFrames>=2){members.clear();members.addAll(current);teamConfirmed=true;}}
-  else {completeFrames=0;for(String id:current)if(!CombatRotation.TEAM.contains(id)){members.clear();teamConfirmed=false;}}
-  if(teamConfirmed)out.team.addAll(members);
   boolean controls=CombatHudSignals.controllerVisible(pixels,960,540);out.controls=controls;out.target=controls?CombatTarget.read(pixels,960,540):null;
-  if(controls&&teamConfirmed&&current.size()<3){if(missingSince==0)missingSince=out.at;out.squadLost=out.at-missingSince>=4000;}else missingSince=0;
+  squad.observe(out,current);
   out.health=controls?CombatHudSignals.healthRatio(pixels,960,540):-1;out.lowHealth=out.health>=0&&out.health<.3;
   if(controls){out.skillReady=CombatHudSignals.skillReady(pixels,960,540,out.active);out.ultimateReady=CombatHudSignals.ultimateReady(pixels,960,540);}
   else {

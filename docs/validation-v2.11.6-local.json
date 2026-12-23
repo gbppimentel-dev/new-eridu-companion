@@ -1,0 +1,31 @@
+{
+  "version": "2.11.6",
+  "versionCode": 53,
+  "apkSha256": "6c994a5031d654493266059e62f5f733a5273fd7feee82f227ad77abef578af4",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 3011,
+    "ui": 145,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "formLayouts": 12,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "Measured shared clip paths, heights, widths and alignment for the three combat cards at the Thor viewport. Tested all three Sunbringer forms in the center and in reserve.",
+    "Verified the automation progress layout using synthetic data with Lindverne in both positions.",
+    "Confirmed the installed checksum and version, fresh observer and connected lower display. Visually confirmed aligned Robin, Lindverne and Claret portraits with Lindverne on field during the same live ZZZ task."
+  ],
+  "limits": [
+    "Reopening the companion restarted its encounter timer. No gameplay inputs were sent."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}

@@ -1,0 +1,57 @@
+{
+  "version": "2.9.0",
+  "versionCode": 40,
+  "status": "signed-local-installed",
+  "apkSha256": "b4f0c5ad61367f9a4ec414a2d6c5d7c8d09c9ebfff6e9929af22928bcf81870d",
+  "optimizer": {
+    "version": "1.15.0+zo",
+    "revision": "2c13fc40c4694fd8beae513493c4c8a7537173c6",
+    "sourceBundleSha256": "61e8083d3a5fbac246c12576248f71f77ce06842277e07e4a974bfe28aea423e",
+    "apkMatchesLocalBundle": true,
+    "licenseIncluded": true
+  },
+  "hostChecks": {
+    "native": 1161,
+    "ui": 117,
+    "optimizerWorkerSyntheticRequests": 46,
+    "syntheticGearAndControllerChecks": true,
+    "syntheticLayouts": 31,
+    "offlineBrowserSearch": true,
+    "localPanelReplay": {
+      "upgraded": 269,
+      "levelZero": 4,
+      "failed": 0
+    },
+    "signedAndroidBuild": true,
+    "publicationAudit": true,
+    "diffCheck": true
+  },
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "companionDisplay": 4,
+    "verifiedFromPackageManager": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "liveTests": {
+    "earlierScannerBuild": [
+      "Controller scan from the city",
+      "Level-zero cutoff and return to city",
+      "Local Downloads export",
+      "Stop preserved previous scan"
+    ],
+    "optimizerBuilds": [
+      "Quick search with two teammates",
+      "Cancellation of an active search",
+      "Full 4+2 search on the final bundle",
+      "Six slots and current gear comparison",
+      "Last Builds restored after restarting the final build"
+    ]
+  },
+  "githubUpdated": false,
+  "limits": [
+    "English controller layout on Thor only",
+    "Disc ownership is inferred from cached gear signatures",
+    "Individual ability hits are estimates. No damage or automatic equip tests were performed."
+  ]
+}

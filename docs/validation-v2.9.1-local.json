@@ -1,0 +1,33 @@
+{
+  "version": "2.9.1",
+  "versionCode": 41,
+  "status": "signed-local-installed",
+  "apkSha256": "0ac36744ed02359d8faf4aa25b55ec34f2848f1945e7930b742a42776969ad69",
+  "sourceBundleSha256": "7a6e9ee5428fe2a5a68c3b948864f7740e259d5ed672fe4e7589d2d9cfe1aeac",
+  "optimizerChecks": {
+    "syntheticAgents": 62,
+    "goalsPerAgent": 3,
+    "syntheticLayouts": 35,
+    "workerRequests": 52,
+    "syntheticOfflineSearch": true,
+    "uiChecks": 117,
+    "apkContentsMatch": true
+  },
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "companionDisplay": 4,
+    "verifiedFromPackageManager": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "liveTests": [
+    "Restored target, set and main stat filters",
+    "Recommended and current target shown separately",
+    "Multiline skill buttons fit their text"
+  ],
+  "githubUpdated": false,
+  "limits": [
+    "Skill scores model individual hits. Recommendations are starting points for the selected agent.",
+    "No changes to in-game equipment or new inventory scan."
+  ]
+}

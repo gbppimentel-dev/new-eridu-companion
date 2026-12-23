@@ -1,0 +1,87 @@
+/* Agents → Drive Discs. Only the review list scrolls on Thor. */
+#disc-scanner,#disc-content{display:flex;flex-direction:column;min-height:0}
+#disc-scanner{height:100%}
+#disc-scanner .page-head{flex:none}
+#disc-scanner h3,.disc-transfer h3{margin:0}
+#disc-content{flex:1;gap:8px;font:10px/1.4 system-ui;color:#d5d5d5}
+#disc-content p,.disc-transfer p{margin:3px 0 0;font:10px/1.4 system-ui;color:#c3c3c3}
+#disc-content .daily-action,.disc-transfer .daily-action{font:11px ZZZ;min-height:32px;min-width:100px}
+.disc-hero,.disc-bar,.disc-summary{border:3px solid #080808;border-radius:15px;box-shadow:inset 0 1px #ffffff33,0 1px #ffffff35;background:linear-gradient(115deg,#383838,#242424)}
+.disc-hero{flex:1;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:12px 17px;min-height:143px;background:radial-gradient(circle at 80% 37%,#555162,transparent 47%),linear-gradient(112deg,#343434,#171717)}
+.disc-hero:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(127deg,transparent 0 9px,#0003 9px 14px);z-index:-2;mask-image:linear-gradient(90deg,transparent 20%,black)}
+.disc-jacket{position:absolute;inset:0 0 0 58%;z-index:-1;transform:rotate(-17deg)}
+.disc-cover{position:absolute;top:50%;left:48%;width:68%;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(2px 5px 8px #0009)}
+.disc-cover:first-child{left:28%;top:31%;width:56%;transform:translate(-50%,-50%) rotate(86deg)}
+.disc-cover:nth-child(2){left:82%;top:66%;width:62%;transform:translate(-50%,-50%) rotate(39deg)}
+.disc-cover:last-child{transform:translate(-50%,-50%) rotate(17deg)}
+#disc-content .disc-prompt h3{font:24px/1.1 ZZZ;text-shadow:1px 2px #0008;color:#fff}
+#disc-content .disc-prompt p{margin:8px 0 17px;color:#e4e4e4}
+#disc-content .disc-prompt .daily-action{min-width:136px;min-height:35px;font-size:13px}
+.disc-hint,.disc-input{display:flex;align-items:center;gap:6px;font:9px system-ui;color:#bcbcbc;margin-top:10px}
+.disc-bar,.disc-summary,.disc-review-tools,.disc-actions,.disc-metrics{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+.disc-bar{padding:11px 14px}
+.disc-bar h3{font:15px ZZZ;color:#fff}
+.disc-bar button{flex:none}
+.scanning+.disc-bar .daily-action{background:#542924;color:#ffdfdc;border-color:#140c0c}
+#disc-progress{width:54%;min-width:0}
+.disc-step{font:13px ZZZ;color:#fff}
+.disc-count{font:42px/1.2 ZZZImpact;color:var(--acid)}
+.disc-count small{font:500 13px system-ui;color:#ddd}
+.disc-track{height:5px;background:#111;overflow:hidden;border-radius:99px;margin:5px 0}
+.disc-track i{display:block;height:100%;background:var(--acid);border-radius:99px}
+.disc-metrics{font:9px system-ui;font-variant-numeric:tabular-nums}
+#disc-progress p{margin-top:10px;overflow-wrap:anywhere}
+.disc-input{justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){
+ .disc-track.unknown i{animation:disc-travel 1.75s ease-in-out infinite alternate}
+ .scanning .disc-cover:last-child{animation:disc-spin 8s linear infinite}
+ @keyframes disc-travel{to{transform:translateX(285%)}}
+ @keyframes disc-spin{to{transform:translate(-50%,-50%) rotate(377deg)}}
+}
+.disc-summary{padding:7px 11px;border-radius:12px}
+.disc-summary h3{font-size:15px;color:var(--acid)}
+.disc-summary .partial h3,.disc-warning,.disc-issue,.disc-import-warning h3{color:#ffca83}
+.disc-warning,.disc-issue,.disc-import-warning{background:#392d20;border:1px solid #7b5d36;padding:7px 10px;border-radius:9px;overflow-wrap:anywhere}
+.disc-review-tools{min-height:30px;padding:0 4px;font-size:9px;color:#bdbdbd}
+.disc-review-tools h3{color:#eee}
+.disc-records{overflow:auto;overscroll-behavior:contain;flex:1;min-height:45px;scrollbar-width:thin;padding:0 2px}
+.disc-issue+.disc-issue,.disc-record+.disc-record{margin-top:3px}
+.disc-record{display:grid;grid-template-columns:31px minmax(0,1.34fr) minmax(0,.78fr) minmax(0,1.7fr);gap:6px;align-items:center;min-height:38px;background:linear-gradient(120deg,#363636,#222);box-shadow:inset 0 1px #ffffff16;border:1px solid #111;border-radius:9px;padding:3px 6px;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 39px}
+.disc-record-art{width:31px;height:31px;object-fit:contain}
+#disc-content .disc-name h3{font:10px/1.2 ZZZ;color:#f3f3f3}
+.disc-name small{display:block;white-space:normal;font:9px/1.25 system-ui;color:#bcbcbc;margin-top:3px}
+.disc-name .ui-icon,.disc-name .disc-lock{display:inline-block;vertical-align:middle;margin-right:3px;height:13px;width:13px;object-fit:contain}
+.disc-name .disc-lock{width:10px;margin:0 0 0 3px}
+.disc-main{font:10px/1.25 system-ui;color:#f2e4b8}
+.disc-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 5px;font:9px/1.35 system-ui;color:#c1c1c1}
+.disc-subs b{font-weight:500;color:#fff}
+.disc-record.agent-disc{grid-template-columns:31px minmax(0,1.1fr) minmax(0,.68fr) minmax(0,2.08fr)}
+.agent-disc .disc-main,.agent-disc .disc-subs{font-weight:600;color:#fff}
+.agent-disc .disc-subs{gap:2px 4px;line-height:1.25}
+.disc-stat{display:flex;align-items:center;gap:3px;white-space:nowrap;background:#101010;border-radius:9px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.disc-stat b{margin-left:auto;font-weight:600}
+.agent-disc .disc-priority,.disc-stat strong{color:#ffbb4e;font-weight:800}
+.disc-actions{display:grid;grid-template-columns:1fr 1fr}
+.disc-actions .daily-action{width:100%}
+.disc-transfer{display:grid;gap:13px}
+.disc-transfer-head{display:flex;align-items:center;gap:10px}
+.disc-transfer-head>.daily-icon{height:34px;width:34px;color:var(--acid)}
+.disc-transfer h3{font:15px ZZZ}
+.disc-transfer p{font-size:12px;color:#ddd;line-height:1.55}
+.disc-import-warning{padding:11px 12px}
+.disc-import-warning>div{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#eee;font:11px system-ui;padding-top:6px;margin-top:6px;border-top:1px solid #ffffff1f}
+.disc-import-warning>div strong{color:#ffca83;font:12px ZZZ}
+.disc-import-warning>div:last-child strong{color:var(--acid)}
+.daily-running .disc-hero:not(.scanning)+.disc-bar,.daily-running #disc-content .disc-actions{display:none}
+.daily-running #disc-content{gap:5px}
+.daily-running .disc-warning{padding:4px 8px}
+.daily-running .disc-summary{padding:4px 9px}
+.daily-running .disc-records{min-height:30px}
+@media(max-width:470px){
+ .disc-hero{padding:10px}
+ .disc-jacket{left:67%}
+ #disc-progress{width:65%}
+ .disc-record{grid-template-columns:30px 1.15fr .8fr 1.65fr;gap:5px}
+ .disc-record-art{height:30px;width:30px}
+ .disc-subs{grid-template-columns:1fr}
+}

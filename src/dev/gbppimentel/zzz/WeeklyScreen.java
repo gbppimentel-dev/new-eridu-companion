@@ -1,8 +1,62 @@
 package dev.gbppimentel.zzz;
 import android.graphics.Bitmap;
-/** Fixed-caption and controller-focus evidence for weekly menus; no saved screenshots. */
+/** Fixed-caption and controller-focus evidence for weekly menus and squad selection. */
 final class WeeklyScreen {
  boolean huntMenu,resultClear,resultExit,squad,squadReady,squadReadable,presets,presetFull;int presetColumn=-1;String presetName="";int waypointX=-1;
+ boolean farmSquadReady,ariaAfterSunna;int presetTop=-1;
+ PresetGrid.Frame grid;
+ // At 1920 × 1080 all six visible names are on a fixed two-column grid.
+ // Require the pencil at the end of the word so "Angels Team" or "Angels 2"
+ // cannot match a cropped prefix. Never include the pencil or RS in name OCR.
+ static boolean angelsLabel(Bitmap full,OcrEngine o,int row,int column){
+  int x=170+816*column,y=134+283*row;
+  int[] mark=new int[20*32];full.getPixels(mark,0,20,x+122,y+6,20,32);
+  int left=0,right=0,lY=0,rY=0;
+  for(int i=0;i<mark.length;i++){
+   int c=mark[i];
+   if((c>>16&255)<175||(c>>8&255)<175||(c&255)<175)continue;
+   if(i%20<10){left++;lY+=i/20;}else{right++;rY+=i/20;}
+  }
+  if(left<12||right<12||lY/(double)left-rY/(double)right<4)return false;
+  return WeeklyPolicy.angelsTitle(o.readLine(full,x,y,118,46))||
+         WeeklyPolicy.angelsTitle(o.brightLine(full,x,y,118,46));
+ }
+ static PresetGrid.Frame farmGrid(Bitmap full,OcrEngine o,DailyScreen f,int[] px){
+  int page=PresetGrid.viewport(px);
+  if(page<0)return null;
+  int slot=PresetGrid.focus(px);
+  int row=-1,col=-1;
+  for(int[] b:f.focusBoxes){
+   int r=Math.round((b[1]-116)/283f),c=b[0]<600?0:1;
+   if(r<0||r>=PresetGrid.VISIBLE||Math.abs(b[0]-(148+816*c))>14||
+      Math.abs(b[1]-(116+283*r))>12||Math.abs(b[3]-b[1]-278)>16||Math.abs(b[2]-b[0]-810)>48)continue;
+   if(row>=0)return null;
+   row=r;col=c;
+  }
+  if(slot<0||row>=0&&row*2+col!=slot)return null;
+  row=slot/2;col=slot%2;
+  int target=-1,side=-1;
+  for(int r=0;r<PresetGrid.VISIBLE;r++)for(int c=0;c<2;c++){
+   if(!angelsLabel(full,o,r,c))continue;
+   if(target>=0)return null;
+   target=page+r;side=c;
+  }
+  int x=774+816*col,y=135+283*row;
+  int count=WeeklyPolicy.remaining(o.readLine(full,x,y,78,44));
+  if(count<0)count=WeeklyPolicy.remaining(o.brightLine(full,x,y,78,44));
+  return new PresetGrid.Frame(page+row,col,target,side,count==3);
+ }
+ static String squadLabel(Bitmap full,OcrEngine o,int x){
+  // A wide crop of Sunna's yellow tile can read blank or include the
+  // element icon. Nangong Yu needs more room than the weekly name crop.
+  for(int width:new int[]{180,140,204,270}){
+   String name=WeeklyPolicy.squadLabel(o.readLine(full,x,895,width,39));
+   if(!name.isEmpty())return name;
+   name=WeeklyPolicy.squadLabel(o.brightLine(full,x,895,width,39));
+   if(!name.isEmpty())return name;
+  }
+  return "";
+ }
  boolean board,claim,milestone,huntTop,huntList,huntSetup,huntChallenge,challengeClaim,receipt,paid,next;int tile=-1,remaining=-1;String boss="";
  static double bright(int[] px,int x,int y,int w,int h,boolean green){int n=0,total=0;for(int yy=y/4;yy<(y+h)/4;yy++)for(int xx=x/4;xx<(x+w)/4;xx++){int c=px[yy*480+xx],r=c>>16&255,g=c>>8&255,b=c&255;total++;if(green?WeeklyPolicy.activeClaim(c):r>175&&g>175&&b>175)n++;}return total==0?0:(double)n/total;}
  WeeklyScreen(Bitmap full,OcrEngine o,DailyScreen f,int[] px){
@@ -36,10 +90,26 @@ final class WeeklyScreen {
   }
   if(!f.journal()){
    String deploy=DailyPolicy.clean(o.readLine(full,1680,1007,150,48)),options=DailyPolicy.clean(o.readLine(full,125,1008,205,45));
-   squad=deploy.equals("deploy")&&options.equals("combat options");
-   if(squad){String first=DailyPolicy.clean(o.readLine(full,235,895,180,39)),second=DailyPolicy.clean(o.readLine(full,710,895,180,39)),third=DailyPolicy.clean(o.readLine(full,1180,895,180,39));if(!second.equals("rina"))second=DailyPolicy.clean(o.brightLine(full,710,895,180,39));if(!third.equals("claret"))third=DailyPolicy.clean(o.brightLine(full,1180,895,180,39));squadReadable=!first.isEmpty()&&!second.isEmpty()&&!third.isEmpty();squadReady=WeeklyPolicy.requiredSquad(first,second,third);}
    presets=DailyPolicy.clean(o.read(full,1660,999,180,68,false)).contains("deploy preset");
-   if(presets)for(int[] b:f.focusBoxes){int width=b[2]-b[0],height=b[3]-b[1];if(b[0]<130||b[2]>1800||b[1]<100||b[3]>975||width<700||width>900||height<210||height>310)continue;presetName=DailyPolicy.clean(o.readLine(full,b[0]+22,b[1]+17,520,45));presetColumn=b[0]<600?0:1;presetFull=WeeklyPolicy.remaining(o.readLine(full,b[2]-180,b[1]+17,95,45))==3;}
+   squad=!presets&&deploy.equals("deploy")&&options.equals("combat options");
+   if(squad){
+    String first=squadLabel(full,o,235),second=squadLabel(full,o,710),third=squadLabel(full,o,1180);
+    squadReadable=!first.isEmpty()&&!second.isEmpty()&&!third.isEmpty();
+    squadReady=WeeklyPolicy.requiredSquad(first,second,third);
+    int order=WeeklyPolicy.farmOrder(first,second,third);
+    farmSquadReady=order!=0;ariaAfterSunna=order>0;
+   }
+   if(presets&&DailyAutomation.squadReading)grid=farmGrid(full,o,f,px);
+   if(presets&&!DailyAutomation.squadReading)for(int[] b:f.focusBoxes){
+    int width=b[2]-b[0],height=b[3]-b[1];
+    if(b[0]<130||b[2]>1800||b[1]<100||b[3]>975||width<700||width>900||height<210||height>310)continue;
+    presetTop=b[1];presetColumn=b[0]<600?0:1;
+    presetName=DailyPolicy.clean(o.readLine(full,b[0]+22,b[1]+17,520,45));
+    if(presetName.isEmpty())presetName=DailyPolicy.clean(o.brightLine(full,b[0]+22,b[1]+17,520,45));
+    int count=WeeklyPolicy.remaining(o.readLine(full,b[2]-180,b[1]+17,95,45));
+    if(count<0)count=WeeklyPolicy.remaining(o.brightLine(full,b[2]-180,b[1]+17,95,45));
+    presetFull=count==3;
+   }
    if(!squad&&!presets&&!board&&!huntSetup&&!huntChallenge&&!f.bossBar){int[] marker=WeeklyWaypoint.locate(px);if(marker!=null){waypointX=marker[0];}}
   }
   if(f.results()){

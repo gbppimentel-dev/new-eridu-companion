@@ -1,0 +1,34 @@
+{
+  "version": "2.10.0",
+  "versionCode": 42,
+  "apkSha256": "d4cbe9b43ee2d3ac2dd40e69d6ee39336b1db6d0ba5af0be68f06238bf547a55",
+  "status": "signed-local-installed",
+  "hostChecks": {
+    "native": 1234,
+    "ui": 117,
+    "syntheticLayouts": 36,
+    "workerRequests": 52,
+    "syntheticAgentSuggestions": 62,
+    "syntheticCompilerImports": 30,
+    "syntheticBuildVerification": true,
+    "apkContentsMatch": true
+  },
+  "installation": {
+    "installed": true,
+    "transport": "Wireless ADB",
+    "verifiedFromPackageManager": true,
+    "certificateMatchesPreviousRelease": true,
+    "companionDisplay": 4
+  },
+  "liveTests": [
+    "Compact agent roster including newer account portraits",
+    "Refreshed agent details and recorded a history entry",
+    "Opened Compiler on the companion display, reached the saved scan confirmation, canceled and returned"
+  ],
+  "limits": [
+    "Real inventory sharing was not completed. The public Compiler importer was tested with fabricated equipment.",
+    "No equipment moves were performed. Full and partial matching were tested in isolation.",
+    "Compiler roster and team support depend on its current records."
+  ],
+  "githubUpdated": false
+}

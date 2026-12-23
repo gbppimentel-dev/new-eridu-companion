@@ -1,0 +1,36 @@
+{
+  "version": "2.13.18",
+  "versionCode": 78,
+  "apkSha256": "5e268760a067db3682133f27dd498e28e4b51671afbcbb20efec1ec6b4d33b23",
+  "status": "verified-on-thor",
+  "gameVersion": "3.4.0",
+  "scope": "Saved daily recovery and W-Engine EXP with the Angels preset",
+  "checks": {
+    "nativeSuitePassed": true,
+    "presetNavigation": 145,
+    "dailySafety": 155,
+    "ui": 183,
+    "installedChecksumMatches": true,
+    "arcadeClassesEquivalentTo21313": 31,
+    "arcadeMethodsEquivalentTo21313": 329
+  },
+  "device": [
+    "The four-edge reader identified the same selected preset across four live frames at the first row, then four more frames beside Angels in the fourth row, including incomplete corner outlines.",
+    "The automation verified both W-Engine item names, opened the preset selector from a different team, moved down three times, then right and selected Angels. It confirmed the actual squad and cost before deployment.",
+    "Both battles completed. The companion returned to the city, reread Battery in the handbook and ran the final daily reward check. The completed state and balance persisted across the next update."
+  ],
+  "run": {
+    "plan": "engine-xp",
+    "reserveEnabled": false,
+    "controllerSetupTouches": 0,
+    "battles": 2,
+    "batterySpent": 200,
+    "reserveUsed": 0,
+    "elapsedMs": 339875,
+    "errandsPreviouslyVerified": true
+  },
+  "limits": [
+    "Elapsed time applies to the final resumed farming segment including the pre- and post-farming checks. The three daily errands had been completed earlier.",
+    "The subsequent live map check showed that vertical direction wraps in one column. Later builds search horizontally."
+  ]
+}

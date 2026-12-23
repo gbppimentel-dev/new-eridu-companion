@@ -10,6 +10,28 @@ final class WeeklyPolicy {
  static int remainingDigits(String value,String total){String n=value==null?"":value.trim(),d=total==null?"":total.trim();return n.matches("[0-3]")&&d.equals("3")?Integer.parseInt(n):-1;}
  static boolean clearedResult(String objective,String progress,String footer){String action=DailyPolicy.clean(footer);return DailyPolicy.clean(objective).contains("complete notorious")&&progress!=null&&progress.replace(" ","").equals("1/1")&&(action.equals("complete")||action.equals("exit"));}
  static boolean requiredSquad(String first,String second,String third){return DailyPolicy.clean(first).equals("koleda")&&DailyPolicy.clean(second).equals("rina")&&DailyPolicy.clean(third).equals("claret");}
+ // Treat each deployment tile as a complete label. A partial word, a team
+ // nickname, or the same agent in two slots cannot verify a farming squad.
+ static String squadLabel(String raw){
+  String label=DailyPolicy.clean(raw==null?"":raw);
+  switch(label){
+   case "koleda":case "rina":case "claret":case "sunna":case "aria":case "nangong yu":return label;
+   case "nangongyu":return "nangong yu";
+   default:return "";
+  }
+ }
+ // +1 means Sunna → Aria via R1; -1 means Aria is on Sunna's L1.
+ // A cyclic shift changes the starting agent, never the assist direction.
+ static int farmOrder(String first,String second,String third){
+  String[] names={squadLabel(first),squadLabel(second),squadLabel(third)};
+  for(int i=0;i<3;i++)if(names[i].equals("sunna")){
+   String next=names[(i+1)%3],previous=names[(i+2)%3];
+   if(next.equals("aria")&&previous.equals("nangong yu"))return 1;
+   if(next.equals("nangong yu")&&previous.equals("aria"))return -1;
+  }
+  return 0;
+ }
+ static boolean angelsTitle(String name){return name!=null&&name.trim().equalsIgnoreCase("angels");}
  static boolean stagingMarker(int x,int moves,boolean team,boolean boss){return team&&!boss&&x>=880&&x<=1040&&moves<12;}
  static boolean bossBar(int[] p){if(p==null||p.length!=480*270)return false;int green=0,total=0;for(int y=13;y<16;y++)for(int x=288;x<423;x++){int c=p[y*480+x],r=c>>16&255,g=c>>8&255,b=c&255;total++;if(g>125&&g>r*1.12&&g>b*1.6)green++;}return green>total*.45;}
  static int focusedTile(int[] p){

@@ -1,0 +1,119 @@
+{
+  "version": "2.13.6",
+  "versionCode": 66,
+  "apkSha256": "40dcbedc1a44a94e73c63317914029faaec6cb152ca27a8ab63ed63dbc53c3e5",
+  "status": "installed-local",
+  "hostChecks": {
+    "nativeSuitePassed": true,
+    "taskRequestAndIsolation": 130,
+    "pursuitCrossings": 160,
+    "acceleration": 752,
+    "yellowPositioningAndTail": 140,
+    "defensiveLanes": 860,
+    "motionSteps": 99560,
+    "speedChecks": 8688,
+    "coveredSteps": 8572,
+    "droppedInputs": 632,
+    "escapeChecks": 7090,
+    "yellowInterceptChecks": 372,
+    "forcedLanes": 50,
+    "scoreRoute": 437,
+    "laneAndLength": 171,
+    "arcade": 16,
+    "ui": 183,
+    "arcadeUi": 23,
+    "apkArchiveIntegrity": true,
+    "certificateMatchesPreviousRelease": true,
+    "wallPickupAndForecast": 176,
+    "interiorRoutes": 40,
+    "gemTracking": 20
+  },
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "highScore": {
+    "mode": "Solo Snake Duel",
+    "entry": "Today → Snake Duel → High Score → Play For Score",
+    "thorResults": [
+      {
+        "gameScore": 160600,
+        "companionScore": 160600,
+        "estimatedPeakLength": 18
+      },
+      {
+        "gameScore": 531500,
+        "companionScore": 531500,
+        "estimatedPeakLength": 31
+      },
+      {
+        "gameScore": 1622300,
+        "companionScore": 1622300,
+        "estimatedPeakLength": 29
+      },
+      {
+        "gameScore": 1551600,
+        "companionScore": 1551600,
+        "estimatedPeakLength": 31
+      },
+      {
+        "gameScore": 438500,
+        "companionScore": 438500,
+        "estimatedPeakLength": 21
+      }
+    ],
+    "sameBuildSummary": {
+      "consecutiveRounds": 5,
+      "previousBestInGame": 6763100,
+      "best": 1622300,
+      "median": 531500,
+      "lowest": 160600,
+      "atLeast3M": 0,
+      "atLeast30M": 0
+    },
+    "observations": [
+      "Five consecutive Solo games on the installed APK. The in-app session summary also included a previous score of 3,431,100. This report excludes it.",
+      "The third game lasted approximately 3 minutes 49 seconds and passed a yellow encounter. No game reached 30 million.",
+      "The installed median was lower than the previous 2.13.5 sample. The score estimates matched the game results."
+    ],
+    "diagnosticTrials": {
+      "rounds": 24,
+      "best": 2646800,
+      "median": 260050,
+      "totalTime": 2325,
+      "yellowWave": 4,
+      "near": 4,
+      "target": 0,
+      "description": "Separate controller-only tuning games with different revisions. Wave counts require two visible yellow readings.",
+      "scores": [
+        2646800,
+        36100,
+        385600,
+        1415800,
+        172500,
+        156600,
+        52600,
+        157500,
+        29500,
+        199000,
+        149500,
+        611900,
+        345600,
+        321100,
+        853300,
+        1106100,
+        44300,
+        62500,
+        360100,
+        635000,
+        59600,
+        116400,
+        560600,
+        669700
+      ]
+    }
+  }
+}

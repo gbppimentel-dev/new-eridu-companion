@@ -15,6 +15,13 @@ public final class CombatHudSignalsTest {
   check(CombatHudSignals.chainAgent("LB Claret Flint","L1").equals(CombatRotation.CLARET),"Left Claret option");check(CombatHudSignals.chainAgent("Claret Flint RB","R1").equals(CombatRotation.CLARET),"Right Claret option");
   check(CombatHudSignals.chainAgent("Claret Flint","R1").isEmpty(),"Names without button proof ignored");check(CombatHudSignals.chainAgent("LB Claret Flint","R1").isEmpty(),"Wrong side legend ignored");
   check(CombatHudSignals.chainAgent("LB Koleda","L1").equals(CombatRotation.KOLEDA),"Known support option");check(CombatHudSignals.chainAgent("LB Unknown","L1").isEmpty(),"Unknown option ignored");
+  check(CombatHudSignals.chainAgent("L1 Aria","L1").equals(CombatRotation.ARIA),"Left Aria");
+  check(CombatHudSignals.chainAgent("Nangong Yu RB","R1").equals(CombatRotation.NANGONG),"Right Nangong Yu");
+  check(CombatHudSignals.chainAgent("LB NangongYu","L1").equals(CombatRotation.NANGONG),"Joined name");
+  check(CombatHudSignals.chainAgent("Sunna R1","R1").equals(CombatRotation.SUNNA),"Right Sunna");
+  check(CombatHudSignals.chainAgent("Aria L1","R1").isEmpty(),"Wrong legend");
+  check(CombatHudSignals.chainAgent("Aria L1 RB Sunna","R1").isEmpty(),"Ambiguous results ignored");
+  check(CombatHudSignals.chainAgent("RB Maria","R1").isEmpty(),"No substring agent match");
   System.out.println(checks+" combat HUD checks passed");
  }
 }

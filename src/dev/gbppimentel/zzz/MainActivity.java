@@ -2,17 +2,50 @@ package dev.gbppimentel.zzz;
 import android.app.*;import android.os.*;import android.webkit.*;import android.view.*;import android.content.*;import org.json.*;import java.util.*;import java.util.concurrent.*;import java.io.*;
 public class MainActivity extends Activity {
  final ExecutorService assetWorker=Executors.newSingleThreadExecutor();final java.util.concurrent.atomic.AtomicBoolean portraitUpdating=new java.util.concurrent.atomic.AtomicBoolean();final ExecutorService observerWorker=Executors.newSingleThreadExecutor();ObserverLink observer;volatile boolean observing;String lastObservation="",lastController="";String view="Today",selectedAgent="",selectedChallenge="shiyu";final SyncPolicy fastPolicy=new SyncPolicy();long lastRequest,lastHistoryCheck;
+ final DiscLink discs = new DiscLink(this);
+ SessionMemory memory;
+ boolean switchingScreens,rendererGone;
+ final Runnable allowAnotherSwitch=()->{
+  if(this.active&&switchingScreens){observer.resume();memory.resume();}
+  switchingScreens=false;
+ };
+ final GearRefreshLink gearRefresh = new GearRefreshLink(this);
  final CompanionLifecycle lifecycle=new CompanionLifecycle();boolean homeReceiverRegistered,suspendingForHome;
- WebView web;final Handler handler=new Handler();final ExecutorService worker=Executors.newSingleThreadExecutor();android.content.SharedPreferences prefs;JSONObject state;boolean ready,active;volatile boolean busy;volatile boolean reconnectPending;final java.util.concurrent.atomic.AtomicInteger jobs=new java.util.concurrent.atomic.AtomicInteger();long nextAuto;String uid,server;int generation;float joyY;
+ WebView web;final Handler handler=new Handler();final ExecutorService worker=Executors.newSingleThreadExecutor();android.content.SharedPreferences prefs;JSONObject state;boolean ready,active;volatile boolean busy;volatile boolean reconnectPending;final java.util.concurrent.atomic.AtomicInteger jobs=new java.util.concurrent.atomic.AtomicInteger();long nextAuto;volatile String uid;String server;int generation;float joyY;
  JSONObject object(String s){try{return new JSONObject(s);}catch(Exception e){return new JSONObject();}}
  void put(JSONObject j,String k,Object v){try{j.put(k,v);}catch(Exception ignored){}}
  JSONObject sections(){JSONObject j=state.optJSONObject("sections");if(j==null){j=new JSONObject();put(state,"sections",j);}return j;}
  synchronized void section(String key,String status,Object data,String error){JSONObject old=sections().optJSONObject(key);JSONObject j=new JSONObject();put(j,"state",status);put(j,"data",data==null&&old!=null?old.opt("data"):data);put(j,"at",data==null&&old!=null?old.optLong("at"):System.currentTimeMillis());put(j,"error",error);put(j,"changedAt",old!=null&&(data==null||String.valueOf(old.opt("data")).equals(String.valueOf(data)))?old.optLong("changedAt",old.optLong("at")):System.currentTimeMillis());put(sections(),key,j);persist();deliver();}
- @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setFlags(1024,1024);getWindow().getDecorView().setSystemUiVisibility(5894);prefs=getSharedPreferences("eridu",0);AccountSelection.Saved recovered=AccountSelection.legacy(prefs.getAll(),!Vault.get(this).isEmpty());if(recovered!=null)prefs.edit().putString("uid",recovered.uid).putString("server",recovered.server).commit();observer=new ObserverLink(this);uid=prefs.getString("uid","");server=prefs.getString("server","prod_gf_jp");state=object(prefs.getString("state:"+uid,"{}"));put(state,"uid",uid);put(state,"server",server);put(state,"connection","starting");put(state,"session",Vault.get(this).isEmpty()?"disconnected":"checking");put(state,"reminders",prefs.getBoolean("reminders",false));put(state,"appVersion",BuildFlags.VERSION);
+ @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setFlags(1024,1024);getWindow().getDecorView().setSystemUiVisibility(5894);prefs=getSharedPreferences("eridu",0);AccountSelection.Saved recovered=AccountSelection.legacy(prefs.getAll(),!Vault.get(this).isEmpty());if(recovered!=null)prefs.edit().putString("uid",recovered.uid).putString("server",recovered.server).commit();memory=new SessionMemory(this);observer=new ObserverLink(this);uid=prefs.getString("uid","");server=prefs.getString("server","prod_gf_jp");state=object(prefs.getString("state:"+uid,"{}"));put(state,"uid",uid);put(state,"server",server);put(state,"connection","starting");put(state,"session",Vault.get(this).isEmpty()?"disconnected":"checking");put(state,"reminders",prefs.getBoolean("reminders",false));put(state,"appVersion",BuildFlags.VERSION);
   Iterator<String> keys=sections().keys();while(keys.hasNext()){JSONObject s=sections().optJSONObject(keys.next());if(s!=null)put(s,"state",s.has("data")?"cached":"waiting");}
-  web=new WebView(this);web.setBackgroundColor(0xff111311);setContentView(web);web.setWebContentsDebuggingEnabled(BuildFlags.DEBUG);WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(false);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setTextZoom(100);web.addJavascriptInterface(new Bridge(),"Eridu");web.setWebViewClient(new WebViewClient(){public void onPageFinished(WebView w,String u){ready=true;lastObservation="";deliver();web.evaluateJavascript("restoreLocal("+JSONObject.quote(prefs.getString("local:"+uid,"{}"))+")",null);}public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return true;}public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){android.net.Uri u=r.getUrl();if("file".equals(u.getScheme()))return null;String h=u.getHost();if("https".equals(u.getScheme())&&h!=null&&(h.equals("enka.network")||h.equals("act-webstatic.hoyoverse.com")||h.equals("upload-os-bbs.hoyolab.com")||h.equals("act-webstatic.hoyolab.com"))&&r.getMethod().equals("GET"))return null;return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));}});registerReceiver(homeReceiver,new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));homeReceiverRegistered=true;web.loadUrl("file:///android_asset/index.html");refresh(false);}
+  web=new WebView(this);web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_BOUND,true);web.setBackgroundColor(0xff111311);setContentView(web);web.setWebContentsDebuggingEnabled(BuildFlags.DEBUG);WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(false);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setTextZoom(100);web.addJavascriptInterface(new Bridge(),"Eridu");web.setWebViewClient(new WebViewClient(){
+   @Override public boolean onRenderProcessGone(WebView lost,RenderProcessGoneDetail detail){
+    if(lost!=web)return true;
+    ready=false;rendererGone=true;
+    if(lost.getParent() instanceof ViewGroup)((ViewGroup)lost.getParent()).removeView(lost);
+    lost.destroy();
+    if(active&&!isFinishing()&&!isDestroyed())recreate();
+    return true;
+   }
+   public void onPageFinished(WebView w,String u){ready=true;lastObservation="";restoreAccount();}public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){
+   // Only allow the packaged optimizer subframe. Never navigate the app or its bridge away.
+   return r.isForMainFrame() || !"file:///android_asset/optimizer-host.html".equals(r.getUrl().toString());
+  }public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){android.net.Uri u=r.getUrl();if("file".equals(u.getScheme()))return null;String h=u.getHost();if("https".equals(u.getScheme())&&h!=null&&(h.equals("enka.network")||h.equals("act-webstatic.hoyoverse.com")||h.equals("upload-os-bbs.hoyolab.com")||h.equals("act-webstatic.hoyolab.com"))&&r.getMethod().equals("GET"))return null;return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));}});registerReceiver(homeReceiver,new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));homeReceiverRegistered=true;web.loadUrl("file:///android_asset/index.html");refresh(false);}
  void persist(){prefs.edit().putString("state:"+uid,state.toString()).apply();}
- void deliver(){put(state,"controllerFeedback",prefs.getBoolean("controllerFeedback",true));String snapshot=state.toString();runOnUiThread(()->{if(ready&&!isFinishing())web.evaluateJavascript("receive("+snapshot+")",null);});}
+ void restoreAccount(){
+  put(state,"controllerFeedback",prefs.getBoolean("controllerFeedback",true));
+  String local=JSONObject.quote(prefs.getString("local:"+uid,"{}"));
+  String targets=JSONObject.quote(prefs.getString("discTargets:"+uid,""));
+  // Restoring and receiving must be a single JS task. Cached records can
+  // trigger an immediate save, even on the first paint after a UID change.
+  web.evaluateJavascript("restoreAccount("+state.toString()+","+local+","+targets+")",null);
+ }
+ void deliver(){
+  final JSONObject source=state;
+  put(source,"controllerFeedback",prefs.getBoolean("controllerFeedback",true));
+  String snapshot=source.toString();
+  runOnUiThread(()->{if(ready&&!isFinishing()&&source==state)web.evaluateJavascript("receive("+snapshot+")",null);});
+ }
  interface Fetch{JSONObject get()throws Exception;}
  void fetch(String key,Fetch f){section(key,"loading",null,null);try{JSONObject data=f.get();section(key,"ready",data,null);if(key.equals("roster"))updatePortraits(data);if(key.equals("notes"))scheduleNotes(data);if(key.equals("events")||key.equals("banners"))scheduleCalendar(data);}catch(Exception e){String message=e instanceof Api.Failure?e.getMessage():e instanceof java.net.UnknownHostException||e instanceof java.net.SocketTimeoutException?"Connection unavailable. Saved information is still available.":"Could not load this section. Try refreshing.";section(key,"error",null,message);if(e instanceof Api.Failure){JSONObject failed=sections().optJSONObject(key);if(failed!=null)put(failed,"errorCode",((Api.Failure)e).code);persist();deliver();}}}
  void finishJob(){busy=jobs.decrementAndGet()>0;if(!busy&&reconnectPending){reconnectPending=false;runOnUiThread(()->refresh(true));}}
@@ -31,7 +64,9 @@ public class MainActivity extends Activity {
  void scheduleNotes(JSONObject n){if(!prefs.getBoolean("reminders",false))return;JSONObject e=n.optJSONObject("energy");if(e!=null){JSONObject p=e.optJSONObject("progress");long restore=e.optLong("restore",0);if(restore>0&&p!=null&&p.optInt("current")<p.optInt("max"))ReminderReceiver.schedule(this,"battery","Battery Charge is full","Time to spend your Battery Charge.",System.currentTimeMillis()+restore*1000L);else ReminderReceiver.cancel(this,"battery");}JSONObject weekly=n.optJSONObject("weekly_task");if(weekly!=null&&weekly.optLong("refresh_time")>0)ReminderReceiver.schedule(this,"weekly","Weekly reset approaching","Check your remaining weekly tasks.",System.currentTimeMillis()+weekly.optLong("refresh_time")*1000L-3600000);}
  void scheduleCalendar(Object v){if(!prefs.getBoolean("reminders",false))return;if(v instanceof JSONObject){JSONObject j=(JSONObject)v;if(j.has("end_ts")){long end=j.optLong("end_ts")*1000L;String title=j.optString("name",j.has("gacha_type")?"Signal Search banner":"Event");if(end>System.currentTimeMillis()+3600000)ReminderReceiver.schedule(this,"event:"+j.optString("activity_id",j.optString("gacha_type",""))+":"+end,title+" ends soon","One hour remaining. Check the Calendar.",end-3600000);}Iterator<String> it=j.keys();while(it.hasNext())scheduleCalendar(j.opt(it.next()));}else if(v instanceof JSONArray){JSONArray a=(JSONArray)v;for(int i=0;i<a.length();i++)scheduleCalendar(a.opt(i));}}
 
- final Runnable observeTick=new Runnable(){public void run(){if(!active)return;if(!observing){observing=true;observerWorker.execute(()->{JSONObject result;try{result=observer.poll(prefs.getBoolean("observer",true));}catch(Exception e){result=object("{\"phase\":\"unavailable\"}");}String input="";try{File f=new File(getFilesDir(),"controller.json");if(f.exists()&&f.length()<8192)input=new String(java.nio.file.Files.readAllBytes(f.toPath()),"UTF-8");}catch(Exception ignored){}final String controller=input;final String json=result.toString();final JSONObject observation=result;runOnUiThread(()->{observing=false;if(active&&lifecycle.observe(SystemClock.elapsedRealtime(),observation.optLong("at")>0&&System.currentTimeMillis()-observation.optLong("at")<3500&&observation.has("gameVisible"),observation.optBoolean("gameVisible"),observation.optBoolean("launcherVisible"))){suspendForHome();return;}if(active&&ready&&!controller.isEmpty()&&!controller.equals(lastController)){lastController=controller;web.evaluateJavascript("receiveController("+controller+")",null);}if(active&&ready&&!json.equals(lastObservation)){lastObservation=json;web.evaluateJavascript("receiveGame("+json+")",null);}});});}handler.postDelayed(this,40);}};
+ JSONObject lastPolled;
+ String lastSerialized="";
+ final Runnable observeTick=new Runnable(){public void run(){if(!active)return;if(!observing){observing=true;final long ticket=observer.ticket();observerWorker.execute(()->{JSONObject result;try{result=observer.poll(prefs.getBoolean("observer",true),ticket);}catch(Exception e){result=object("{\"phase\":\"unavailable\"}");}String input="";try{File f=new File(getFilesDir(),"controller.json");if(f.exists()&&f.length()<8192)input=new String(java.nio.file.Files.readAllBytes(f.toPath()),"UTF-8");}catch(Exception ignored){}final String controller=input;if(lastPolled!=result){lastSerialized=result.toString();lastPolled=result;}final String json=lastSerialized;final JSONObject observation=result;runOnUiThread(()->{observing=false;if(!observer.current(ticket)||!active||rendererGone)return;memory.gameVisible(observation.optBoolean("gameVisible"));if(active&&lifecycle.observe(SystemClock.elapsedRealtime(),observation.optLong("at")>0&&System.currentTimeMillis()-observation.optLong("at")<3500&&observation.has("gameVisible"),observation.optBoolean("gameVisible"),observation.optBoolean("launcherVisible"))){suspendForHome();return;}if(active&&ready&&!controller.isEmpty()&&!controller.equals(lastController)){lastController=controller;web.evaluateJavascript("receiveController("+controller+")",null);}if(active&&ready&&!json.equals(lastObservation)){lastObservation=json;discs.observe(observation.optJSONObject("automation"));web.evaluateJavascript("receiveGame("+json+")",null);}});});}handler.postDelayed(this,40);}};
  final Runnable liveTick=new Runnable(){public void run(){if(!active)return;long now=System.currentTimeMillis();if(!busy&&view.equals("Signals")&&state.optString("session").equals("connected")&&Api.LIMITS.allowed(now)&&now-lastHistoryCheck>120000){lastHistoryCheck=now;new Bridge().pulls();}if(!busy&&state.optString("session").equals("connected")&&Api.LIMITS.allowed(now)&&fastPolicy.allowed(now)&&now-lastRequest>=5000){
   String key=!selectedAgent.isEmpty()?"agent:"+selectedAgent:view.equals("Signals")?"gacha":view.equals("Challenges")?selectedChallenge:view.equals("Agents")?"roster":view.equals("Guide")?"account":view.equals("Calendar")?"events":view.equals("Earnings")?"earnings":"notes";
   if(!fastPolicy.ready(key,now))key="notes";
@@ -54,34 +89,101 @@ public class MainActivity extends Activity {
  }handler.postDelayed(this,500);}};
 
  final Runnable auto=new Runnable(){public void run(){if(!active)return;if(System.currentTimeMillis()>=nextAuto&&!busy)refresh(false);handler.postDelayed(this,30000);}};
- @Override protected void onResume(){super.onResume();suspendingForHome=false;lifecycle.resume();active=true;handler.post(auto);handler.post(liveTick);handler.post(observeTick);if(prefs.getBoolean("loginChanged",false)){Api.LIMITS.reconnect();fastPolicy.reconnect();prefs.edit().putBoolean("loginChanged",false).apply();refresh(true);}}
- @Override protected void onPause(){active=false;observer.stop();handler.removeCallbacks(liveTick);handler.removeCallbacks(observeTick);handler.removeCallbacks(auto);joyY=0;handler.removeCallbacks(scroll);super.onPause();}
- @Override protected void onDestroy(){if(homeReceiverRegistered){unregisterReceiver(homeReceiver);homeReceiverRegistered=false;}handler.removeCallbacksAndMessages(null);observer.stop();observerWorker.shutdownNow();assetWorker.shutdownNow();worker.shutdownNow();web.destroy();super.onDestroy();}
+ @Override protected void onResume(){super.onResume();if(rendererGone){recreate();return;}handler.removeCallbacks(allowAnotherSwitch);switchingScreens=false;observer.resume();memory.resume();web.onResume();suspendingForHome=false;lifecycle.resume();active=true;handler.post(auto);handler.post(liveTick);handler.post(observeTick);if(prefs.getBoolean("loginChanged",false)){Api.LIMITS.reconnect();fastPolicy.reconnect();prefs.edit().putBoolean("loginChanged",false).apply();refresh(true);}}
+ @Override protected void onPause(){gearRefresh.paused();active=false;handler.removeCallbacks(allowAnotherSwitch);discs.paused();stopAutomationForSwitch();observer.stop();memory.pause();
+  if(!rendererGone){
+   if(ready)web.evaluateJavascript("if(typeof releaseSecondScreenApps==='function')releaseSecondScreenApps()",null);
+   web.onPause();
+  }
+  handler.removeCallbacks(liveTick);handler.removeCallbacks(observeTick);handler.removeCallbacks(auto);joyY=0;handler.removeCallbacks(scroll);super.onPause();}
+ @Override public void onTrimMemory(int level){super.onTrimMemory(level);if(memory!=null)memory.trim(level);}
+ @Override public void onLowMemory(){super.onLowMemory();if(memory!=null)memory.trim(-1);}
+ @Override protected void onDestroy(){if(homeReceiverRegistered){unregisterReceiver(homeReceiver);homeReceiverRegistered=false;}handler.removeCallbacksAndMessages(null);observer.stop();memory.close();observerWorker.shutdownNow();assetWorker.shutdownNow();worker.shutdownNow();if(!rendererGone)web.destroy();super.onDestroy();}
  final BroadcastReceiver homeReceiver=new BroadcastReceiver(){@Override public void onReceive(Context context,Intent intent){if(Intent.ACTION_CLOSE_SYSTEM_DIALOGS.equals(intent.getAction())&&CompanionLifecycle.isHomeReason(intent.getStringExtra("reason")))suspendForHome();}};
- void suspendForHome(){if(suspendingForHome||isFinishing()||isDestroyed())return;suspendingForHome=true;active=false;joyY=0;reconnectPending=false;handler.removeCallbacksAndMessages(null);observer.stop();moveTaskToBack(true);}
- void stopForScreenSwitch(){try{if(DailyRunLink.status(getFilesDir()).optBoolean("running"))DailyRunLink.request(this,"stop",uid,"{}");}catch(Exception ignored){}observer.stop();}
- void leaveSecondScreen(){stopForScreenSwitch();suspendForHome();}
+ void suspendForHome(){if(suspendingForHome||isFinishing()||isDestroyed())return;suspendingForHome=true;gearRefresh.paused();active=false;joyY=0;reconnectPending=false;handler.removeCallbacksAndMessages(null);observer.cancelFocus();observer.stop();memory.stop();moveTaskToBack(true);}
+ void stopAutomationForSwitch(){try{if(DailyRunLink.busy(getFilesDir()))DailyRunLink.request(getFilesDir(),"stop",uid,"{}");}catch(Exception ignored){}}
+ void leaveSecondScreen(){stopAutomationForSwitch();suspendForHome();}
  void openSecondScreen(String pkg){
+  if(!active||switchingScreens||isFinishing()||isDestroyed())return;
   if(!SecondScreenApps.allowed(this,pkg)){android.widget.Toast.makeText(this,"App Is Not Available",android.widget.Toast.LENGTH_SHORT).show();return;}
-  try{stopForScreenSwitch();SecondScreenApps.launch(this,pkg);}catch(Exception e){android.widget.Toast.makeText(this,"Could Not Open App On This Screen",android.widget.Toast.LENGTH_SHORT).show();}
+  switchingScreens=true;
+  try{
+   stopAutomationForSwitch();
+   int display=SecondScreenApps.launch(this,pkg);
+   memory.handoff("com.google.android.youtube".equals(pkg));
+   observer.handoff(display,pkg,observerWorker);
+   // If an app declined to open, restore this still-visible activity.
+   handler.postDelayed(allowAnotherSwitch,1800);
+  }catch(Exception e){
+   switchingScreens=false;
+   android.widget.Toast.makeText(this,"Could Not Open App On This Screen",android.widget.Toast.LENGTH_SHORT).show();
+  }
  }
  @Override public void onBackPressed(){if(ready)web.evaluateJavascript("goBack()",null);else leaveSecondScreen();}
  public class Bridge {
   @JavascriptInterface public void leaveSecondScreen(){runOnUiThread(()->MainActivity.this.leaveSecondScreen());}
+  @JavascriptInterface public boolean youtubeAvailable(){
+   try{return SecondScreenApps.allowed(MainActivity.this,"com.google.android.youtube");}catch(Exception ignored){return false;}
+  }
   @JavascriptInterface public void secondScreen(String pkg){runOnUiThread(()->openSecondScreen(pkg));}
   @JavascriptInterface public void secondScreenApps(){if(assetWorker.isShutdown())return;assetWorker.execute(()->{JSONObject result=new JSONObject();try{result.put("apps",SecondScreenApps.list(MainActivity.this));}catch(Exception e){put(result,"error","Could Not Read Apps");}String value=result.toString();runOnUiThread(()->{if(ready&&!isFinishing())web.evaluateJavascript("receiveSecondScreenApps("+value+")",null);});});}
 
-  @JavascriptInterface public void daily(String action,String options){runOnUiThread(()->{try{if((action.equals("start")||action.equals("scan")||action.equals("weekly")||action.equals("weekly-scan"))&&(!active||!prefs.getBoolean("observer",true)||!"connected".equals(state.optString("session")))){web.evaluateJavascript("toast('Connect Your Account And Enable Game Detection First')",null);return;}DailyRunLink.request(MainActivity.this,action,uid,options);}catch(Exception e){web.evaluateJavascript("toast('Could Not Start The Routine')",null);}});}
+  @JavascriptInterface public void discAction(String action){runOnUiThread(()->discs.action(action));}
+  @JavascriptInterface public void daily(String action,String options){runOnUiThread(()->{
+   try{
+    if("discs".equals(action))return; // DiscLink owns account, export and scan checks.
+    if(DailyRunLink.starts(action)){
+     if(!active||!ready||switchingScreens||rendererGone)return;
+     if(!prefs.getBoolean("observer",true)||!"connected".equals(state.optString("session"))){
+      web.evaluateJavascript("toast('Connect Your Account And Enable Game Detection First')",null);return;
+     }
+     if(DailyRunLink.busy(getFilesDir())){
+      web.evaluateJavascript("toast('Wait For The Current Task To Finish')",null);return;
+     }
+    }
+    String requestId=DailyRunLink.request(getFilesDir(),action,uid,options);
+    if("arcade".equals(action))handler.postDelayed(()->{
+     if(!active||!ready||rendererGone)return;
+     try{
+      if(!DailyRunLink.current(getFilesDir(),requestId,action))return;
+      if(requestId.equals(DailyRunLink.status(getFilesDir()).optString("id")))return;
+     }catch(Exception ignored){}
+     web.evaluateJavascript("toast('Snake Duel Did Not Start · Check Game Detection')",null);
+    },12000);
+   }catch(Exception e){
+    if(active&&ready&&!rendererGone){
+     android.util.Log.w("EriduRoutine",action+" failed: "+e.getClass().getSimpleName()+" at "+(e.getStackTrace().length==0?"unknown":e.getStackTrace()[0].toString()));
+     String reason="Could Not Start The Routine";
+     if("arcade".equals(action)){
+      reason="Could Not Start Snake Duel";
+      if("Choose 1, 5 Or 10 Rounds".equals(e.getMessage()))reason=e.getMessage();
+      else if(e instanceof java.io.IOException)reason="Snake Duel Request Could Not Be Saved";
+      else if(e instanceof org.json.JSONException)reason="Check Snake Duel Round Selection";
+     }
+     web.evaluateJavascript("toast("+JSONObject.quote(reason)+")",null);
+    }
+   }
+  });}
   @JavascriptInterface public void feedback(boolean shown){runOnUiThread(()->{prefs.edit().putBoolean("controllerFeedback",shown).apply();put(state,"controllerFeedback",shown);deliver();});}
   @JavascriptInterface public void creator(){runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://github.com/gbppimentel-dev")));}catch(ActivityNotFoundException ignored){android.widget.Toast.makeText(MainActivity.this,"No Browser Available",android.widget.Toast.LENGTH_SHORT).show();}});}
   @JavascriptInterface public void signals(){runOnUiThread(()->{if(busy)return;task("gacha",()->new Api(MainActivity.this,uid,server).record("cur_gacha_detail",true,""));});}
   @JavascriptInterface public void retry(String key){runOnUiThread(()->{if(busy)return;if(key.equals("gacha")||key.startsWith("pulls:")){if(key.startsWith("pulls:")){pulls();return;}signals();return;}MainActivity.this.refresh(true);});}
-  @JavascriptInterface public void observing(boolean enabled){prefs.edit().putBoolean("observer",enabled).apply();if(!enabled)observer.stop();}
+  @JavascriptInterface public void observing(boolean enabled){prefs.edit().putBoolean("observer",enabled).apply();if(!enabled){stopAutomationForSwitch();observer.disabled();}}
   @JavascriptInterface public void context(String t,String a,String c){runOnUiThread(()->{view=t;selectedAgent=a.matches("[0-9]{4,6}")?a:"";selectedChallenge=Arrays.asList("shiyu","assault","annihilation","lostvoid","threshold").contains(c)?c:"shiyu";});}
   @JavascriptInterface public void refresh(){runOnUiThread(()->MainActivity.this.refresh(true));}
   @JavascriptInterface public void login(){runOnUiThread(()->startActivity(new Intent(MainActivity.this,LoginActivity.class)));}
-  @JavascriptInterface public void account(String u,String s){if(!u.matches("[0-9]{8,12}")||!Arrays.asList("prod_gf_jp","prod_gf_us","prod_gf_eu","prod_gf_sg").contains(s))return;runOnUiThread(()->{if(busy)return;uid=u;server=s;state=object(prefs.getString("state:"+u,"{}"));put(state,"uid",u);put(state,"server",s);put(state,"session","checking");prefs.edit().putString("uid",u).putString("server",s).apply();deliver();web.evaluateJavascript("restoreLocal("+JSONObject.quote(prefs.getString("local:"+uid,"{}"))+")",null);MainActivity.this.refresh(true);});}
-  @JavascriptInterface public void save(String value){if(value.length()<1000000)prefs.edit().putString("local:"+uid,value).apply();}
+  @JavascriptInterface public void account(String u,String s){if(!u.matches("[0-9]{8,12}")||!Arrays.asList("prod_gf_jp","prod_gf_us","prod_gf_eu","prod_gf_sg").contains(s))return;runOnUiThread(()->{if(busy)return;if(!u.equals(uid)||!s.equals(server))stopAutomationForSwitch();uid=u;server=s;state=object(prefs.getString("state:"+u,"{}"));put(state,"uid",u);put(state,"server",s);put(state,"session","checking");prefs.edit().putString("uid",u).putString("server",s).apply();restoreAccount();MainActivity.this.refresh(true);});}
+  @JavascriptInterface public boolean save(String value,String account,String targets){
+   if(account==null||!account.equals(uid)||value==null||targets==null||value.length()>=1000000||targets.length()>=1000000)return false;
+   if(value.isEmpty()&&targets.isEmpty())return false;
+   SharedPreferences.Editor edit=prefs.edit();
+   if(!value.isEmpty())edit.putString("local:"+account,value);
+   if(targets.isEmpty())edit.remove("discTargets:"+account);
+   else edit.putString("discTargets:"+account,targets);
+   edit.apply();
+   return true;
+  }
+  @JavascriptInterface public void refreshGear(String id,String requestId){runOnUiThread(()->gearRefresh.request(id,requestId));}
   @JavascriptInterface public void agent(String id){if(!id.matches("[0-9]{4,6}"))return;runOnUiThread(()->task("agent:"+id,()->new Api(MainActivity.this,uid,server).record("avatar/info",false,"id_list%5B%5D="+id)));}
   @JavascriptInterface public void guide(String id){if(!id.matches("[0-9]{4,6}"))return;runOnUiThread(()->task("guide:"+id,()->new Api(MainActivity.this,uid,server).guide(id)));}
   @JavascriptInterface public void previous(String mode){final String path=mode.equals("shiyu")?"hadal_info_v2":mode.equals("assault")?"hadal_mem_detail_v2":mode.equals("annihilation")?"holo_boss_detail":"";if(path.isEmpty())return;runOnUiThread(()->task(mode+":previous",()->new Api(MainActivity.this,uid,server).record(path,!mode.equals("shiyu"),"schedule_type=2")));}
@@ -89,7 +191,7 @@ public class MainActivity extends Activity {
   @JavascriptInterface public void incomeDetail(String month,String type,int page){if(!month.matches("[0-9-]{4,8}")||!Arrays.asList("PolychromesData","MatserTapeData","BooponsData").contains(type)||page<1||page>500)return;runOnUiThread(()->task("incomeDetail",()->new Api(MainActivity.this,uid,server).ledger("month_detail","month="+Api.encode(month)+"&type="+type+"&current_page="+page+"&page_size=20")));}
   @JavascriptInterface public void pulls(){runOnUiThread(()->{if(busy)return;busy=true;jobs.incrementAndGet();worker.execute(()->{try{Api api=new Api(MainActivity.this,uid,server);for(String type:new String[]{"GACHA_TYPE_PERMANENT","GACHA_TYPE_CHARACTER_UP","GACHA_TYPE_WEAPON_UP","GACHA_TYPE_BANGBOO","GACHA_TYPE_CHARACTER_RETURN","GACHA_TYPE_WEAPON_RETURN"}){final String t=type;fetch("pulls:"+t,()->{JSONObject old=sections().optJSONObject("pulls:"+t);JSONObject previous=old==null?null:old.optJSONObject("data");JSONArray saved=previous==null?new JSONArray():previous.optJSONArray("gacha_item_list");LinkedHashMap<String,JSONObject> all=new LinkedHashMap<>();if(saved!=null)for(int i=0;i<saved.length();i++){JSONObject item=saved.getJSONObject(i);all.put(item.optString("id",item.optString("gacha_id",item.toString())),item);}String end="0";boolean more=false;for(int page=0;page<50;page++){JSONObject data=api.record("gacha_record",true,"gacha_type="+t+"&end_id="+end);JSONArray items=data.optJSONArray("gacha_item_list");if(items==null||items.length()==0){more=false;break;}boolean found=false;String next=end;for(int i=0;i<items.length();i++){JSONObject item=items.getJSONObject(i);String id=item.optString("id",item.optString("gacha_id",item.toString()));if(all.containsKey(id))found=true;all.put(id,item);next=id;}if(found||next.equals(end)){more=false;break;}end=next;more=true;}JSONArray out=new JSONArray();for(JSONObject item:all.values())out.put(item);return new JSONObject().put("gacha_item_list",out).put("truncated",more).put("coverage","Available HoYoLAB history; older missing pulls cannot be reconstructed.");});}}finally{finishJob();persist();deliver();}});});}
   @JavascriptInterface public void reminders(boolean enabled){if(enabled)runOnUiThread(()->{android.app.NotificationManager manager=(android.app.NotificationManager)getSystemService(NOTIFICATION_SERVICE);manager.createNotificationChannel(new android.app.NotificationChannel("eridu","New Eridu reminders",android.app.NotificationManager.IMPORTANCE_DEFAULT));if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},7);});prefs.edit().putBoolean("reminders",enabled).apply();put(state,"reminders",enabled);if(!enabled)ReminderReceiver.cancelAll(MainActivity.this);else{JSONObject n=sections().optJSONObject("notes");if(n!=null&&n.optJSONObject("data")!=null)scheduleNotes(n.optJSONObject("data"));for(String k:new String[]{"events","banners"}){JSONObject s=sections().optJSONObject(k);if(s!=null)scheduleCalendar(s.opt("data"));}}persist();deliver();}
-  @JavascriptInterface public void disconnect(){runOnUiThread(()->{if(busy)return;Vault.clear(MainActivity.this);CookieManager.getInstance().removeAllCookies(null);CookieManager.getInstance().flush();ReminderReceiver.cancelAll(MainActivity.this);JSONObject publicState=sections().optJSONObject("showcase");state=new JSONObject();if(publicState!=null)put(sections(),"showcase",publicState);put(state,"uid",uid);put(state,"server",server);put(state,"session","disconnected");prefs.edit().putBoolean("reminders",false).apply();persist();deliver();MainActivity.this.refresh(false);});}
+  @JavascriptInterface public void disconnect(){runOnUiThread(()->{if(busy)return;stopAutomationForSwitch();Vault.clear(MainActivity.this);CookieManager.getInstance().removeAllCookies(null);CookieManager.getInstance().flush();ReminderReceiver.cancelAll(MainActivity.this);JSONObject publicState=sections().optJSONObject("showcase");state=new JSONObject();if(publicState!=null)put(sections(),"showcase",publicState);put(state,"uid",uid);put(state,"server",server);put(state,"session","disconnected");prefs.edit().putBoolean("reminders",false).apply();persist();deliver();MainActivity.this.refresh(false);});}
   @JavascriptInterface public void openTools(){runOnUiThread(()->startActivity(new Intent(MainActivity.this,LoginActivity.class).putExtra("tools",true)));}
  }
  Runnable scroll=new Runnable(){public void run(){if(active&&Math.abs(joyY)>.01){web.evaluateJavascript("scrollController("+(joyY*12)+")",null);handler.postDelayed(this,33);}}};

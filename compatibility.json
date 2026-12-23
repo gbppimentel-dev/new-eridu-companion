@@ -3,8 +3,8 @@
   "application": {
     "name": "New Eridu Companion",
     "package": "dev.gbppimentel.zzz",
-    "version": "2.7.14",
-    "versionCode": 38,
+    "version": "2.13.20",
+    "versionCode": 80,
     "minAndroidApi": 30
   },
   "toolchain": {
@@ -27,24 +27,36 @@
     ],
     "cocoon": "3.11",
     "wayfinder": "1.4.1",
-    "privilegedService": "PServerBinder"
+    "privilegedService": "PServerBinder",
+    "gameVersion": "3.4.0"
   },
   "publicCandidate": {
-    "status": "Local signed v2.7.14 installed over wireless ADB; YouTube, installed-app search/Settings handoff, explicit Leave, root swipe-back and companion resume verified while preserving the same main-screen ZZZ task",
+    "status": "Signed v2.13.20 preview installed on AYN Thor. See docs/validation-v2.13.20.json.",
     "deviceInstallValidated": true
   },
   "unverified": [
+    "Repeatable 30 million scores in solo Snake Duel",
+    "A complete 10-round solo Snake Duel session and other arcade layouts",
+    "Long-duration ZZZ gameplay with concurrent YouTube playback under memory pressure",
+    "A fresh coffee order with an active quest and the full route on the same daily reset",
+    "A live automated Confirm on the post-battle two-button event receipt",
+    "Other Hollow Zero rest layouts and live transitions from Eous back into battle",
+    "Live Area Patrol controller corrections and final stage confirmation",
+    "Live Sunbringer transformations and Dracaene in reserve. Lindverne was verified in both positions on Thor.",
+    "On-device comparison of v2.10.4 stat highlights for other agents",
+    "Live testing of v2.10.3 borrowing warnings and missing build explanations on Thor",
+    "Availability of any specific recorded team in Compiler",
+    "A live six-disc swap and the timing of the resulting HoYoLAB gear changes",
+    "Storage in other languages, lower-rank gear and different controller capture sizes",
+    "Live validation of all optimizer formulas and conditional effects against game combat",
     "Fresh-account onboarding on another Thor",
     "Every agent, costume and team",
     "Live paired Quit",
     "Other firmware and display arrangements",
     "Complete uninterrupted fresh daily route",
     "Every supported farming target",
-    "Final v2.6.4 Handbook chord and complete end-to-end reward return on Thor",
     "Other weekly boss layouts, encounter prompts and automatic correction from a different preset",
     "One uninterrupted three-clear weekly route with final signed candidate after next reset",
-    "Fresh coffee receipt and Backup menu recovery with v2.7.3",
-    "Combat target/camera recovery during live farming with v2.7.3",
     "Live deliberate L3 + R3 stop gesture with v2.7.4"
   ],
   "unavailable": [

@@ -1,0 +1,32 @@
+{
+  "version": "2.11.2",
+  "versionCode": 49,
+  "apkSha256": "722b61e5907ec07979d0a1cb8eebf233eb9579a117d8ae052aef8ccd26b0891d",
+  "status": "installed-local",
+  "hostChecks": {
+    "native": 2874,
+    "patrolSubset": 306,
+    "ui": 137,
+    "syntheticLayouts": 65,
+    "workerRequests": 63,
+    "syntheticAgentSuggestions": 62,
+    "apkContentsMatch": true,
+    "certificateMatchesPreviousRelease": true
+  },
+  "validation": [
+    "The saved plan showed Attendant And Bodyguard. The active stage on Thor was Swiftspine And Splitclaw. The stopped routine logged zero battles, Battery and Backup used.",
+    "Replayed the same captured screen twice through Android OCR. The first reading sent no action. The second proposed LEFT and rejected advancement. A request for Swiftspine And Splitclaw correctly passed on the same evidence.",
+    "Verified the installed checksum, package version, observer startup, Connected status and unchanged ZZZ task on display 0."
+  ],
+  "limits": [
+    "No live game inputs or battles during validation. The physical D-pad correction, Handbook scrolling and final target header have not yet been verified in a live run."
+  ],
+  "installation": {
+    "installed": true,
+    "verifiedFromPackageManager": true,
+    "installedChecksumMatches": true,
+    "reopened": true,
+    "display": 4
+  },
+  "githubUpdated": false
+}
